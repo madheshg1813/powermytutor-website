@@ -18,7 +18,7 @@ const url = site.url + path;
 const org = { '@id': `${site.url}/#organization` };
 const graph = [
   ...pageGraph({ path, title, description, crumbs, faqs }),
-  { '@type': 'Article', '@id': `${url}#article`, headline: h1, description, image: `${site.url}/og.jpg`, datePublished: '2026-12-28', dateModified: '2026-12-28', inLanguage: 'en-IN', author: org, publisher: org, mainEntityOfPage: { '@id': `${url}#webpage` } },
+  { '@type': 'Article', '@id': `${url}#article`, headline: h1, description, image: `${site.url}/og.jpg`, datePublished: me.published, dateModified: me.updated, inLanguage: 'en-IN', author: org, publisher: org, mainEntityOfPage: { '@id': `${url}#webpage` } },
 ];
 ---
 

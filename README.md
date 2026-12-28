@@ -33,6 +33,7 @@ phone → pricing → FAQ → closing.
 
 ## Rules to keep
 
+- `CLAUDE.md` lists what every page needs. The build checks it and fails if something is missing.
 - `--color-cta` (orange) is for main buttons only. Accents are green.
 - Prices and limits: `plans` in `src/lib/content.ts` mirrors `power-my-tutor/src/lib/plans.ts` (and Dodo Payments).
 - Only list features that are live in the app.

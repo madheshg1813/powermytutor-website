@@ -24,6 +24,7 @@ export const llms = () =>
       ...features.map((f) => `- [${f.label}](${site.url}${f.href}): ${f.text}`),
       ...audiences.map((a) => `- [For ${a.label.toLowerCase()}](${site.url}${a.href}): ${a.text}`),
       `- [Demo video](${site.url}/demo): a 79-second tour of the app`,
+      `- [All guides](${site.url}/guides)`,
       ...guides.map((g) => `- [Guide: ${g.label}](${site.url}${g.href}): ${g.text}`),
       `- [Free templates](${site.url}/templates): attendance register, marks sheet, fee tracker and student list`,
       `- [Pricing](${site.url}/pricing)`,

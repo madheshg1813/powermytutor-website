@@ -5,12 +5,11 @@ import Crumbs from '@/components/Crumbs.astro';
 import Layout from '@/layouts/Layout.astro';
 import { guides } from '@/lib/guides';
 import { pageGraph } from '@/lib/schema';
-import { site } from '@/lib/site';
 
 const path = '/guides';
 const title = 'Guides for Running a Tuition Center | Power My Tutor';
 const description = 'Practical guides for tutors and coaching centers: collecting fees on time, starting a tuition center and keeping parents informed, with messages to copy.';
-const graph = [...pageGraph({ path, title, description, crumbs: [{ name: 'Guides', path }] }), { '@type': 'ItemList', '@id': `${site.url}${path}#list`, itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.label, url: site.url + g.href })) }];
+const graph = pageGraph({ path, title, description, crumbs: [{ name: 'Guides', path }], list: guides });
 ---
 
 <Layout title={title} description={description} graph={graph}>

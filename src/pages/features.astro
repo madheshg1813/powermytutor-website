@@ -25,7 +25,7 @@ const title = 'Tuition Center Software Features | Power My Tutor';
 const description = 'Every tuition center software feature in one place: batches, attendance, exams, marks, fees, parent results, report cards and insights. All in every plan.';
 const crumbs = [{ name: 'Features', path }];
 const faqs = pageFaqs.features;
-const graph = pageGraph({ path, title, description, crumbs, faqs });
+const graph = pageGraph({ path, title, description, crumbs, faqs, list: features });
 
 const shots = { attendance, marks, fees, insights } as const;
 const more = {
