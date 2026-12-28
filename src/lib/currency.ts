@@ -6,7 +6,7 @@ const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 /** Adds up [dollar price, how many] pairs and writes the total in the visitor's currency. */
 export const money = (...items: [price: number, count: number][]) => {
-  const total = items.reduce((sum, [price, count]) => sum + (rupees ? inRupees![price] : price) * count, 0);
+  const total = items.reduce((sum, [price, count]) => sum + (rupees ? inRupees[price] : price) * count, 0);
   return rupees ? inr(total) : `$${total}`;
 };
 
@@ -23,10 +23,10 @@ async function country() {
   return code;
 }
 
-const swap = (s: string) => s.replace(/\$(\d+)/g, (all, n) => (inRupees![n] ? inr(inRupees![n]) : all)).replace('US dollars', 'Indian rupees');
+const swap = (s: string) => s.replace(/\$(\d+)/g, (all, n) => (inRupees[n] ? inr(inRupees[n]) : all)).replace('US dollars', 'Indian rupees');
 
 export async function localPrices() {
-  if (!inRupees || (await country().catch(() => undefined)) !== 'IN') return;
+  if ((await country().catch(() => undefined)) !== 'IN') return;
   rupees = true;
   const texts = document.createTreeWalker(document.getElementById('main')!, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {

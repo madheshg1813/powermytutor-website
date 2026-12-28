@@ -77,16 +77,16 @@ export const plans = [
 export const branchAddon = { monthly: 5, yearly: 50 };
 
 /**
- * Monthly prices in rupees, shown to visitors in India. While this is null, everyone sees dollars.
- * A year costs ten times the month, as in dollars. The app must charge these same amounts.
+ * Dollar price on the left, rupee price on the right. Visitors in India see the rupees (lib/currency.ts).
+ * Every dollar amount written anywhere on the site needs a line here, and the app must charge the same.
  */
-const rupees = null as { starter: number; growth: number; pro: number; branch: number } | null;
-
-/** Every dollar amount on the site and its rupee price, for lib/currency.ts. */
-export const inRupees: Record<number, number> | null = rupees && Object.fromEntries([
-  ...plans.map((p) => [p.monthly, p.yearly, rupees[p.id]]),
-  [branchAddon.monthly, branchAddon.yearly, rupees.branch],
-].flatMap(([month, year, inr]) => [[month, inr], [year, inr * 10], [month * 12, inr * 12]]));
+export const inRupees: Record<number, number> = {
+  9: 899, 90: 8399, // Starter, a month and a year
+  19: 1799, 190: 17699, // Growth
+  49: 4599, 490: 45599, // Pro
+  5: 499, 50: 4699, // an extra branch
+  228: 12 * 1799, // twelve months of Growth, in the yearly FAQ
+};
 
 export const included = ['Attendance and batches', 'Marks entry and exams', 'Report cards', 'Fees and invoices', 'Results link for parents', 'WhatsApp messages', 'CSV exports and backups'];
 
@@ -101,5 +101,5 @@ export const faqs: { q: string; a: string }[] = [
   { q: 'Does Power My Tutor keep my data if I stop paying?', a: 'Yes. The app locks, but your data is kept. Restart your plan and everything is where you left it.' },
   { q: 'What counts as an active student?', a: 'Any student marked active in your center. Students you mark inactive, for example after they leave, don’t count towards your plan’s limit.' },
   { q: 'Can I manage more than one tuition center branch?', a: 'Yes. Every plan includes one branch, and each extra branch costs $5 a month ($50 a year). Switch between branches from the top bar.' },
-  { q: 'Which currency are the prices in?', a: 'Prices are in US dollars. Paying yearly costs ten times the monthly price, so you get two months free.' },
+  { q: 'Which currency are the prices in?', a: 'Prices are in US dollars. Pay yearly and you get two months free.' },
 ];

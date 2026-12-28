@@ -100,7 +100,7 @@ export const pageFaqs = {
     { q: 'Which tuition software plan do I need?', a: 'Count the students attending now. Up to 300 is Starter, up to 1,000 is Growth, and beyond that is Pro.' },
     { q: 'What happens when I reach my plan’s student limit?', a: 'You can’t add another active student until you upgrade or mark someone inactive. Your existing students are not affected.' },
     { q: 'Can I switch plans in the middle of a month?', a: 'Yes. The change happens at once and the price difference is adjusted for the days left.' },
-    { q: 'How much do I save by paying yearly?', a: 'Two months. A yearly plan costs ten times the monthly price, so Growth is $190 instead of $228.' },
+    { q: 'How much do I save by paying yearly?', a: 'Two months. Growth, for example, is $190 for the year instead of $228.' },
     { q: 'How do extra branches change my bill?', a: 'Each one adds $5 a month, or $50 a year, to any plan. Each branch keeps its own students, batches and fees.' },
     { q: 'What if my card payment fails?', a: 'The app stays open while the payment is retried. If it still doesn’t go through, access pauses until you renew, and your data is kept.' },
   ],

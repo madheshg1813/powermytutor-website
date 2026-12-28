@@ -24,7 +24,7 @@ New pages should pick a different layout for similar sections. Header, footer an
 | `/features/report-cards` | Signature | Report card with a moving highlight |
 | `/features/insights` | Why / How | Four tinted tiles / alternating app windows |
 | `/features/insights` | Signature | Two limits that flag sample students |
-| `/pricing` | Why / How | Centered text with linked pills / dated billing line on dark |
+| `/pricing` | Why / How | Centered text with linked pills / billing timeline with a small picture per step, on dark |
 | `/pricing` | Signature | Plan finder by students and branches |
 | `/` | Product tour | Large video with chapter buttons |
 | `/` | Audience / Resources | Three tinted cards with a screen / ruled guide list beside a template card |

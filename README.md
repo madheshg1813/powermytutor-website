@@ -61,6 +61,6 @@ Videos in `public/media` are silent recordings of the app with the same sample c
 
 ## Prices in India
 
-Visitors with an Indian IP address see rupees; everyone else sees dollars. Set the monthly amounts in `rupees` in
-`src/lib/content.ts`. While it is `null`, everyone sees dollars. The country comes from Cloudflare (`/cdn-cgi/trace`), so the
+Visitors with an Indian IP address see rupees; everyone else sees dollars. The amounts are in `inRupees` in
+`src/lib/content.ts`. The country comes from Cloudflare (`/cdn-cgi/trace`), so the
 domain must stay proxied through Cloudflare. On `npm run dev` you see the prices as a visitor in India would.
