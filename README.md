@@ -14,7 +14,7 @@ npm run preview    # serves dist/ on http://localhost:3310
 ```
 
 Stack: Astro 7 (static output), TypeScript, Tailwind CSS 4, Lucide icons. Fonts are Sora (headings)
-and Inter (body), the same as the app, and are served from this site. `dist/` can go on any static host.
+and Inter (body), the same as the app, and are served from this site. `dist/` can go on any static host; on Cloudflare Workers, `wrangler.jsonc` publishes it (build `npm run build`, deploy `npx wrangler deploy`).
 
 ## Where things are
 

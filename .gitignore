@@ -2,6 +2,7 @@ node_modules
 dist
 .astro
 .next
+.wrangler
 out
 *.tsbuildinfo
 next-env.d.ts

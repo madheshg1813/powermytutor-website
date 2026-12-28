@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: publish the finished files in dist/ as they are. "npm run build" makes them first.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "powermytutor-website",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
