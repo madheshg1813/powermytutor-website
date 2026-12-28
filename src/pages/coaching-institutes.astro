@@ -1,0 +1,87 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import performance from '@/assets/product/win-performance.webp';
+import Clip from '@/components/Clip.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Devices from '@/components/Devices.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Window from '@/components/Window.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/coaching-institutes';
+const title = 'Coaching Institute Management Software | Power My Tutor';
+const description = 'Coaching institute software for weekly tests, batch rankings, fee follow-up and branches. Up to 1,000 students for $19 a month, or no limit for $49.';
+const crumbs = [{ name: 'Coaching institutes', path }];
+const faqs = pageFaqs.institutes;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Coaching institute management software', description) });
+const why = [
+  { title: 'Results the same evening', text: 'Marks are ranked as they are entered, so parents can look them up before dinner.' },
+  { title: 'One figure for unpaid fees', text: 'Billed, collected and overdue for the whole institute, then name by name.' },
+  { title: 'Batches you can compare', text: 'See which timing, teacher or exam type is falling behind the others.' },
+  { title: 'Branches kept apart', text: 'Each branch has its own students and fees. You move between them from the top bar.' },
+];
+const cycle = [
+  { day: 'Monday', title: 'Plan the test', text: 'Choose the batch, subject, date and maximum marks.' },
+  { day: 'Thursday', title: 'Check attendance', text: 'See who has been missing class before the exam.' },
+  { day: 'Saturday', title: 'Enter the marks', text: 'Type them, or paste a column from a spreadsheet.' },
+  { day: 'Sunday', title: 'Share and follow up', text: 'Send the exam password. Call the parents of those who dropped.' },
+];
+const plans = [['Growth', '$19', 'Up to 1,000 active students'], ['Pro', '$49', 'No student limit'], ['Each extra branch', '$5', 'Added to any plan']];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="on-dark bg-ink text-white">
+    <div class="shell pt-3 pb-9">
+      <Crumbs items={crumbs} />
+      <div class="mt-3 grid gap-5 lg:grid-cols-[2.1fr_1fr] lg:items-end lg:gap-14">
+        <h1 class="font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.2rem]">Coaching institute management software</h1>
+        <p class="lead !text-white/80">For institutes with several batches, a test every week and parents who want the result tonight.</p>
+      </div>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-5"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/demo" class="btn-dark-line btn-lg">Watch the tour</a></div>
+      <Window src={performance} alt="Performance screen comparing batches, exams and exam types" sizes="(min-width: 1240px) 1136px, 92vw" eager class="fit mt-8 lg:mt-7" style="--rest:20rem" />
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[820px]">Why institutes need more than a spreadsheet</h2>
+      <ul class="reveal mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-10 sm:grid-cols-2">{why.map((w) => <li class="bg-white p-5 sm:p-9"><h3 class="font-display text-[20px] font-bold tracking-tight sm:text-[24px]">{w.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed text-ink-soft sm:text-[17px]">{w.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How a coaching test week runs</h2>
+      <ol tabindex="0" aria-label="A test week" class="reveal swipe mt-6 gap-3 max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 sm:mt-10 lg:grid lg:grid-cols-4 lg:gap-5">{cycle.map((c) => <li class="w-[74%] shrink-0 snap-start rounded-2xl bg-mint p-5 sm:w-[42%] sm:p-7 lg:w-auto"><p class="text-[15px] font-semibold text-leaf">{c.day}</p><h3 class="mt-6 font-display text-[21px] leading-tight font-bold tracking-tight lg:mt-14">{c.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{c.text}</p></li>)}</ol>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Plan your next test <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="weak-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <div class="reveal grid gap-3 lg:grid-cols-2 lg:gap-16"><h2 id="weak-title" class="h2">Find struggling students in a crowded batch</h2><p class="lead lg:pt-2">In a batch of sixty, the quiet ones slip first. The app lists students with low marks, falling scores, poor attendance or missed exams, and says which it is.</p></div>
+      <Clip name="insights" label="Filtering to students whose scores fell and opening one profile" class="reveal fit mt-6" style="--rest:15rem" />
+    </div>
+  </section>
+
+  <Devices />
+
+  <section aria-labelledby="price-title" class="section border-t border-ink/10">
+    <div class="shell max-w-[980px]"><h2 id="price-title" class="reveal h2">Coaching software pricing by institute size</h2>
+      <dl class="reveal mt-6 divide-y divide-line border-y border-line sm:mt-10">{plans.map(([n, p, t]) => <div class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-5 sm:grid-cols-[1.2fr_1.4fr_auto]"><dt class="font-display text-[20px] font-bold tracking-tight sm:text-[24px]">{n}</dt><dd class="text-[16px] text-ink-soft max-sm:order-3 max-sm:col-span-2">{t}</dd><dd class="font-display text-[24px] font-extrabold sm:text-[32px]">{p}<span class="font-sans text-[15px] font-normal text-ink-muted"> a month</span></dd></div>)}</dl>
+      <div class="reveal mt-6"><a href="/pricing" class="btn-line btn-lg max-sm:w-full">Find your plan</a></div></div>
+  </section>
+
+  <Related title="The tools institutes open every week" items={[
+    { id: 'marks', text: 'Plans the year’s tests by type and shows how many are done.' },
+    { id: 'parents', text: 'Gives each batch its own password, so parents see only that batch.' },
+    { id: 'reports', text: 'Prints a whole batch in one go before the parents’ meeting.' },
+  ]} />
+  <Faq faqs={faqs} title="Questions from coaching institutes" />
+  <Closing title="Publish Saturday’s results on Saturday" text="Add one batch, run one test through it and compare that with your usual weekend." />
+</Layout>

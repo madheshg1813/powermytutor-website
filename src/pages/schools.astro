@@ -1,0 +1,99 @@
+---
+import { ArrowRight, Check, Minus } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import sheet from '@/assets/product/doc-result-sheet.webp';
+import card from '@/assets/product/doc-report-card.webp';
+import ClassWall from '@/components/demos/ClassWall.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/schools';
+const title = 'Simple School Management Software | Power My Tutor';
+const description = 'School software for daily attendance, exam marks, report cards, monthly fees and results parents check on their phone. From $9 a month, every feature included.';
+const crumbs = [{ name: 'Schools', path }];
+const faqs = pageFaqs.schools;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('School management software', description) });
+const people = [
+  { who: 'The class teacher', tint: 'bg-mint', title: 'No adding up at midnight', text: 'Totals, percentages, grades and ranks appear as the marks are typed.' },
+  { who: 'The school office', tint: 'bg-[#fbf0c9]', title: 'No hunting through the fee book', text: 'The month shows what was billed, what came in and which families still owe.' },
+  { who: 'The principal', tint: 'bg-cream', title: 'No waiting for a summary', text: 'Compare sections, subjects and exams, and see which students need attention.' },
+];
+const year = [
+  { when: 'Before school opens', title: 'Add classes and sections', text: 'Create Class I to XII in one step, add a section to each, then paste in the students.' },
+  { when: 'Every morning', title: 'Take the register', text: 'Everyone starts present. Mark who is missing and message their parents.' },
+  { when: 'After each exam', title: 'Enter marks, share results', text: 'Parents open one link and see only the section their child is in.' },
+  { when: 'End of term', title: 'Print the report cards', text: 'One page for each student, ready for the parent-teacher meeting.' },
+];
+const covers = ['Daily attendance for each section', 'Unit tests, term exams and grades', 'Report cards and ranked result sheets', 'Monthly fee invoices and overdue lists', 'Results and messages for parents', 'Past academic years, kept to look back on'];
+const leaves = ['Period-by-period timetables', 'Admissions and online applications', 'Transport, library and hostel', 'Staff payroll and leave', 'Term or yearly fee plans', 'Separate logins for each teacher'];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="on-dark overflow-hidden bg-forest text-white">
+    <div class="shell grid gap-7 pt-3 pb-9 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-12">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Simple school management software</h1>
+        <p class="lead mt-4 max-w-[480px] !text-white/85">Attendance, exams, report cards and fees for every class and section, without a big system to learn.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/demo" class="btn-dark-line btn-lg">Watch the tour</a></div>
+      </div>
+      <ClassWall />
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2">Why small schools choose one app for the whole building</h2>
+      <ul tabindex="0" aria-label="Who it helps" class="reveal swipe mt-6 gap-3 max-md:-mx-5 max-md:scroll-px-5 max-md:px-5 md:grid md:grid-cols-3 md:gap-5 lg:mt-8">
+        {people.map((p) => <li class:list={['flex w-[80%] shrink-0 snap-start flex-col rounded-2xl p-5 sm:p-7 md:w-auto', p.tint]}><p class="text-[15px] font-semibold text-leaf">{p.who}</p><h3 class="mt-3 font-display text-[22px] leading-tight font-extrabold tracking-[-0.03em] lg:mt-8 lg:text-[27px]">{p.title}</h3><p class="mt-2 text-[16px] leading-relaxed text-ink-soft">{p.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How a school year runs in the app</h2>
+      <ol class="reveal mt-5 border-b border-line lg:mt-7">
+        {year.map((y) => <li class="grid gap-x-10 border-t border-line py-3.5 md:grid-cols-[210px_330px_1fr] md:items-baseline md:py-5"><p class="text-[15px] font-semibold text-leaf">{y.when}</p><h3 class="font-display text-[19px] font-bold tracking-tight lg:text-[22px]">{y.title}</h3><p class="mt-0.5 text-[16px] leading-relaxed text-ink-soft">{y.text}</p></li>)}
+      </ol>
+      <div class="reveal mt-6"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Set up your school <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="exam-title" class="section bg-mint">
+    <div class="shell grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+      <div class="reveal">
+        <h2 id="exam-title" class="h2">School report cards and rank lists from one set of marks</h2>
+        <p class="lead mt-3">Enter each exam once. The app prints a progress report for every student and a ranked sheet for the notice board, both with your school’s name and logo.</p>
+        <a href="/features/report-cards" class="btn-line btn-lg mt-5">Look at a report card</a>
+      </div>
+      <div class="reveal grid grid-cols-2 gap-3 sm:gap-5">
+        {[{ img: card, alt: 'A progress report with a student’s average, rank, chart and exam results' }, { img: sheet, alt: 'A result sheet with students ranked by marks' }].map((d) => <div class="aspect-[1/1.32] overflow-hidden rounded-lg bg-white shadow-shot"><Image src={d.img} alt={d.alt} widths={[180, 320, 640]} sizes="(min-width: 1024px) 300px, 44vw" quality={76} class="h-auto w-full" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="fit" aria-labelledby="fit-title" class="section">
+    <div class="shell max-w-[1040px]">
+      <h2 id="fit-title" class="reveal h2">What this school software covers, and what it doesn’t</h2>
+      <div class="reveal mt-5 grid gap-3 md:grid-cols-2 md:gap-5 lg:mt-7">
+        <div class="rounded-2xl border-2 border-green p-5 sm:p-7"><h3 class="font-display text-[20px] font-bold tracking-tight">In the app today</h3><ul class="mt-3 grid gap-2 text-[16px] sm:gap-3 sm:text-[17px]">{covers.map((c) => <li class="flex gap-3"><Check class="mt-1 size-[18px] shrink-0 text-leaf" aria-hidden="true" />{c}</li>)}</ul></div>
+        <div class="rounded-2xl border-2 border-line p-5 sm:p-7"><h3 class="font-display text-[20px] font-bold tracking-tight">Not in the app</h3><ul class="mt-3 grid gap-2 text-[16px] text-ink-soft sm:gap-3 sm:text-[17px]">{leaves.map((c) => <li class="flex gap-3"><Minus class="mt-1 size-[18px] shrink-0 text-ink-muted" aria-hidden="true" />{c}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <Related title="Where most schools begin" items={[
+    { id: 'attendance', text: 'Replaces the register in every classroom.' },
+    { id: 'marks', text: 'Takes a whole section’s marks from one spreadsheet column.' },
+    { id: 'fees', text: 'Raises the month’s fee invoices for each family.' },
+  ]} />
+  <Faq faqs={faqs} title="Questions from schools" />
+  <Closing title="Try it with one class first" text="Add a single section, take the register for a week, then bring in the rest of the school." />
+</Layout>

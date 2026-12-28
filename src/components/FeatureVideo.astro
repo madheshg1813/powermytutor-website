@@ -1,0 +1,25 @@
+---
+import Clip from '@/components/Clip.astro';
+
+/** The screen recording directly below a feature page's hero. `points` sit beside a phone recording. */
+interface Props { name: string; title: string; text: string; label: string; phone?: boolean; points?: string[] }
+const { name, title, text, label, phone = false, points = [] } = Astro.props;
+---
+
+<section id="watch" aria-labelledby="watch-title" class="section bg-white">
+  {phone ? (
+    <div class="shell grid gap-6 lg:max-w-[1000px] lg:grid-cols-[1fr_270px] lg:items-center lg:gap-20">
+      <div class="reveal">
+        <h2 id="watch-title" class="h2">{title}</h2>
+        <p class="lead mt-3">{text}</p>
+        <ol class="mt-5 grid gap-3 text-[16.5px] font-medium lg:mt-7 lg:gap-4 lg:text-[18px]">{points.map((p, i) => <li class="flex items-center gap-3"><span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-mint font-display text-[15px] font-bold text-leaf" aria-hidden="true">{i + 1}</span>{p}</li>)}</ol>
+      </div>
+      <Clip name={name} phone label={label} class="mx-auto w-[165px] lg:w-full" />
+    </div>
+  ) : (
+    <div class="shell">
+      <div class="reveal text-center"><h2 id="watch-title" class="h2">{title}</h2><p class="lead mx-auto mt-2">{text}</p></div>
+      <Clip name={name} label={label} class="fit mx-auto mt-6" style="--rest:17rem" />
+    </div>
+  )}
+</section>

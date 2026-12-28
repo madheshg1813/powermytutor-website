@@ -1,0 +1,17 @@
+---
+import { ChevronRight } from '@lucide/astro';
+interface Props { items: { name: string; path: string }[]; class?: string }
+const { items } = Astro.props;
+const all = [{ name: 'Home', path: '/' }, ...items];
+---
+
+<nav aria-label="Breadcrumb" class={Astro.props.class}>
+  <ol class="flex flex-wrap items-center text-[14px]">
+    {all.map((c, i) => (
+      <li class="flex items-center">
+        {i > 0 && <ChevronRight class="mx-1 size-3.5 opacity-60" aria-hidden="true" />}
+        {i < all.length - 1 ? <a href={c.path} class="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline">{c.name}</a> : <span aria-current="page" class="font-semibold">{c.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

@@ -1,0 +1,108 @@
+---
+import { ArrowDown, ArrowRight, Check } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import logo from '@/assets/brand/logo-160.png';
+import { plans, setupSteps } from '@/lib/content';
+import { site } from '@/lib/site';
+
+const students = [['Ishaan Rao', 'Class XI'], ['Nila Das', 'Class XI'], ['Kavin Balaji', 'Class XII']];
+---
+
+<!-- The line fills from step 1 to 3 as the section scrolls by, or as the steps are swiped on a phone. Without script or with less motion it is simply full. -->
+<section id="how" aria-labelledby="how-title" class="on-dark section relative overflow-hidden bg-ink text-white">
+  <div class="shell">
+    <h2 id="how-title" class="reveal h2">How to set up your tuition center app tonight</h2>
+    <div id="setup" class="setup relative mt-7">
+      <span class="line max-lg:hidden" aria-hidden="true"><i></i></span>
+      <ol id="setup-steps" tabindex="0" aria-label="Steps" class="swipe gap-5 max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 max-lg:pt-1.5 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible">
+        {setupSteps.map((s, i) => (
+          <li class="step on relative max-lg:flex max-lg:w-[82%] max-lg:shrink-0 max-lg:snap-start max-lg:flex-col sm:max-lg:w-[46%]" style={`--at:${i / 3}`}>
+            <span class="node" aria-hidden="true">{i + 1}</span>
+            <h3 class="font-display text-[20px] font-bold tracking-tight mt-4 lg:text-[22px]">{s.title}</h3>
+            <p class="mt-1 text-[16px] leading-relaxed text-white/80 lg:min-h-[52px]">{s.text}</p>
+            <div class="mt-4 flex flex-1 flex-col justify-center lg:flex-none rounded-2xl bg-white p-4 text-ink sm:p-5 lg:h-[272px]">
+              {i === 0 && (
+                <>
+                  <Image src={logo} alt="" height={104} class="mx-auto hidden h-[52px] w-auto lg:block" />
+                  <p class="text-center font-display text-[19px] font-bold tracking-tight lg:mt-3">Create your center</p>
+                  <a href={site.signupUrl} class="mt-4 flex min-h-[52px] items-center justify-center gap-3 rounded-lg border border-ink/25 text-[16.5px] font-semibold transition-colors hover:border-ink/60">
+                    <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" /><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" /><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" /><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" /></svg>
+                    Continue with Google
+                  </a>
+                </>
+              )}
+              {i === 1 && (
+                <div role="img" aria-label="Three plans by student count, with Growth selected" class="grid gap-2.5">
+                  {plans.map((p) => (
+                    <div class:list={['flex items-center gap-3 rounded-lg border-2 px-3.5 py-2.5', p.id === 'growth' ? 'border-green bg-mint' : 'border-line']}>
+                      <span class:list={['flex size-6 shrink-0 items-center justify-center rounded-full border-2', p.id === 'growth' ? 'border-green bg-green text-white' : 'border-ink/30']}>{p.id === 'growth' && <Check class="size-4" aria-hidden="true" />}</span>
+                      <span class="flex-1"><b class="block font-display text-[16.5px] leading-tight font-bold">{p.name}</b><span class="text-[14px] text-ink-muted">{p.students ? `Up to ${p.students.toLocaleString('en-US')} students` : 'No student limit'}</span></span>
+                      <b class="font-display text-[20px] font-extrabold tracking-tight">${p.monthly}</b>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {i === 2 && (
+                <div role="img" aria-label="Three students copied from an Excel sheet into the app, each marked ready">
+                  <div class="overflow-hidden rounded-lg border border-line text-[14px] tabular-nums"><div class="grid grid-cols-[34px_1fr_1fr] bg-[#1d7044] text-center text-[13px] text-white"><span></span><span class="py-0.5">A</span><span>B</span></div>{students.slice(0, 2).map(([n, c], k) => <div class="grid grid-cols-[34px_1fr_1fr] border-t border-line"><span class="bg-cream py-1 text-center text-ink-muted">{k + 2}</span><span class="border-l border-line px-2 py-1">{n}</span><span class="border-l border-line px-2 py-1">{c}</span></div>)}</div>
+                  <p class="flex items-center justify-center gap-2 py-1.5 text-[14px] font-semibold text-leaf"><ArrowDown class="size-4" aria-hidden="true" />Paste</p>
+                  <div class="grid gap-1.5">{students.map(([n, c], k) => <div class="paste flex items-center gap-2 rounded-lg bg-mint px-3 py-1.5 text-[15px]" style={`--k:${k}`}><b class="flex-1">{n}</b><span class="text-[14px] text-ink-soft">{c}</span><span class="flex items-center gap-1 text-[14px] font-semibold text-leaf"><Check class="size-4" aria-hidden="true" />Ready</span></div>)}</div>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="finish relative mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:mt-7">
+        <p class="flex items-center gap-3 font-display text-[1.5rem] font-extrabold tracking-[-0.03em] sm:text-[1.9rem]"><Check class="size-8 text-[#5fc88f]" aria-hidden="true" />Your center is ready</p>
+        <a href={site.signupUrl} class="btn-cta btn-lg">Start your center <ArrowRight class="size-4" aria-hidden="true" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .setup { --p: 1; --dim: #57514d; }
+  .line { position: absolute; left: 0; right: 0; top: 18px; height: 3px; border-radius: 9px; overflow: hidden; background: var(--dim); }
+  .line i { position: absolute; inset: 0; background: #5fc88f; transform-origin: left; transform: scaleX(var(--p)); }
+  .node { position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 39px; height: 39px; border-radius: 10px; background: #5fc88f; color: var(--color-ink); font-family: var(--font-display); font-size: 18px; font-weight: 800; box-shadow: 0 0 0 6px var(--color-ink); transition: background 0.3s, color 0.3s; }
+  .step:not(.on) .node { background: #3a3532; color: #fff; }
+  @media (max-width: 1023px) {
+    .step::before { content: ''; position: absolute; left: 0; right: -20px; top: 18px; height: 3px; background: linear-gradient(#5fc88f, #5fc88f) 0 / calc(var(--fill, 1) * 100%) 100% no-repeat var(--dim); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .paste { transition: opacity 0.4s, transform 0.4s; transition-delay: calc(var(--k) * 0.15s); }
+    .step:not(.on) .paste { opacity: 0; transform: translateY(-10px); }
+  }
+</style>
+
+<script>
+  const setup = document.getElementById('setup')!;
+  const list = document.getElementById('setup-steps')!;
+  const steps = [...setup.querySelectorAll<HTMLElement>('.step')];
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = window.matchMedia('(min-width: 1024px)');
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const vh = window.innerHeight;
+    // Side by side, the line follows the page. On a phone it follows the swipe, starting a little way in.
+    const room = list.scrollWidth - list.clientWidth;
+    const seen = wide.matches ? (vh * 0.8 - setup.getBoundingClientRect().top) / (vh * 0.5) : room > 0 ? 0.2 + (0.8 * list.scrollLeft) / room : 1;
+    const p = calm.matches ? 1 : Math.max(0, Math.min(1, seen));
+    setup.style.setProperty('--p', p.toFixed(3));
+    steps.forEach((s, i) => {
+      s.classList.toggle('on', p > 0 && p >= i / 3);
+      s.style.setProperty('--fill', Math.max(0, Math.min(1, p * 3 - i)).toFixed(3));
+    });
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  list.addEventListener('scroll', ask, { passive: true });
+  // Follows the page only while the section is near the screen.
+  new IntersectionObserver(([e]) => {
+    window[e.isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll', ask);
+    ask();
+  }, { rootMargin: '20% 0px' }).observe(setup);
+  calm.addEventListener('change', ask);
+  wide.addEventListener('change', ask);
+</script>

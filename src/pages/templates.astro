@@ -1,0 +1,74 @@
+---
+import { Download } from '@lucide/astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph } from '@/lib/schema';
+
+const path = '/templates';
+const title = 'Free Tuition Center Templates for Excel | Power My Tutor';
+const description = 'Free tuition templates for Excel and Google Sheets: attendance register, marks sheet, fee tracker and student list, with the formulas already filled in.';
+const crumbs = [{ name: 'Templates', path }];
+const faqs = pageFaqs.templates;
+const graph = pageGraph({ path, title, description, crumbs, faqs });
+const sheets = [
+  { id: 'attendance', file: 'attendance-register', name: 'Tuition attendance register', text: 'One month on one sheet. Type P or A under each date and the percentage works itself out.', head: ['Roll', 'Name', '1', '2', '3', '4', '%'], rows: [['1', 'Asha Raman', 'P', 'P', 'P', 'P', '100'], ['2', 'Imran Khan', 'P', 'A', 'P', 'P', '75'], ['3', 'Neel Shah', 'P', 'P', 'A', 'A', '50']] },
+  { id: 'marks', file: 'marks-sheet', name: 'Marks sheet with grades and ranks', text: 'Enter the maximum marks once, then each score. Percentage, grade, rank and class average follow.', head: ['Roll', 'Name', 'Marks', '%', 'Grade', 'Rank'], rows: [['1', 'Asha Raman', '45', '90', 'A+', '1'], ['2', 'Imran Khan', '33', '66', 'B', '3'], ['3', 'Neel Shah', '38', '76', 'B+', '2']] },
+  { id: 'fees', file: 'fee-tracker', name: 'Tuition fee tracker', text: 'Fee, due date and amount paid for each student. It marks them paid, unpaid or overdue by today’s date.', head: ['Name', 'Fee', 'Paid', 'Balance', 'Status'], rows: [['Asha Raman', '2000', '2000', '0', 'Paid'], ['Imran Khan', '2000', '0', '2000', 'Overdue'], ['Neel Shah', '2500', '1000', '1500', 'Unpaid']] },
+  { id: 'students', file: 'student-list', name: 'Student list with parent contacts', text: 'Class, batch, roll number and parent details. The headings match the app, so it can be imported later.', head: ['Name', 'Class', 'Batch', 'Roll'], rows: [['Asha Raman', 'Class X', 'Morning', '1'], ['Imran Khan', 'Class X', 'Morning', '2'], ['Neel Shah', 'Class X', 'Morning', '3']] },
+];
+const steps = [['Download', 'Pick a sheet. It saves as a CSV file.'], ['Open', 'Double-click it for Excel. In Google Sheets, use File, then Import.'], ['Save a copy', 'Save as an Excel or Google file, so your formulas are kept.']];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="bg-mint">
+    <div class="shell pt-3 pb-10 sm:pb-16">
+      <Crumbs items={crumbs} />
+      <h1 class="mt-3 max-w-[860px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Free tuition center templates for Excel</h1>
+      <p class="lead mt-4 max-w-[560px] sm:mt-6">Four sheets that cover the week. No sign-up and no email address.</p>
+      <div class="mt-6 grid grid-cols-2 gap-2.5 sm:mt-9 lg:grid-cols-4">
+        {sheets.map((s) => <a href={path} data-jump={s.id} class="flex min-h-14 items-center rounded-lg border border-ink/15 bg-white px-4 text-[15px] leading-tight font-semibold hover:border-ink/45">{s.name}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell grid gap-4 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <h2 id="why-title" class="reveal h2">Why start with a sheet that already adds up</h2>
+      <div class="reveal"><p class="lead">Most homemade sheets break when a row is added or someone types over a formula. These are kept plain on purpose: one row for each student, one job for each file, and totals at the end of the row.</p><p class="lead mt-3">They come with five sample names. Replace them with your own and copy the last row down for more.</p></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How to open a template in Excel or Google Sheets</h2>
+      <ol class="reveal mt-6 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-8">{steps.map(([t, x], i) => <li class="border-t-4 border-green pt-4"><h3 class="font-display text-[20px] font-bold tracking-tight">{i + 1}. {t}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{x}</p></li>)}</ol>
+    </div>
+  </section>
+
+  {sheets.map((s, i) => (
+    <section id={s.id} aria-labelledby={`${s.id}-title`} class="section border-t border-ink/10">
+      <div class="shell grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div class:list={['reveal', i % 2 && 'lg:order-2']}>
+          <h2 id={`${s.id}-title`} class="h2">{s.name}</h2>
+          <p class="lead mt-3">{s.text}</p>
+          <a href={`/templates/${s.file}.csv`} download class="btn-cta btn-lg mt-6 max-sm:w-full"><Download class="size-4" aria-hidden="true" />Download the {s.id === 'attendance' ? 'register' : s.id === 'marks' ? 'marks sheet' : s.id === 'fees' ? 'fee tracker' : 'student list'}</a>
+        </div>
+        <div class="reveal min-w-0 overflow-x-auto rounded-xl border border-line shadow-soft" tabindex="0" role="region" aria-label={`Preview: ${s.name}`}>
+          <table class="w-full text-left text-[15px] tabular-nums"><thead><tr class="bg-leaf text-white">{s.head.map((h) => <th scope="col" class="px-3 py-3 font-semibold sm:px-4">{h}</th>)}</tr></thead><tbody class="divide-y divide-line">{s.rows.map((r) => <tr class="divide-x divide-line">{r.map((c) => <td class:list={['px-3 py-3 whitespace-nowrap sm:px-4', (c === 'A' || c === 'Overdue') && 'bg-[#fbe9e7] font-semibold text-[#9c2115]', c === 'Paid' && 'bg-mint font-semibold text-leaf']}>{c}</td>)}</tr>)}</tbody></table>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <Related title="When a sheet stops being enough" items={[
+    { id: 'attendance', text: 'Marks a batch in a few taps and writes the message to absent students’ parents.' },
+    { id: 'marks', text: 'Keeps every test, so report cards and rankings come from the same numbers.' },
+    { id: 'fees', text: 'Makes the invoices each month instead of waiting for you to type them.' },
+  ]} />
+  <Faq faqs={faqs} title="Template questions" />
+  <Closing title="Bring your sheet with you" text="Paste the student list into the app and your batches are ready to mark." link={{ label: 'Read the guides', href: '/guides' }} />
+</Layout>

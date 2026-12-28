@@ -1,0 +1,98 @@
+---
+import { Play } from '@lucide/astro';
+import { clock, tour } from '@/lib/guides';
+import { icons } from '@/lib/icons';
+
+/**
+ * The full product tour beside its chapters. Pointing at a chapter previews it; pressing one plays from there.
+ * No video is downloaded until someone presses play.
+ */
+const icon = { ...icons, setup: icons.user };
+const still = (clip: string) => (clip === 'attendance' ? '/media/tour.webp' : `/media/tour-${clip}.webp`);
+---
+
+<div class="tour on-dark overflow-hidden rounded-2xl bg-forest p-2.5 text-white shadow-shot sm:p-4 lg:grid lg:grid-cols-[1fr_248px] lg:gap-4 lg:rounded-3xl">
+  <div class="relative aspect-video overflow-hidden rounded-xl bg-mint ring-1 ring-white/20 lg:rounded-2xl">
+    <video id="tour" width="1600" height="900" playsinline preload="none" poster="/media/tour.webp" src="/media/tour.mp4" aria-label="Product tour with on-screen captions and no sound" class="absolute inset-0 size-full object-cover"></video>
+    <button id="tour-play" type="button" class="group absolute inset-0 cursor-pointer text-ink" aria-label="Play the product tour">
+      <span class="pill absolute bottom-[8%] left-[4%] flex items-center gap-2 rounded-full bg-white p-1.5 pr-3 text-left transition-transform group-hover:scale-[1.04] sm:bottom-[17%] sm:left-[5%] sm:gap-3 sm:p-2 sm:pr-5">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-green text-white sm:size-12"><Play class="ml-0.5 size-3.5 fill-current sm:size-5" aria-hidden="true" /></span>
+        <span class="leading-tight"><b class="hidden font-display text-[16px] font-bold whitespace-nowrap sm:block">Play the tour</b><span class="block text-[13.5px] font-semibold tabular-nums sm:font-normal sm:text-ink-soft">{clock(tour.seconds)}</span></span>
+      </span>
+    </button>
+  </div>
+  <ol class="swipe mt-2.5 gap-2 lg:mt-0 lg:grid lg:grid-rows-7 lg:gap-1.5 lg:overflow-visible" aria-label="Tour chapters">
+    {tour.chapters.map((c) => {
+      const Icon = icon[c.clip];
+      return (
+        <li class="shrink-0 snap-start">
+          <button type="button" data-at={c.at} data-still={still(c.clip)} data-on={c.clip === 'attendance' || undefined} class="chapter relative flex h-full min-h-12 w-full items-center gap-3 overflow-hidden rounded-xl px-3 text-left whitespace-nowrap">
+            <span class="badge flex size-8 shrink-0 items-center justify-center rounded-lg"><Icon class="size-[17px]" aria-hidden="true" /></span>
+            <b class="flex-1 text-[15px] font-semibold">{c.title}</b>
+            <span class="text-[13.5px] tabular-nums opacity-80">{clock(c.at)}</span>
+            <i class="bar" aria-hidden="true"></i>
+          </button>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<style>
+  .pill { box-shadow: 0 0 0 1px rgb(28 25 23 / 0.08), 0 16px 32px -12px rgb(14 59 36 / 0.55); }
+  .chapter { background: rgb(255 255 255 / 0.08); transition: background 0.2s, color 0.2s; }
+  .chapter:hover { background: rgb(255 255 255 / 0.16); }
+  .badge { background: rgb(255 255 255 / 0.12); }
+  .chapter[data-on] { background: #fff; color: var(--color-ink); }
+  .chapter[data-on] .badge { background: var(--color-mint); color: var(--color-leaf); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--color-green); transform: scaleX(var(--done, 0)); transform-origin: left; }
+</style>
+
+<script>
+  const video = document.getElementById('tour') as HTMLVideoElement;
+  const cover = document.getElementById('tour-play')!;
+  const chapters = [...document.querySelectorAll<HTMLButtonElement>('.chapter')];
+  const starts = chapters.map((c) => Number(c.dataset.at));
+  const list = chapters[0].closest('ol')!;
+  const light = (now?: HTMLButtonElement) => chapters.forEach((c) => c.toggleAttribute('data-on', c === now));
+  const begin = (at?: number) => {
+    cover.hidden = true;
+    video.controls = true;
+    if (at !== undefined) video.currentTime = at + 0.3;
+    video.play().catch(() => {});
+    video.focus({ preventScroll: true });
+  };
+  cover.addEventListener('click', () => begin());
+  chapters.forEach((c) => {
+    c.addEventListener('click', () => begin(Number(c.dataset.at)));
+    // Before the tour starts, pointing at a chapter shows its picture.
+    const peek = () => { if (!cover.hidden) { video.poster = c.dataset.still!; light(c); } };
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') peek(); });
+    c.addEventListener('focus', peek);
+  });
+  let last = -1;
+  video.addEventListener('timeupdate', () => {
+    if (!cover.hidden) return;
+    const t = video.currentTime;
+    const i = starts.filter((s) => s <= t).length - 1;
+    chapters.forEach((c, k) => {
+      const end = starts[k + 1] ?? (video.duration || starts[k] + 12);
+      c.style.setProperty('--done', k === i ? Math.min(1, (t - starts[k]) / (end - starts[k])).toFixed(3) : '0');
+      if (k === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+    });
+    if (i === last) return;
+    last = i;
+    light(chapters[i]);
+    if (i >= 0) list.scrollTo({ left: chapters[i].parentElement!.offsetLeft - 20, behavior: 'smooth' });
+  });
+  // At the end, offer the tour again.
+  video.addEventListener('ended', () => {
+    video.controls = false;
+    cover.hidden = false;
+    last = -1;
+    chapters.forEach((c) => { c.style.setProperty('--done', '0'); c.removeAttribute('aria-current'); });
+    light(chapters[1]);
+    video.poster = chapters[1].dataset.still!;
+    video.load();
+  });
+</script>

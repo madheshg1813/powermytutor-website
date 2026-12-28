@@ -1,0 +1,50 @@
+---
+/** Pick a billing day and see the month play out. Days stop at 28, as they do in the app. */
+---
+
+<div id="fee-month" class="grid gap-5 lg:grid-cols-[320px_1fr] lg:gap-10">
+  <div class="grid gap-5 self-start sm:grid-cols-2 lg:grid-cols-1">
+    <label class="block"><span class="flex justify-between text-[15px] font-semibold">Billing day <output data-day-out class="tabular-nums"></output></span><input data-day type="range" min="1" max="28" value="1" class="range" /></label>
+    <label class="block"><span class="flex justify-between text-[15px] font-semibold">Days to pay <output data-due-out class="tabular-nums"></output></span><input data-due type="range" min="0" max="20" value="7" class="range" /></label>
+    <ol class="grid gap-3 text-[15px] leading-snug sm:col-span-2 lg:col-span-1" aria-live="polite">
+      <li class="flex gap-3"><i class="key bg-forest"></i><span><b data-made></b> Invoices are created for every active student.</span></li>
+      <li class="flex gap-3"><i class="key bg-[#f2c14b]"></i><span><b data-by></b> Payment is due.</span></li>
+      <li class="flex gap-3"><i class="key bg-[#a4201c]"></i><span><b data-late></b> Anything unpaid moves to the overdue list.</span></li>
+    </ol>
+  </div>
+  <div class="rounded-3xl border border-line bg-white p-4 sm:p-7">
+    <p class="font-display text-[18px] font-bold tracking-tight">June and July</p>
+    <div class="mt-4 grid grid-cols-7 gap-1.5 text-center text-[13px] font-semibold tabular-nums sm:gap-2.5 sm:text-[15px]" aria-hidden="true">
+      {Array.from({ length: 49 }, (_, i) => <span data-cell={i + 1} class="cell">{i < 30 ? i + 1 : i - 29}</span>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .key { width: 14px; height: 14px; margin-top: 3px; border-radius: 5px; flex: none; }
+  .range { width: 100%; height: 44px; accent-color: var(--color-leaf); cursor: pointer; }
+  .cell { display: grid; place-items: center; height: clamp(34px, 5vw, 50px); border-radius: 12px; background: var(--color-cream); color: var(--color-ink-muted); transition: background 0.2s, color 0.2s; }
+  .cell[data-is='wait'] { background: var(--color-mint); color: var(--color-leaf); }
+  .cell[data-is='made'] { background: var(--color-forest); color: #fff; }
+  .cell[data-is='due'] { background: #f2c14b; color: var(--color-ink); }
+  .cell[data-is='late'] { background: #a4201c; color: #fff; }
+  .cell[data-is='after'] { background: #fbf3f2; }
+</style>
+
+<script>
+  const root = document.getElementById('fee-month')!;
+  const day = root.querySelector<HTMLInputElement>('[data-day]')!;
+  const due = root.querySelector<HTMLInputElement>('[data-due]')!;
+  const put = (k: string, v: string) => { root.querySelector(`[data-${k}]`)!.textContent = v; };
+  const date = (n: number) => (n <= 30 ? `${n} June.` : `${n - 30} July.`);
+  const draw = () => {
+    const made = +day.value, by = made + +due.value;
+    put('day-out', day.value); put('due-out', due.value);
+    put('made', date(made)); put('by', date(by)); put('late', date(by + 1));
+    root.querySelectorAll<HTMLElement>('[data-cell]').forEach((c) => {
+      const n = +c.dataset.cell!;
+      c.dataset.is = n === by ? 'due' : n === made ? 'made' : n > made && n < by ? 'wait' : n === by + 1 ? 'late' : n > by ? 'after' : '';
+    });
+  };
+  day.addEventListener('input', draw); due.addEventListener('input', draw); draw();
+</script>

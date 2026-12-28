@@ -1,0 +1,60 @@
+---
+import { LockKeyhole, Pause, Play } from '@lucide/astro';
+
+/**
+ * A short, silent screen recording of the app from public/media. It loads and plays only while it is on screen,
+ * has a pause button, and stays still for people who ask for less motion.
+ */
+interface Props { name: string; label: string; phone?: boolean; eager?: boolean; class?: string; style?: string }
+const { name, label, phone = false, eager = false } = Astro.props;
+const size = phone ? { width: 480, height: 1038 } : { width: 1280, height: 800 };
+---
+
+<div class:list={['clip relative overflow-hidden', phone ? 'phone' : 'rounded-xl bg-white shadow-shot', Astro.props.class]} style={Astro.props.style}>
+  {!phone && (
+    <div class="relative flex h-6 items-center justify-center border-b border-ink/10 bg-cream text-[10px] text-ink-muted sm:h-8 sm:text-[12px]" aria-hidden="true">
+      <span class="absolute left-3 flex gap-1.5"><i></i><i></i><i></i></span>
+      <LockKeyhole class="mr-1.5 size-3" />app.powermytutor.com
+    </div>
+  )}
+  <video {...size} muted loop playsinline preload="none" poster={`/media/${name}.webp`} aria-label={label} data-src={`/media/${name}.mp4`} data-eager={eager || undefined} class:list={['block h-auto w-full bg-cream', phone && 'rounded-[1.3rem]']}></video>
+  <button type="button" class="absolute right-2.5 bottom-2.5 inline-flex size-11 items-center justify-center rounded-lg bg-ink/75 text-white hover:bg-ink" aria-label={`Play video: ${label}`}>
+    <Play class="play size-4" aria-hidden="true" /><Pause class="pause size-4" aria-hidden="true" />
+  </button>
+</div>
+
+<style>
+  i { width: 8px; height: 8px; border-radius: 99px; background: rgb(28 25 23 / 0.16); }
+  .clip:not([data-playing]) .pause, .clip[data-playing] .play { display: none; }
+</style>
+
+<script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting && !v.dataset.stopped && !calm.matches) play(v);
+      else if (!e.isIntersecting) v.pause();
+    }
+  }, { threshold: 0.35 });
+  const play = (v: HTMLVideoElement) => {
+    if (!v.src) v.src = v.dataset.src!;
+    v.play().catch(() => {}); // refused in low-power mode: the poster and the play button stay
+  };
+  const start = () => document.querySelectorAll<HTMLVideoElement>('.clip video').forEach((v) => {
+    const box = v.closest<HTMLElement>('.clip')!;
+    const button = box.querySelector('button')!;
+    const paint = () => {
+      box.toggleAttribute('data-playing', !v.paused);
+      button.setAttribute('aria-label', `${v.paused ? 'Play' : 'Pause'} video: ${v.getAttribute('aria-label')}`);
+    };
+    v.addEventListener('play', paint);
+    v.addEventListener('pause', paint);
+    button.addEventListener('click', () => {
+      if (v.paused) { delete v.dataset.stopped; play(v); } else { v.dataset.stopped = '1'; v.pause(); }
+    });
+    watch.observe(v);
+  });
+  // After the page has loaded, so a video never competes with the text and images.
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+</script>

@@ -1,0 +1,26 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import phone from '@/assets/product/ph-attendance.webp';
+import reports from '@/assets/product/win-reports.webp';
+import wide from '@/assets/product/win-performance.webp';
+import { audiences } from '@/lib/guides';
+
+const looks = [{ img: phone, tint: 'bg-[#fbf0c9]' }, { img: wide, tint: 'bg-mint' }, { img: reports, tint: 'bg-cream' }];
+---
+
+<section id="who" aria-labelledby="who-title" class="section border-t border-ink/10">
+  <div class="shell">
+    <h2 id="who-title" class="reveal h2">Made for home tutors, coaching institutes and schools</h2>
+    <ul class="reveal swipe mt-6 gap-3 max-md:-mx-5 max-md:scroll-px-5 max-md:px-5 md:grid md:grid-cols-3 md:gap-5">
+      {audiences.map((a, i) => (
+        <li class="w-[80%] shrink-0 snap-start md:w-auto"><a href={a.href} class:list={['group flex h-full flex-col overflow-hidden rounded-2xl', looks[i].tint]}>
+          <span class="p-5 lg:p-7"><h3 class="flex items-center justify-between font-display text-[1.4rem] font-extrabold tracking-[-0.03em] lg:text-[1.6rem]">{a.label}<ArrowRight class="size-6 shrink-0 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></h3><span class="mt-1.5 block text-[16px] leading-relaxed text-ink-soft sm:text-[17px]">{a.text}</span></span>
+          <span class="mt-auto flex h-40 overflow-hidden pl-5 sm:h-56 lg:h-60 lg:px-7" aria-hidden="true">
+            <Image src={looks[i].img} alt="" widths={[260, 520, 1000]} sizes={i ? '(min-width: 1024px) 700px, 120vw' : '260px'} quality={76} class:list={['h-auto self-start border border-b-0 border-ink/10', i ? 'w-[170%] max-w-none rounded-tl-xl' : 'w-[190px] rounded-t-[1.4rem] lg:w-[230px]']} />
+          </span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>

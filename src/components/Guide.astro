@@ -1,0 +1,67 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Closing from './Closing.astro';
+import Crumbs from './Crumbs.astro';
+import Faq from './Faq.astro';
+import Layout from '@/layouts/Layout.astro';
+import type { Faq as Item } from '@/lib/faqs';
+import { guides } from '@/lib/guides';
+import { pageGraph } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+/** Frame for an article: headline, contents beside the text, FAQ, and the other guides. */
+interface Props { path: string; title: string; description: string; h1: string; lead: string; sections: { id: string; label: string }[]; faqs: Item[]; faqTitle: string; moreTitle: string; closing: { title: string; text: string; link?: { label: string; href: string } } }
+const { path, title, description, h1, lead, sections, faqs, faqTitle, moreTitle, closing } = Astro.props;
+const me = guides.find((g) => g.href === path)!;
+const crumbs = [{ name: 'Guides', path: '/guides' }, { name: me.label, path }];
+const url = site.url + path;
+const org = { '@id': `${site.url}/#organization` };
+const graph = [
+  ...pageGraph({ path, title, description, crumbs, faqs }),
+  { '@type': 'Article', '@id': `${url}#article`, headline: h1, description, image: `${site.url}/og.jpg`, datePublished: '2026-12-28', dateModified: '2026-12-28', inLanguage: 'en-IN', author: org, publisher: org, mainEntityOfPage: { '@id': `${url}#webpage` } },
+];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="border-b border-ink/10">
+    <div class="shell pt-3 pb-10 sm:pb-16">
+      <Crumbs items={crumbs} />
+      <h1 class="mt-3 max-w-[900px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">{h1}</h1>
+      <p class="lead mt-4 max-w-[640px] sm:mt-6">{lead}</p>
+      <p class="mt-4 text-[14.5px] text-ink-muted">{me.minutes} minute read</p>
+    </div>
+  </section>
+
+  <div class="shell grid gap-6 py-8 sm:py-16 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
+    <nav aria-label="On this page" class="min-w-0 lg:sticky lg:top-24 lg:self-start">
+      <ul class="swipe gap-2 lg:block">
+        {sections.map((s) => <li class="shrink-0"><a href={path} data-jump={s.id} class="flex min-h-11 items-center rounded-lg border border-line px-3.5 text-[15px] whitespace-nowrap text-ink-soft hover:text-ink max-lg:bg-white lg:rounded-none lg:border-0 lg:border-l-2 lg:whitespace-normal lg:hover:border-green">{s.label}</a></li>)}
+      </ul>
+    </nav>
+    <article class="guide min-w-0"><slot /></article>
+  </div>
+
+  <Faq faqs={faqs} title={faqTitle} />
+  <section aria-labelledby="more-title" class="border-t border-ink/10 py-10 sm:py-16">
+    <div class="shell">
+      <h2 id="more-title" class="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] sm:text-[1.8rem]">{moreTitle}</h2>
+      <ul class="mt-4 grid gap-3 sm:mt-7 md:grid-cols-3">
+        {[...guides.filter((g) => g !== me), { href: '/templates', label: 'Free spreadsheet templates', text: 'Register, marks sheet, fee tracker and student list.' }].map((g) => (
+          <li><a href={g.href} class="group flex h-full flex-col rounded-2xl border border-line p-5 transition-colors hover:border-ink/40"><b class="font-display text-[18px] font-bold tracking-tight">{g.label}</b><span class="mt-1 text-[15px] text-ink-soft">{g.text}</span><ArrowRight class="mt-auto size-5 pt-1 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Closing {...closing} />
+</Layout>
+
+<style is:global>
+  .guide > section { max-width: 760px; margin-bottom: 3rem; }
+  .guide > section.wide { max-width: none; }
+  .guide > section:last-child { margin-bottom: 0; }
+  .guide h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+  .guide h2 + * { margin-top: 1rem; }
+  .guide p.t, .guide li.t { font-size: 17px; line-height: 1.7; color: var(--color-ink-soft); }
+  .guide p.t + p.t { margin-top: 0.9rem; }
+  .guide a.link { color: var(--color-leaf); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+</style>

@@ -1,0 +1,6 @@
+﻿Roll,Name,Marks,Percentage,Grade,Rank,,Out of,Class average %
+1,Asha Raman,,"=IF(ISNUMBER(C2),ROUND(100*C2/$H$2,1),"""")","=IF(D2="""","""",IF(D2>=90,""A+"",IF(D2>=80,""A"",IF(D2>=70,""B+"",IF(D2>=60,""B"",IF(D2>=50,""C"",IF(D2>=35,""D"",""F"")))))))","=IF(ISNUMBER(C2),RANK(C2,$C$2:$C$41),"""")",,50,"=IF(COUNT(D2:D41)=0,"""",ROUND(AVERAGE(D2:D41),1))"
+2,Imran Khan,,"=IF(ISNUMBER(C3),ROUND(100*C3/$H$2,1),"""")","=IF(D3="""","""",IF(D3>=90,""A+"",IF(D3>=80,""A"",IF(D3>=70,""B+"",IF(D3>=60,""B"",IF(D3>=50,""C"",IF(D3>=35,""D"",""F"")))))))","=IF(ISNUMBER(C3),RANK(C3,$C$2:$C$41),"""")"
+3,Neel Shah,,"=IF(ISNUMBER(C4),ROUND(100*C4/$H$2,1),"""")","=IF(D4="""","""",IF(D4>=90,""A+"",IF(D4>=80,""A"",IF(D4>=70,""B+"",IF(D4>=60,""B"",IF(D4>=50,""C"",IF(D4>=35,""D"",""F"")))))))","=IF(ISNUMBER(C4),RANK(C4,$C$2:$C$41),"""")"
+4,Priya Das,,"=IF(ISNUMBER(C5),ROUND(100*C5/$H$2,1),"""")","=IF(D5="""","""",IF(D5>=90,""A+"",IF(D5>=80,""A"",IF(D5>=70,""B+"",IF(D5>=60,""B"",IF(D5>=50,""C"",IF(D5>=35,""D"",""F"")))))))","=IF(ISNUMBER(C5),RANK(C5,$C$2:$C$41),"""")"
+5,Ravi Kumar,,"=IF(ISNUMBER(C6),ROUND(100*C6/$H$2,1),"""")","=IF(D6="""","""",IF(D6>=90,""A+"",IF(D6>=80,""A"",IF(D6>=70,""B+"",IF(D6>=60,""B"",IF(D6>=50,""C"",IF(D6>=35,""D"",""F"")))))))","=IF(ISNUMBER(C6),RANK(C6,$C$2:$C$41),"""")"

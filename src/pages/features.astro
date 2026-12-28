@@ -1,0 +1,112 @@
+---
+import { ArrowRight, CalendarCheck, FileText, MessageCircle, PencilLine, Receipt } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import attendance from '@/assets/product/win-attendance.webp';
+import bulk from '@/assets/product/ui-bulk-add.webp';
+import card from '@/assets/product/doc-report-card.webp';
+import fees from '@/assets/product/win-fees.webp';
+import insights from '@/assets/product/win-insights.webp';
+import marks from '@/assets/product/win-marks.webp';
+import results from '@/assets/product/ph-results.webp';
+import Tools from '@/components/Tools.astro';
+import Window from '@/components/Window.astro';
+import { features } from '@/lib/features';
+import Clip from '@/components/Clip.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/features';
+const title = 'Tuition Center Software Features | Power My Tutor';
+const description = 'Every tuition center software feature in one place: batches, attendance, exams, marks, fees, parent results, report cards and insights. All in every plan.';
+const crumbs = [{ name: 'Features', path }];
+const faqs = pageFaqs.features;
+const graph = pageGraph({ path, title, description, crumbs, faqs });
+
+const shots = { attendance, marks, fees, insights } as const;
+const more = {
+  attendance: ['Batches listed by the day they meet', 'WhatsApp message for each absent student', 'Low attendance list with your own limit'],
+  marks: ['Your own exam types and yearly targets', 'Paste from Excel, CSV or Google Sheets', 'Grades worked out from your scale'],
+  fees: ['Invoices made on your billing day', 'UPI ID and QR code on each one', 'Receipts, and a CSV of every month'],
+  parents: ['No app or account for parents', 'A password for each test and batch', 'Class average, top three and full ranking'],
+  reports: ['One student or the whole batch', 'Your logo, address and title', 'Ranked result sheets for each exam'],
+  insights: ['Low, falling and absent students', 'Rankings by class, batch and exam type', 'Teachers compared by their batches'],
+};
+const why = [
+  { q: 'Will it fit how I teach?', a: 'You name the classes, subjects, exam types and grades. The app follows your words.' },
+  { q: 'Will my staff cope?', a: 'If you can use WhatsApp and a spreadsheet, you can use this. Most jobs are one screen.' },
+  { q: 'Will I outgrow it?', a: 'Pro has no student limit, and you can add a branch whenever you open one.' },
+];
+const flow = [
+  { icon: CalendarCheck, text: 'the register' }, { icon: PencilLine, text: 'the marks sheet' }, { icon: Receipt, text: 'the monthly invoice' },
+  { icon: MessageCircle, text: 'the results link' }, { icon: FileText, text: 'the report card' },
+];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="overflow-hidden">
+    <div class="shell pt-3 text-center">
+      <Crumbs items={crumbs} class="flex justify-center" />
+      <h1 class="mx-auto mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[clamp(2.5rem,3.5vw,3rem)]">Tuition center software features in every plan</h1>
+      <p class="lead mx-auto mt-4 max-w-[560px] lg:mt-3">Six main tools and the records behind them. Nothing here is an add-on.</p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row lg:mt-5"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/pricing" class="btn-line btn-lg">See pricing</a></div>
+      <Clip name="setup" label="Pasting three students from a spreadsheet into the app" eager class="fit mx-auto mt-8 mb-8 lg:mt-7" style="--rest:20.5rem" />
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[780px]">Why it suits a coaching center, not a school</h2>
+      <dl class="reveal mt-7 grid gap-5 sm:mt-12 md:grid-cols-3 md:gap-10">
+        {why.map((w) => <div class="border-l-4 border-green pl-5"><dt class="font-display text-[19px] font-bold tracking-tight sm:text-[22px]">{w.q}</dt><dd class="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{w.a}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section bg-white">
+    <div class="shell grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+      <div>
+        <h2 id="how-title" class="reveal h2">How one student record runs the whole center</h2>
+        <p class="lead mt-4">Paste your list from Excel once. From then on, each student is already on:</p>
+        <ul class="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
+          {flow.map((f) => <li class="flex items-center gap-2.5 text-[15px] leading-tight font-medium sm:text-[17px]"><span class="icon-box"><f.icon aria-hidden="true" /></span>{f.text}</li>)}
+        </ul>
+        <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Add your students <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+      </div>
+      <Image src={bulk} alt="Adding three students in bulk: pasted rows, each marked ready" widths={[380, 760, 1200]} sizes="(min-width: 1024px) 540px, 92vw" quality={78} class="reveal h-auto w-full rounded-3xl shadow-shot" />
+    </div>
+  </section>
+
+  <section aria-labelledby="six-title" class="section">
+    <div class="shell">
+      <h2 id="six-title" class="reveal h2">The six tools for running a tuition center</h2>
+      <div class="mt-4 sm:mt-8">
+        {features.map((f, i) => (
+          <article class="reveal grid gap-5 border-t border-line py-6 sm:py-9 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div class:list={[i % 2 && 'lg:order-2']}>
+              <h3 class="font-display text-[1.6rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-[2.1rem]">{f.title}</h3>
+              <p class="lead mt-2">{f.text}</p>
+              <ul class="mt-4 grid gap-2 text-[16px] max-sm:hidden">{more[f.id].map((m) => <li class="flex gap-3"><i class="mt-[9px] size-2 shrink-0 rounded-full bg-green"></i>{m}</li>)}</ul>
+              <a href={f.href} class="btn-line mt-5">More about {f.label.toLowerCase()} <ArrowRight class="size-4" aria-hidden="true" /></a>
+            </div>
+            {f.id === 'parents' || f.id === 'reports' ? (
+              <div class:list={['relative h-[260px] overflow-hidden rounded-3xl sm:h-[380px]', f.id === 'parents' ? 'bg-forest' : 'bg-[#f2c14b]']}>
+                {f.id === 'parents'
+                  ? <div class="absolute top-8 left-1/2 w-[210px] -translate-x-1/2 rounded-t-[1.8rem] bg-ink p-1.5 pb-0 sm:w-[270px]"><Image src={results} alt="Results on a parent’s phone" widths={[270, 540]} sizes="260px" quality={74} class="h-auto w-full rounded-t-[1.5rem]" /></div>
+                  : <Image src={card} alt="The top of a printed report card" widths={[320, 640, 900]} sizes="(min-width: 1024px) 420px, 74vw" quality={74} class="absolute top-8 left-1/2 h-auto w-[78%] -translate-x-1/2 rounded-t-md shadow-2xl" />}
+              </div>
+            ) : <Window src={shots[f.id as keyof typeof shots]} alt={`The ${f.label} screen in the app`} sizes="(min-width: 1024px) 540px, 92vw" />}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Tools />
+  <Faq faqs={faqs} title="Questions about the features" />
+  <Closing title="Get every feature from the first day" text="Choose a plan by student count and start with the tool you need most." />
+</Layout>

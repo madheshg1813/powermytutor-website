@@ -1,0 +1,137 @@
+---
+import { ArrowRight, Download, FileText, Printer } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import card from '@/assets/product/doc-report-card.webp';
+import reports from '@/assets/product/win-reports.webp';
+import sheet from '@/assets/product/doc-result-sheet.webp';
+import Related from '@/components/Related.astro';
+import FeatureVideo from '@/components/FeatureVideo.astro';
+import Window from '@/components/Window.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/features/report-cards';
+const title = 'Report Card Maker for Tuition Centers | Power My Tutor';
+const description = 'Print a report card for every student from the marks you already entered, with scores, rank, a progress chart and remarks. One student or the whole batch.';
+const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Report cards', path }];
+const faqs = pageFaqs.reports;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Report card maker', description) });
+
+const why = [
+  { title: 'Nothing to copy out', text: 'The card is built from marks already in the app.' },
+  { title: 'Your name at the top', text: 'Logo, address, phone and a title you choose.' },
+  { title: 'Ready to sign', text: 'Lines for the teacher, the director and the parent.' },
+];
+// Where each part sits on the card, as a percentage of its height.
+const parts = [
+  { title: 'Year at a glance', text: 'Average, grade, class rank, best score and exams attended.', top: 17.6, height: 6.4 },
+  { title: 'Score by exam', text: 'The student’s line against the class average, so parents can see the direction.', top: 25, height: 17 },
+  { title: 'By exam type', text: 'Weekly tests, monthly tests and mid-terms, averaged separately.', top: 43, height: 11.4 },
+  { title: 'Every result', text: 'Marks, percentage, grade, class average and your remark for each exam.', top: 55.3, height: 31.5 },
+  { title: 'Grades and signatures', text: 'The grading scale in words, and three lines to sign.', top: 87.5, height: 8.6 },
+];
+const steps = [
+  { icon: FileText, title: 'Choose the batch', text: 'Every student is listed with their average.' },
+  { icon: Printer, title: 'Press Print batch', text: 'A page opens for each student, in roll order.' },
+  { icon: Download, title: 'Print or save as PDF', text: 'Use your own printer, or keep the file to send.' },
+];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="overflow-hidden bg-[#f2c14b]">
+    <div class="shell grid gap-7 pt-3 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+      <div class="lg:pt-14 lg:pb-28">
+        <Crumbs items={crumbs} />
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Report card maker for tuition centers</h1>
+        <p class="lead mt-4 max-w-[460px] !text-ink sm:mt-6">Print a full progress report for each student in the batch, without writing one by hand.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="parts" class="btn-line btn-lg">Look inside a card</a></div>
+      </div>
+      <div class="grid grid-cols-2 items-start gap-3 overflow-hidden max-lg:h-[270px] sm:gap-5 sm:max-lg:h-[430px] lg:h-[560px] lg:pt-14">
+        <Image src={card} alt="A printed progress report for Tarun Gupta with scores, class rank and a chart" widths={[200, 400, 700]} sizes="(min-width: 1024px) 290px, 45vw" quality={76} loading="eager" fetchpriority="high" class="h-auto w-full rounded-t-md shadow-xl" />
+        <Image src={sheet} alt="A ranked result sheet for one exam" widths={[200, 400, 700]} sizes="(min-width: 1024px) 290px, 45vw" quality={74} loading="eager" class="h-auto w-full rounded-md shadow-xl" />
+      </div>
+    </div>
+  </section>
+
+  <FeatureVideo name="reports" title="Open a finished report card and read it through" text="Everything on this page came from marks that were already entered." label="Opening a student’s report card and reading it to the end" />
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[820px]">Why make student report cards from your marks sheet</h2>
+      <ul class="reveal mt-6 divide-y divide-line border-y border-line sm:mt-12 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+        {why.map((w) => <li class="py-4 md:px-8 md:py-8 md:first:pl-0"><h3 class="font-display text-[19px] font-bold tracking-tight sm:text-[23px]">{w.title}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft sm:mt-2">{w.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section bg-white">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How to print report cards for a whole batch</h2>
+      <div class="mt-6 grid gap-5 lg:grid-cols-[1.7fr_1fr] lg:items-center lg:gap-12">
+        <Window src={reports} alt="The reports screen, with a batch chosen and the Print batch button above the student list" sizes="(min-width: 1024px) 680px, 92vw" class="reveal min-w-0" />
+        <ol class="reveal min-w-0 swipe gap-3 max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 lg:grid" tabindex="0" aria-label="Steps">
+          {steps.map((s) => <li class="flex gap-4 rounded-2xl border border-line p-4 max-lg:w-[80%] max-lg:shrink-0 max-lg:snap-start lg:p-5"><s.icon class="size-6 shrink-0 text-leaf" aria-hidden="true" /><div><h3 class="font-display text-[18px] font-bold tracking-tight">{s.title}</h3><p class="mt-0.5 text-[15.5px] leading-snug text-ink-soft">{s.text}</p></div></li>)}
+        </ol>
+      </div>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Make your first report card <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section id="parts" aria-labelledby="parts-title" class="section border-t border-ink/10">
+    <div class="shell grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
+      <div class="min-w-0 lg:sticky lg:top-28">
+        <h2 id="parts-title" class="reveal h2">What a tuition progress report includes</h2>
+        <div id="part-list" class="mt-6 flex gap-2.5 max-lg:-mx-5 max-lg:overflow-x-auto max-lg:px-5 max-lg:pb-3 lg:mt-5 lg:grid lg:gap-1">
+          {parts.map((p, i) => (
+            <button type="button" data-top={p.top} data-height={p.height} aria-pressed={i === 0 ? 'true' : 'false'} class="part rounded-2xl max-lg:w-[250px] max-lg:shrink-0 max-lg:border max-lg:border-line px-4 py-3 text-left transition-colors hover:bg-white sm:px-5">
+              <b class="block font-display text-[17px] font-bold tracking-tight sm:text-[19px]">{p.title}</b><span class="mt-0.5 block text-[15px] leading-snug text-ink-soft sm:text-[16px]">{p.text}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div id="paper" class="paper relative max-lg:mx-auto max-lg:w-[78%] overflow-hidden rounded-lg shadow-shot">
+        <Image src={card} alt="The full report card, with the selected part highlighted" widths={[360, 720, 1100]} sizes="(min-width: 1024px) 530px, 92vw" quality={78} class="block h-auto w-full" />
+        <span id="lens" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sheet-title" class="section">
+    <div class="shell grid gap-7 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+      <Image src={sheet} alt="A result sheet for Weekly 08 Chemistry, ranked from first to twelfth" widths={[380, 760, 1200]} sizes="(min-width: 1024px) 620px, 92vw" quality={78} class="reveal h-auto w-full rounded-lg shadow-shot" />
+      <div class="reveal"><h2 id="sheet-title" class="h2">Ranked result sheets for the notice board</h2><p class="lead mt-4">Every completed exam has a one-page sheet with rank, marks, percentage and grade. Students with equal marks share a rank.</p><p class="lead mt-3">Need the numbers in a spreadsheet? Download the year’s marks, the student list or the rankings as CSV.</p></div>
+    </div>
+  </section>
+
+  <Related title="What fills the report card" items={[
+    { id: 'marks', text: 'Supplies every score, grade and remark on the page.' },
+    { id: 'attendance', text: 'Gives you the class record to discuss at the same meeting.' },
+    { id: 'parents', text: 'Keeps parents informed between one printed card and the next.' },
+  ]} />
+  <Faq faqs={faqs} title="Report card and result sheet questions" />
+  <Closing title="Walk into the parent meeting prepared" text="Enter this term’s marks and print a card for every student." />
+</Layout>
+
+<style>
+  @media (min-width: 1024px) { .paper { width: 100%; max-width: max(380px, calc((100svh - 4rem - 6.5rem) / 1.59)); margin-inline: auto; } }
+  .part[aria-pressed='true'] { background: #fff; box-shadow: var(--shadow-soft); }
+  .part[aria-pressed='true'] b { color: var(--color-leaf); }
+  #lens { position: absolute; inset-inline: 2.5%; border-radius: 10px; border: 3px solid var(--color-green); box-shadow: 0 0 0 2000px rgb(28 25 23 / 0.2); transition: top 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+</style>
+
+<script>
+  const lens = document.getElementById('lens')!;
+  const parts = [...document.querySelectorAll<HTMLButtonElement>('#part-list button')];
+  const show = (p: HTMLButtonElement) => {
+    parts.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
+    lens.style.top = `${p.dataset.top}%`;
+    lens.style.height = `${p.dataset.height}%`;
+  };
+  parts.forEach((p) => p.addEventListener('click', () => show(p)));
+  show(parts[0]);
+</script>

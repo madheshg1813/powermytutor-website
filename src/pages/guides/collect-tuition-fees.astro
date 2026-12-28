@@ -1,0 +1,53 @@
+---
+import Clip from '@/components/Clip.astro';
+import CopyText from '@/components/CopyText.astro';
+import Guide from '@/components/Guide.astro';
+import { pageFaqs } from '@/lib/faqs';
+
+const month = [
+  { day: '1', title: 'Send every invoice', text: 'One day for the whole center. Different dates for different families are where fees get lost.' },
+  { day: '5', title: 'Remind the unpaid', text: 'A short note before the due date. Most parents have only forgotten.' },
+  { day: '8', title: 'Fees are due', text: 'Match payments to names the same day, while you remember who paid in cash.' },
+  { day: '9', title: 'Message the overdue list', text: 'Send it privately, with the amount and how to pay.' },
+  { day: '15', title: 'Call whoever is left', text: 'By now it is a short list. Ask for a date and write it down.' },
+];
+const policy = ['The monthly fee for the batch', 'The billing day and the due date', 'How to pay: UPI, bank transfer or cash', 'What happens in a month with holidays', 'How much notice to give before leaving', 'Whether missed classes are made up or refunded'];
+const messages = [
+  { title: 'With the invoice', text: 'Hello [Parent], here is the [Month] tuition invoice for [Student]: ₹[Amount], due on [Date]. You can pay by UPI to [UPI ID]. Thank you.' },
+  { title: 'Before the due date', text: 'Hello [Parent], a quick reminder that [Student]’s [Month] fee of ₹[Amount] is due on [Date]. Please ignore this if you have already paid.' },
+  { title: 'When it is overdue', text: 'Hello [Parent], we haven’t received [Student]’s [Month] fee of ₹[Amount], which was due on [Date]. Could you let me know when to expect it?' },
+  { title: 'When they need more time', text: 'Thank you for telling me, [Parent]. I have noted that ₹[Amount] for [Month] will be paid by [New date].' },
+];
+---
+
+<Guide path="/guides/collect-tuition-fees" title="How to Collect Tuition Fees on Time | Power My Tutor" description="A simple monthly routine for collecting tuition fees on time, with a one-page fee policy to agree with parents and four reminder messages you can copy." h1="How to collect tuition fees on time" lead="Late fees are rarely about money. Usually nobody said the date out loud. Fix that, and most of the chasing stops."
+  sections={[{ id: 'why', label: 'Why fees come late' }, { id: 'how', label: 'The monthly routine' }, { id: 'policy', label: 'Your fee policy' }, { id: 'messages', label: 'Messages to copy' }, { id: 'app', label: 'Doing it in the app' }]}
+  faqs={pageFaqs.guideFees} faqTitle="Tuition fee questions tutors ask" moreTitle="Read next, once fees are running" closing={{ title: 'Let the first of the month run itself', text: 'Set your billing day once. The invoices and the overdue list are there every month after that.', link: { label: 'See fees in the app', href: '/features/fees' } }}>
+  <section id="why">
+    <h2>Why tuition fees come in late</h2>
+    <p class="t">Three things cause most of it. The due date was never written down. The reminder came two weeks later, when it already felt like a complaint. Or the payment did arrive, in cash or from a grandparent’s UPI account, and nobody matched it to the student.</p>
+    <p class="t">None of these needs a stricter tone. They need the same steps, on the same dates, every month.</p>
+  </section>
+  <section id="how" class="wide">
+    <h2>A monthly fee collection routine</h2>
+    <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-5">
+      {month.map((m) => <li class="flex gap-4 bg-white p-4 sm:block sm:p-5"><span class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-mint font-display text-[20px] font-extrabold text-leaf">{m.day}</span><div><h3 class="font-display text-[16.5px] leading-tight font-bold sm:mt-4">{m.title}</h3><p class="mt-1 text-[15px] leading-snug text-ink-soft">{m.text}</p></div></li>)}
+    </ol>
+    <p class="mt-3 text-[15px] text-ink-muted">Dates assume billing on the 1st with seven days to pay. Move them all together if yours are different.</p>
+  </section>
+  <section id="policy">
+    <h2>What to put in your fee policy</h2>
+    <p class="t">Keep it to one page and go through it when a student joins. Parents seldom argue with a rule they saw on the first day.</p>
+    <ul class="mt-5 grid gap-x-8 sm:grid-cols-2">{policy.map((p) => <li class="border-t border-line py-3 text-[16.5px] font-medium">{p}</li>)}</ul>
+  </section>
+  <section id="messages" class="wide">
+    <h2>Fee reminder messages for parents</h2>
+    <p class="t">Copy one, fill in the brackets and send it to that parent only.</p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">{messages.map((m) => <CopyText {...m} />)}</div>
+  </section>
+  <section id="app" class="wide">
+    <h2>The same routine in Power My Tutor</h2>
+    <p class="t max-w-[760px]">Invoices are created on your billing day, and anything past its due date moves to the overdue list. This clip opens that list and records a payment. If you would rather use a sheet, the <a class="link" href="/templates">free fee tracker</a> works out balances and overdue fees too.</p>
+    <Clip name="fees" label="Opening the overdue list and marking one invoice paid" class="mt-6" />
+  </section>
+</Guide>

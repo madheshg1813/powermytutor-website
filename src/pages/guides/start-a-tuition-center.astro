@@ -1,0 +1,56 @@
+---
+import Clip from '@/components/Clip.astro';
+import Guide from '@/components/Guide.astro';
+import { pageFaqs } from '@/lib/faqs';
+
+const steps = [
+  { title: 'Choose one class and one subject', text: 'Pick the one you teach best. A full batch in one subject is easier to run, and easier to recommend, than four half-empty ones.' },
+  { title: 'Set the batch before the price', text: 'Decide the days, the timing and how many students you can really check in one lesson. The price depends on that number.' },
+  { title: 'Work out the fee', text: 'Add up your rent, printing, travel and hours, then divide by the students you expect rather than the most you could fit.' },
+  { title: 'Check the local rules', text: 'Some states and cities ask coaching centers to register, and some housing societies limit teaching at home. Ask before you spend.' },
+  { title: 'Fill the first batch from people who know you', text: 'Tell current families, school parents and neighbors. Offer one trial lesson and say exactly when the batch starts.' },
+  { title: 'Run a small test in the second week', text: 'It shows you where everyone stands, and gives parents something real to talk about.' },
+];
+const records = [
+  { what: 'Students', keep: 'Name, class, batch, parent’s name and phone', when: 'When they join' },
+  { what: 'Attendance', keep: 'Who came to each batch, by date', when: 'At the start of each class' },
+  { what: 'Marks', keep: 'Each score, with the maximum marks and date', when: 'After every test' },
+  { what: 'Fees', keep: 'Amount, due date, paid date and how it was paid', when: 'The day the money arrives' },
+];
+const spend = { now: ['A whiteboard and good light', 'Chairs for one batch', 'Printed worksheets', 'A phone number parents can use'], later: ['A second room', 'A signboard', 'A website', 'Extra teachers'] };
+---
+
+<Guide path="/guides/start-a-tuition-center" title="How to Start a Tuition Center: A Guide | Power My Tutor" description="How to start a tuition center from one batch: choosing a subject, setting the timing and fee, filling seats, what to buy first and which records to keep." h1="How to start a tuition center from one batch" lead="You don’t need a building. You need one full batch, a fee that covers your time, and records you can trust in six months."
+  sections={[{ id: 'why', label: 'Why start small' }, { id: 'how', label: 'Six steps' }, { id: 'spend', label: 'What to buy' }, { id: 'records', label: 'Records to keep' }, { id: 'app', label: 'When you outgrow paper' }]}
+  faqs={pageFaqs.guideStart} faqTitle="Starting a tuition center: common questions" moreTitle="Next steps for a new center" closing={{ title: 'Set up your first batch properly', text: 'Classes, timing, students and fees in one place, before the second batch makes it hard.', link: { label: 'Made for home tutors', href: '/home-tutors' } }}>
+  <section id="why">
+    <h2>Why one full batch beats four small ones</h2>
+    <p class="t">A new center has two problems: rent and doubt. One full batch answers both. It covers its own cost, and its parents tell other parents.</p>
+    <p class="t">Spreading yourself over every class and subject does the opposite. You prepare more, earn less for each hour and have nothing in particular to be known for.</p>
+  </section>
+  <section id="how">
+    <h2>Six steps to opening a tuition center</h2>
+    <ol class="divide-y divide-line border-y border-line">
+      {steps.map((s, i) => <li class="grid grid-cols-[44px_1fr] py-5 sm:grid-cols-[72px_1fr]"><span class="font-display text-[1.7rem] leading-none font-extrabold text-green sm:text-[2.3rem]" aria-hidden="true">{i + 1}</span><div><h3 class="font-display text-[19px] font-bold tracking-tight">{s.title}</h3><p class="t mt-1">{s.text}</p></div></li>)}
+    </ol>
+  </section>
+  <section id="spend">
+    <h2>What a new coaching center should buy first</h2>
+    <div class="grid overflow-hidden rounded-2xl border border-line sm:grid-cols-2">
+      <div class="bg-mint p-5 sm:p-7"><h3 class="font-display text-[18px] font-bold">Before the first lesson</h3><ul class="mt-3 grid gap-2 text-[16.5px]">{spend.now.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="p-5 sm:p-7"><h3 class="font-display text-[18px] font-bold">When the batches pay for it</h3><ul class="mt-3 grid gap-2 text-[16.5px] text-ink-soft">{spend.later.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+  <section id="records" class="wide">
+    <h2>Tuition center records to keep from day one</h2>
+    <div class="overflow-x-auto rounded-2xl border border-line" tabindex="0" role="region" aria-label="Records to keep">
+      <table class="w-full min-w-[560px] text-left text-[16px]"><thead class="bg-mint text-[14.5px]"><tr><th scope="col" class="px-5 py-3">Record</th><th scope="col" class="px-5 py-3">What to write down</th><th scope="col" class="px-5 py-3">When</th></tr></thead><tbody class="divide-y divide-line">{records.map((r) => <tr><th scope="row" class="px-5 py-3.5 font-semibold">{r.what}</th><td class="px-5 py-3.5 text-ink-soft">{r.keep}</td><td class="px-5 py-3.5 text-ink-soft">{r.when}</td></tr>)}</tbody></table>
+    </div>
+    <p class="t mt-4">We made a sheet for each of these. <a class="link" href="/templates">Download the free templates</a> and use them until you need more.</p>
+  </section>
+  <section id="app" class="wide">
+    <h2>When a new center outgrows the notebook</h2>
+    <p class="t max-w-[760px]">It is usually the second batch. Names repeat, two timings share a page, and a parent asks about a test from last month. Moving takes one paste: your student list goes from Excel into the app like this.</p>
+    <Clip name="setup" label="Pasting a new center’s student list into the app" class="mt-6" />
+  </section>
+</Guide>

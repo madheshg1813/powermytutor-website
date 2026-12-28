@@ -1,0 +1,13 @@
+---
+import { CheckCheck } from '@lucide/astro';
+import { whatsappMessage as m } from '@/lib/content';
+---
+
+<!-- The progress message the app pre-fills in WhatsApp, for the sample student. -->
+<figure class:list={['overflow-hidden rounded-2xl bg-[#efeae2] shadow-shot', Astro.props.class]} aria-label={`WhatsApp message to ${m.parent}`}>
+  <figcaption class="flex items-center gap-2 bg-white px-3 py-2 text-[13px] font-semibold"><span class="flex size-7 items-center justify-center rounded-full bg-line text-[11px]" aria-hidden="true">DG</span>{m.parent}</figcaption>
+  <blockquote class="m-2 ml-3 lg:m-2.5 lg:ml-5 rounded-lg rounded-tr-none bg-[#d9fdd3] px-2.5 py-1.5 text-[11.5px] leading-[1.35] lg:text-[12.5px] lg:leading-[1.45]">
+    {m.lines.map((l) => <p>{l}</p>)}
+    <span class="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-[#4d5a50]">{m.time}<CheckCheck class="size-3.5 text-[#1f7fae]" aria-hidden="true" /></span>
+  </blockquote>
+</figure>

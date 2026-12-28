@@ -1,0 +1,108 @@
+---
+import { ArrowRight, ChevronDown, Menu, X } from '@lucide/astro';
+import Logo from './Logo.astro';
+import { features } from '@/lib/features';
+import { audiences } from '@/lib/guides';
+import { icons } from '@/lib/icons';
+import { site } from '@/lib/site';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const here = (href: string) => (href === path ? 'page' : undefined);
+const top = 'inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 text-[15px] font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink aria-[current=page]:text-leaf';
+---
+
+<header id="top-bar" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300 data-[solid]:border-ink/10 data-[solid]:bg-paper">
+  <div class="shell flex h-16 items-center justify-between gap-3">
+    <Logo />
+    <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
+      <div id="features-menu" class="group relative">
+        <button type="button" class:list={[top, path.startsWith('/features') && 'text-leaf']} aria-expanded="false" aria-controls="features-panel">
+          Features <ChevronDown class="size-4 transition-transform group-data-[open]:rotate-180" aria-hidden="true" />
+        </button>
+        <div id="features-panel" class="invisible absolute top-full left-1/2 w-[680px] -translate-x-1/3 pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-data-[open]:visible group-data-[open]:opacity-100">
+          <div class="overflow-hidden rounded-3xl border border-line bg-white shadow-shot">
+            <ul class="grid grid-cols-2 gap-1 p-3">
+              {features.map((f) => {
+                const Icon = icons[f.id];
+                return (
+                  <li>
+                    <a href={f.href} aria-current={here(f.href)} class="flex gap-3.5 rounded-2xl p-3 transition-colors hover:bg-cream aria-[current=page]:bg-mint">
+                      <span class="icon-box"><Icon aria-hidden="true" /></span>
+                      <span><b class="block text-[15px] font-semibold">{f.label}</b><span class="mt-0.5 block text-[14px] leading-snug text-ink-muted">{f.menu}</span></span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="flex items-center gap-2 border-t border-line px-6 py-2 text-[15px] text-ink-muted">Made for {audiences.map((a) => <a href={a.href} aria-current={here(a.href)} class="inline-flex min-h-11 items-center rounded-lg px-2.5 font-semibold text-ink hover:bg-cream aria-[current=page]:text-leaf">{a.label}</a>)}</p>
+            <a href="/features" aria-current={here('/features')} class="flex items-center justify-between border-t border-line bg-paper px-6 py-4 text-[15px] font-semibold hover:text-leaf">See all features <ArrowRight class="size-4" aria-hidden="true" /></a>
+          </div>
+        </div>
+      </div>
+      {site.nav.map((n) => <a href={n.href} aria-current={here(n.href)} class={top}>{n.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-1.5">
+      <a href={site.loginUrl} class="hidden min-h-11 items-center rounded-lg px-3.5 text-[15px] font-medium text-ink-soft hover:bg-ink/5 hover:text-ink sm:inline-flex">Log in</a>
+      <a href={site.signupUrl} class="btn-cta max-sm:px-4">Get started</a>
+      <button id="menu-button" type="button" class="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-ink/5 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <Menu class="menu-open size-5" aria-hidden="true" />
+        <X class="menu-close hidden size-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" aria-label="Mobile" hidden class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-ink/10 bg-paper shadow-soft lg:hidden">
+    <div class="shell pt-2 pb-6">
+      <ul class="grid grid-cols-2 gap-2">
+        {features.map((f) => {
+          const Icon = icons[f.id];
+          return <li><a href={f.href} aria-current={here(f.href)} class="flex min-h-14 items-center gap-2.5 rounded-2xl border border-line bg-white px-3 text-[14.5px] leading-tight font-semibold aria-[current=page]:bg-mint"><Icon class="size-[18px] shrink-0 text-leaf" aria-hidden="true" />{f.label}</a></li>;
+        })}
+      </ul>
+      {[{ label: 'All features', href: '/features' }, ...audiences, ...site.nav].map((n) => (
+        <a href={n.href} aria-current={here(n.href)} class="flex items-center justify-between border-b border-ink/10 py-3 font-display text-[17px] font-semibold">
+          {n.label}<ArrowRight class="size-4 text-ink-muted" aria-hidden="true" />
+        </a>
+      ))}
+      <a href={site.loginUrl} class="btn-line mt-5 w-full">Log in</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const bar = document.getElementById('top-bar')!;
+  const button = document.getElementById('menu-button')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const drop = document.getElementById('features-menu')!;
+  const dropButton = drop.querySelector('button')!;
+  const paint = () => bar.toggleAttribute('data-solid', window.scrollY > 8 || !menu.hidden);
+  const setMenu = (open: boolean) => {
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    button.querySelector('.menu-open')!.classList.toggle('hidden', open);
+    button.querySelector('.menu-close')!.classList.toggle('hidden', !open);
+    paint();
+  };
+  const setDrop = (open: boolean) => {
+    drop.toggleAttribute('data-open', open);
+    dropButton.setAttribute('aria-expanded', String(open));
+  };
+  // Opens on hover with a mouse, and on click or Enter for touch and keyboard.
+  let byHover = 0;
+  drop.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { byHover = Date.now(); setDrop(true); } });
+  drop.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setDrop(false); });
+  dropButton.addEventListener('click', () => { if (Date.now() - byHover > 400) setDrop(!drop.hasAttribute('data-open')); });
+  drop.addEventListener('focusout', (e) => { if (e.relatedTarget && !drop.contains(e.relatedTarget as Node)) setDrop(false); });
+  document.addEventListener('pointerdown', (e) => { if (!drop.contains(e.target as Node)) setDrop(false); });
+
+  button.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!menu.hidden) { setMenu(false); button.focus(); }
+    if (drop.hasAttribute('data-open')) { const inside = drop.contains(document.activeElement); setDrop(false); if (inside) dropButton.focus(); }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));
+  window.addEventListener('scroll', paint, { passive: true });
+  requestAnimationFrame(paint); // after the first layout, so reading the scroll position costs nothing
+</script>

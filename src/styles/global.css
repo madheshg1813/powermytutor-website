@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+/* Brand tokens match the app's, so the site and the product read as one. */
+@theme {
+  --color-ink: #1c1917;
+  --color-ink-soft: #44403c;
+  --color-ink-muted: #6b645f;
+  --color-paper: #ffffff;
+  --color-cream: #f5f1ea;
+  --color-line: #e6dfd3;
+  --color-green: #168a4c;
+  --color-leaf: #127a43; /* green for small text: 4.5:1 on every light background */
+  --color-mint: #e8f3ea;
+  --color-forest: #0e3b24;
+  /* Main buttons only. The brand orange, a shade deeper so white text is readable (4.6:1). */
+  --color-cta: #cd491b;
+  --color-cta-hover: #b53e15;
+  --shadow-soft: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px -14px rgb(28 25 23 / 0.16);
+  --shadow-shot: 0 0 0 1px rgb(28 25 23 / 0.07), 0 30px 60px -28px rgb(28 25 23 / 0.42);
+}
+@theme inline {
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  main[tabindex='-1'], main [tabindex='-1']:is(section, article, div, li, h2) { outline: none; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-tap-highlight-color: transparent; }
+  body { @apply overflow-x-clip bg-paper font-sans text-ink antialiased; }
+  button, summary { cursor: pointer; }
+  /* Sections well below the first screen are laid out only as they come near, which keeps loading quick.
+     Layout.astro adds .whole before a jump to a section, because a jump needs every height to be known. */
+  html:not(.whole) main > section:nth-of-type(n + 3), html:not(.whole) body > footer { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+  ::selection { background: var(--color-green); color: #fff; }
+  :focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; border-radius: 8px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .section { @apply py-8 sm:py-14; }
+  .h2 { @apply font-display text-[1.75rem] leading-[1.1] font-extrabold tracking-[-0.035em] text-balance sm:text-[2.4rem] lg:text-[2.5rem]; }
+  .lead { @apply text-[16px] leading-relaxed text-pretty text-ink-soft sm:text-[17.5px]; }
+
+  .btn-cta, .btn-line, .btn-dark-line { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[15px] font-semibold whitespace-nowrap transition duration-200 active:scale-[0.98]; }
+  /* `hidden` always wins, even over a display utility. */
+  [hidden] { display: none !important; }
+  .btn-lg { @apply min-h-[52px] px-7 text-[16px]; }
+  .btn-cta { @apply bg-cta text-white hover:bg-cta-hover; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 12px 24px -14px rgb(28 25 23 / 0.6); }
+  .btn-line { @apply border border-ink/20 bg-white text-ink hover:border-ink/45; }
+  .btn-dark-line { @apply border border-white/30 text-white hover:border-white/70 hover:bg-white/10; }
+
+  /* Sideways cards on phones: the next card peeks in, and each one snaps into place.
+     `relative` keeps absolutely placed children (such as sr-only text) from widening the page. */
+  .swipe { @apply relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+
+  .icon-box { @apply flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-mint text-leaf sm:size-10; }
+  .icon-box svg { @apply size-[18px]; }
+
+  .phone { @apply rounded-[1.6rem] bg-ink p-[5px] shadow-shot; }
+  .phone img { @apply block h-auto w-full rounded-[1.3rem]; }
+
+  /* Bottom of a screen fades where the real one continues. */
+  .fade-b { mask-image: linear-gradient(to bottom, #000 68%, transparent); }
+
+  /* Only hidden when script is running to show it again (html.js). */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Laptops and up: a section should fit on the screen under the 4rem header. Spacing follows the screen height,
+   and a wide picture (.fit) takes only the height its section has left. --rest is everything else in the section. */
+@media (min-width: 1024px) {
+  .section { padding-block: clamp(2rem, 5.5svh, 5.5rem); }
+  .fit { width: 100%; max-width: max(520px, min(1136px, calc((100svh - 4rem - var(--rest, 19rem)) * var(--ratio, 1.5)))); margin-inline: auto; }
+}

@@ -1,0 +1,6 @@
+﻿Roll,Name,Batch,Fee,Due date,Paid,Paid on,Paid by,Balance,Status
+1,Asha Raman,Morning,,,,,,"=IF(D2="""","""",D2-F2)","=IF(D2="""","""",IF(I2<=0,""Paid"",IF(AND(E2<>"""",TODAY()>E2),""Overdue"",""Unpaid"")))"
+2,Imran Khan,Morning,,,,,,"=IF(D3="""","""",D3-F3)","=IF(D3="""","""",IF(I3<=0,""Paid"",IF(AND(E3<>"""",TODAY()>E3),""Overdue"",""Unpaid"")))"
+3,Neel Shah,Morning,,,,,,"=IF(D4="""","""",D4-F4)","=IF(D4="""","""",IF(I4<=0,""Paid"",IF(AND(E4<>"""",TODAY()>E4),""Overdue"",""Unpaid"")))"
+4,Priya Das,Morning,,,,,,"=IF(D5="""","""",D5-F5)","=IF(D5="""","""",IF(I5<=0,""Paid"",IF(AND(E5<>"""",TODAY()>E5),""Overdue"",""Unpaid"")))"
+5,Ravi Kumar,Morning,,,,,,"=IF(D6="""","""",D6-F6)","=IF(D6="""","""",IF(I6<=0,""Paid"",IF(AND(E6<>"""",TODAY()>E6),""Overdue"",""Unpaid"")))"

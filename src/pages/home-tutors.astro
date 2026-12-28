@@ -1,0 +1,84 @@
+---
+import { ArrowRight, Check } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import attendance from '@/assets/product/ph-attendance.webp';
+import fees from '@/assets/product/ph-fees.webp';
+import marks from '@/assets/product/ph-marks.webp';
+import Clip from '@/components/Clip.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/home-tutors';
+const title = 'App for Home Tutors and Private Tuition | Power My Tutor';
+const description = 'One app for home tutors: mark attendance, enter marks, send fee invoices and share results from your phone. $9 a month for up to 300 students.';
+const crumbs = [{ name: 'Home tutors', path }];
+const faqs = pageFaqs.homeTutors;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('App for home tutors', description) });
+const phones = [
+  { img: attendance, alt: 'Attendance on a phone', title: 'As they walk in', text: 'Tap whoever hasn’t come. The rest are already marked present.' },
+  { img: marks, alt: 'Marks entry on a phone', title: 'While you correct', text: 'Enter each score as you finish the paper. No adding up at the end.' },
+  { img: fees, alt: 'Fees on a phone', title: 'After class', text: 'See who has paid this month without opening the diary.' },
+];
+const week = [
+  { job: 'Attendance for four batches', paper: 'A notebook for each', app: 'One screen, by timing' },
+  { job: 'Saturday test', paper: 'Percentages on a calculator', app: 'Worked out as you type' },
+  { job: 'Telling parents the marks', paper: 'One message at a time', app: 'One link for the batch' },
+  { job: 'Monthly fees', paper: 'Memory and a diary', app: 'An invoice and an overdue list' },
+];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="bg-[#fbf0c9]">
+    <div class="shell grid gap-8 pt-3 pb-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:pb-20">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">The app for home tutors who do it all</h1>
+        <p class="lead mt-4 max-w-[500px] sm:mt-6">You are the teacher, the accountant and the front desk. Keep all three jobs on the phone in your hand.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/demo" class="btn-line btn-lg">Watch the tour</a></div>
+      </div>
+      <div class="grid grid-cols-3 items-start gap-3 sm:gap-5">{phones.map((p) => <div class="phone !rounded-[1.1rem] !p-1 sm:!rounded-[1.5rem]"><Image src={p.img} alt={p.alt} widths={[120, 240, 400]} sizes="(min-width: 1024px) 165px, 29vw" quality={76} loading="eager" class="!rounded-[0.9rem] sm:!rounded-[1.25rem]" /></div>)}</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[760px]">Why private tutors move off the notebook</h2>
+      <div class="reveal mt-6 overflow-x-auto sm:mt-10" tabindex="0" role="region" aria-label="A tutor’s week on paper and in the app">
+        <table class="w-full min-w-[540px] text-left text-[16px] sm:text-[17px]"><thead><tr class="border-b-2 border-ink text-[15px]"><th scope="col" class="py-3 pr-4">Each week</th><th scope="col" class="px-4 py-3">On paper</th><th scope="col" class="rounded-t-lg bg-mint px-4 py-3 text-leaf">In the app</th></tr></thead><tbody>{week.map((w) => <tr class="border-b border-line"><th scope="row" class="py-4 pr-4 font-semibold">{w.job}</th><td class="px-4 py-4 text-ink-soft">{w.paper}</td><td class="bg-mint px-4 py-4 font-medium"><Check class="mr-2 inline size-4 text-leaf" aria-hidden="true" />{w.app}</td></tr>)}</tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How it fits around a home tuition class</h2>
+      <ol class="reveal mt-6 grid gap-6 sm:mt-10 md:grid-cols-3 md:gap-10">{phones.map((p, i) => <li class="grid grid-cols-[auto_1fr] gap-x-4 md:block"><span class="font-display text-[2.4rem] leading-none font-extrabold text-green md:text-[3.4rem]" aria-hidden="true">{i + 1}</span><div><h3 class="font-display text-[20px] font-bold tracking-tight md:mt-3">{p.title}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{p.text}</p></div></li>)}</ol>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Add your first batch <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="card-title" class="section border-t border-ink/10">
+    <div class="shell grid gap-7 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-16">
+      <div class="reveal"><h2 id="card-title" class="h2">Report cards that make a home tutor look established</h2><p class="lead mt-4">Each student gets a printed page with your name on top: scores, rank, a trend line and your remarks. Parents keep it, and show it to other parents.</p><a href="/features/report-cards" class="btn-line btn-lg mt-6">See the report card</a></div>
+      <Clip name="reports" label="A finished report card with a tutor’s remarks" class="reveal" />
+    </div>
+  </section>
+
+  <section aria-labelledby="cost-title" class="on-dark section bg-forest text-white">
+    <div class="shell grid gap-4 md:grid-cols-[auto_1fr] md:items-center md:gap-16"><p class="font-display text-[5.5rem] leading-none font-extrabold tracking-[-0.06em] sm:text-[8rem]">$9</p><div><h2 id="cost-title" class="h2">What the tutor app costs each month</h2><p class="lead mt-3 !text-white/85">Starter covers up to 300 active students and includes every feature. Pay yearly and it is $90, which works out to two months free.</p><a href="/pricing" class="btn-dark-line btn-lg mt-6">Compare plans</a></div></div>
+  </section>
+
+  <Related title="Start with the job that takes your evening" items={[
+    { id: 'marks', text: 'If you spend Sunday adding up test scores.' },
+    { id: 'parents', text: 'If your phone rings after every test.' },
+    { id: 'fees', text: 'If you are never quite sure who has paid.' },
+  ]} />
+  <Faq faqs={faqs} title="Questions from home tutors" />
+  <Closing title="Teach tomorrow with one less notebook" text="Add tonight’s batch, then mark it on your phone when they arrive." link={{ label: 'Read: start a tuition center', href: '/guides/start-a-tuition-center' }} />
+</Layout>

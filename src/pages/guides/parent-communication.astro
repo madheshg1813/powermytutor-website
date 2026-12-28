@@ -1,0 +1,53 @@
+---
+import CopyText from '@/components/CopyText.astro';
+import Clip from '@/components/Clip.astro';
+import Guide from '@/components/Guide.astro';
+import { pageFaqs } from '@/lib/faqs';
+
+const rhythm = [
+  { when: 'Same day', what: 'Absences', how: 'WhatsApp', why: 'The parent may think the child is with you.' },
+  { when: 'After each test', what: 'Marks and class average', how: 'Results link', why: 'A score means little without something to compare it to.' },
+  { when: 'Once a month', what: 'Fee invoice', how: 'WhatsApp or email', why: 'On a fixed date, separate from anything about studies.' },
+  { when: 'Once a term', what: 'Full report', how: 'Printed card and a talk', why: 'Shows the direction, not just the last test.' },
+];
+const messages = [
+  { title: 'Absent today', text: 'Hello [Parent], [Student] wasn’t in the [Batch] class today. Is everything all right? I will share what we covered.' },
+  { title: 'Marks have dropped', text: 'Hello [Parent], [Student] scored [Marks] in this week’s test, lower than the last two. I think it is [Topic]. Could we speak for five minutes this week?' },
+  { title: 'Good news', text: 'Hello [Parent], [Student] scored [Marks] today, the best result so far this term. The extra practice on [Topic] is showing.' },
+  { title: 'Before a parent meeting', text: 'Hello [Parent], can we meet on [Date] at [Time] about [Student]’s progress? I will have the report card ready. It takes about ten minutes.' },
+];
+const talk = ['Start with one thing the student does well', 'Show the scores before giving your opinion', 'Name one thing to work on, not five', 'Ask what the parent sees at home', 'Agree one next step and when you will check it'];
+---
+
+<Guide path="/guides/parent-communication" title="Parent Communication for Tutors: A Guide | Power My Tutor" description="What to tell tuition parents, how often, and the words to use: absence, marks and meeting messages you can copy, plus a five-point plan for hard talks." h1="Parent communication for tuition centers" lead="Parents pay you, but they never see the lesson. What you send them is all they have to judge it by."
+  sections={[{ id: 'why', label: 'Why it matters' }, { id: 'how', label: 'What to send, and when' }, { id: 'messages', label: 'Messages to copy' }, { id: 'meeting', label: 'The hard conversation' }, { id: 'app', label: 'Fewer messages to answer' }]}
+  faqs={pageFaqs.guideParents} faqTitle="Questions about talking to tuition parents" moreTitle="More help with running your center" closing={{ title: 'Give parents a link instead of your evening', text: 'They check marks when it suits them, and you hear from the ones who really need to talk.', link: { label: 'See parent results', href: '/features/parent-results' } }}>
+  <section id="why">
+    <h2>Why parents of tuition students go quiet, then leave</h2>
+    <p class="t">A parent who hears nothing for two months fills the gap with a guess. If the next school report is weak, the guess is that tuition isn’t working.</p>
+    <p class="t">Small, regular updates prevent that. They also make hard messages easier, because yours isn’t the first one they’ve had.</p>
+  </section>
+  <section id="how" class="wide">
+    <h2>What to send tuition parents, and when</h2>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {rhythm.map((r) => <li class="rounded-2xl bg-mint p-5 sm:p-6"><p class="text-[14.5px] font-semibold text-leaf">{r.when}</p><h3 class="mt-1 font-display text-[20px] font-bold tracking-tight">{r.what}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{r.why}</p><p class="mt-3 text-[15px] font-medium">Send by: {r.how}</p></li>)}
+    </ul>
+  </section>
+  <section id="messages" class="wide">
+    <h2>WhatsApp messages tutors can send parents</h2>
+    <p class="t">Short, specific and private. Change the words in brackets and make it sound like you.</p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">{messages.map((m) => <CopyText {...m} />)}</div>
+  </section>
+  <section id="meeting">
+    <h2>How to tell a parent their child is struggling</h2>
+    <p class="t">Bring evidence and keep it kind. This order works because the parent hears that you know the child before they hear the problem.</p>
+    <ol class="mt-5 grid gap-3">{talk.map((t, i) => <li class="flex items-center gap-4 rounded-xl border border-line p-3.5 text-[17px] font-medium"><span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink text-[15px] font-bold text-white" aria-hidden="true">{i + 1}</span>{t}</li>)}</ol>
+  </section>
+  <section id="app" class="wide">
+    <h2>Let parents look up results themselves</h2>
+    <div class="grid items-center gap-8 md:grid-cols-[1fr_250px] md:gap-14">
+      <div><p class="t">“What did she get?” is the message tutors answer most after a test. With a results link, the parent opens a page, types the exam password you sent and finds their child.</p><p class="t">You still make the calls that matter. The <a class="link" href="/features/insights">insights screen</a> shows which students have dropped and how long it is since you last spoke to their parents.</p></div>
+      <Clip name="parents" phone label="Looking up a child’s result on a phone" class="mx-auto w-[230px] md:w-full" />
+    </div>
+  </section>
+</Guide>

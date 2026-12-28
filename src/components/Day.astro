@@ -1,0 +1,123 @@
+---
+import { Pause, Play } from '@lucide/astro';
+import Clip from './Clip.astro';
+import WhatsApp from './WhatsApp.astro';
+import { day } from '@/lib/content';
+import { icons } from '@/lib/icons';
+
+const clips = {
+  attendance: 'Two students are marked absent and their parents’ messages are ready',
+  marks: 'Marks typed one after another, with the class average changing',
+  fees: 'The overdue list, and a payment being recorded',
+  parents: '',
+  reports: 'A report card opened and read from top to bottom',
+};
+---
+
+<!-- The day at a tuition center. The clock buttons move the track; without script it still swipes. -->
+<section id="day" aria-labelledby="day-title" class="section">
+  <div class="shell">
+    <div class="reveal">
+      <h2 id="day-title" class="h2">Attendance, marks, fees and results, hour by hour</h2>
+      <p class="lead mt-3 max-sm:hidden">Pick a time of day to see the screen that handles it.</p>
+    </div>
+
+    <div class="mt-5 flex items-center gap-2">
+      <div id="day-rail" role="group" aria-label="Time of day" class="rail relative grid flex-1 grid-cols-5">
+        {day.map((c, i) => (
+          <button type="button" data-go={i} aria-pressed={i === 0 ? 'true' : 'false'} class="stop relative min-h-14 pt-6 text-left">
+            <span class="block font-display text-[12.5px] font-bold tracking-tight sm:text-[17px]">{c.time}</span>
+            <span class="hidden text-[14px] text-ink-muted sm:block">{c.moment}</span>
+          </button>
+        ))}
+      </div>
+      <button id="day-pause" type="button" hidden class="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white" aria-label="Pause the slides">
+        <Pause class="size-4" aria-hidden="true" /><Play class="hidden size-4" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div class="shell max-lg:px-0">
+    <ul id="day-track" class="swipe mt-3 gap-3 max-lg:scroll-px-5 max-lg:px-5 lg:gap-8 lg:rounded-[28px]" tabindex="0" aria-label="Screens through the day">
+      {day.map((c) => {
+        const Icon = icons[c.id];
+        return (
+          <li class="flex w-[88%] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-line bg-white sm:w-[70%] lg:w-full lg:flex-row lg:rounded-[28px]">
+            <div class="p-5 lg:flex lg:w-[40%] lg:flex-col lg:justify-center lg:p-12">
+              <p class="flex items-center gap-2.5 text-[14px] font-semibold text-leaf"><Icon class="size-[18px]" aria-hidden="true" />{c.label}</p>
+              <h3 class="mt-2 font-display text-[1.3rem] leading-[1.15] font-extrabold tracking-[-0.03em] text-balance lg:mt-4 lg:text-[2rem]">{c.title}</h3>
+              <p class="mt-2 text-[15px] leading-normal text-ink-soft lg:mt-4 lg:text-[16.5px] lg:leading-relaxed">{c.text}</p>
+            </div>
+            <div class:list={['stage mt-auto flex lg:mt-0 items-center justify-center p-4 sm:p-6 lg:flex-1 lg:p-7', c.id]}>
+              {c.id === 'parents' ? (
+                <div class="flex w-full items-center justify-center gap-4 lg:gap-8">
+                  <WhatsApp class="w-[60%] max-w-[270px]" />
+                  <Clip name="parents" phone label="A parent opens the results link and finds their child" class="w-[22%] max-w-[205px] lg:w-[28%]" />
+                </div>
+              ) : <Clip name={c.id} label={clips[c.id]} class="fit w-full" style="--rest:23rem" />}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rail::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--color-line); }
+  .stop::before { content: ''; position: absolute; top: 3px; left: 0; width: 14px; height: 14px; border-radius: 99px; border: 2px solid var(--color-ink-muted); background: var(--color-paper); transition: background 0.2s, box-shadow 0.2s; }
+  .stop[aria-pressed='true'] { color: var(--color-leaf); }
+  .stop[aria-pressed='true']::before { border-color: var(--color-green); background: var(--color-green); box-shadow: 0 0 0 5px var(--color-mint); }
+  /* The light through the day: sunrise, late afternoon, dusk, night, then a clear morning. */
+  .stage.attendance { background: linear-gradient(160deg, #fbf0c9, #e8f3ea); }
+  .stage.marks { background: linear-gradient(160deg, #f5e6bd, #f5f1ea); }
+  .stage.fees { background: linear-gradient(160deg, #a9cdb6, #5b9474); }
+  .stage.parents { background: radial-gradient(circle at 20% 12%, #1c6a42, var(--color-forest) 60%); }
+  .stage.reports { background: linear-gradient(160deg, #e8f3ea, #fbf5df); }
+</style>
+
+<script>
+  const track = document.getElementById('day-track')!;
+  const slides = [...track.children] as HTMLElement[];
+  const stops = [...document.querySelectorAll<HTMLButtonElement>('#day-rail button')];
+  const pause = document.getElementById('day-pause') as HTMLButtonElement;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const small = window.matchMedia('(max-width: 1023px)');
+  let current = 0;
+  let stopped = false; // the visitor pressed pause or picked a time
+  let busyUntil = 0; // the visitor is touching or has just swiped
+  let visible = false;
+
+  const pad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const go = (i: number) => track.scrollTo({ left: slides[i].offsetLeft - pad(), behavior: calm.matches ? 'auto' : 'smooth' });
+  const mark = () => {
+    const x = track.scrollLeft + pad();
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    current = end ? slides.length - 1 : slides.reduce((best, s, i) => (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? i : best), 0);
+    stops.forEach((s, i) => s.setAttribute('aria-pressed', String(i === current)));
+  };
+  const setStopped = (v: boolean) => {
+    stopped = v;
+    pause.setAttribute('aria-label', v ? 'Play the slides' : 'Pause the slides');
+    pause.firstElementChild!.classList.toggle('hidden', v);
+    pause.lastElementChild!.classList.toggle('hidden', !v);
+  };
+  const showPause = () => { pause.hidden = !small.matches || calm.matches; };
+
+  let frame = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(mark); }, { passive: true });
+  stops.forEach((s, i) => s.addEventListener('click', () => { setStopped(true); go(i); }));
+  pause.addEventListener('click', () => setStopped(!stopped));
+  const hold = () => { busyUntil = Date.now() + 6000; };
+  for (const e of ['pointerdown', 'pointermove', 'touchmove', 'wheel', 'keydown']) track.addEventListener(e, hold, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.6 }).observe(track);
+  small.addEventListener('change', showPause);
+  calm.addEventListener('change', showPause);
+  showPause();
+
+  // On phones and tablets the day plays by itself, one screen every two seconds, until someone takes over.
+  setInterval(() => {
+    if (!small.matches || calm.matches || stopped || !visible || document.hidden || Date.now() < busyUntil || track.matches(':focus-visible')) return;
+    go((current + 1) % slides.length);
+  }, 2000);
+</script>

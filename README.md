@@ -9,45 +9,52 @@ The marketing site for **powermytutor.com**. It is a separate project and repo f
 npm install
 npm run dev        # http://localhost:3300
 npm run typecheck
-npm run build && npm start
+npm run build      # static files in dist/
+npm run preview    # serves dist/ on http://localhost:3310
 ```
 
-Stack: Next.js 15 (App Router), TypeScript, Tailwind CSS 3, Lucide icons. Fonts are Sora (headings)
-and Inter (body), the same as the app. Brand tokens in `tailwind.config.ts` match the app's.
+Stack: Astro 7 (static output), TypeScript, Tailwind CSS 4, Lucide icons. Fonts are Sora (headings)
+and Inter (body), the same as the app, and are served from this site. `dist/` can go on any static host.
 
 ## Where things are
 
 | Path | What |
 |---|---|
-| `src/lib/site.ts` | Name, domain, app/sign-up/log-in links, nav |
-| `src/lib/content.ts` | Every word on the home page: features, steps, plans, FAQs |
-| `src/components/sections/` | One file per home page section |
-| `src/components/ui/` | Logo, browser and phone frames, callout pins, scroll reveal, the WhatsApp message recreation |
-| `public/product/` | Real app screenshots (WebP, 2x/3x) |
+| `src/lib/site.ts` | Name, domain, app/sign-up/log-in links, page title and description, nav |
+| `src/lib/content.ts` | Most words on the home page: comparison, day, tools, plans, FAQs |
+| `src/components/` | One file per home page section, with its headline |
+| `src/layouts/Layout.astro` | Head tags for every page: title, canonical, share tags, JSON-LD |
+| `src/styles/global.css` | Brand colours, buttons and shared styles |
+| `src/assets/product/` | Real app screenshots; Astro makes the sizes |
+| `src/pages/` | Home, 404, `sitemap.xml`, `robots.txt`, `llms.txt` (also `llm.txt`) |
 
-The page: hero (laptop + phone) → at-a-glance facts → by hand vs with the app → feature cards for the
-five jobs of the day → product modules → how it works (3 setup steps and the day timeline) → laptop and
-phone → pricing → FAQ → closing band.
+Section order: hero → why choose us → how it works → the day (interactive) → tools → laptop and
+phone → pricing → FAQ → closing.
+
+## Rules to keep
+
+- `--color-cta` (orange) is for main buttons only. Accents are green.
+- Prices and limits: `plans` in `src/lib/content.ts` mirrors `power-my-tutor/src/lib/plans.ts` (and Dodo Payments).
+- Only list features that are live in the app.
+- Set `PUBLIC_NOINDEX=true` for preview or staging builds so search engines skip them.
+- `/signup` and `/login` redirect to the app: `public/_redirects` on Cloudflare Pages or Netlify, and small redirect pages elsewhere.
+- `@astrojs/language-server` is pinned in `package.json` because 2.17.5 crashes `npm run typecheck` here. Try removing the pin on the next upgrade.
 
 ## Screenshots
 
-`public/product/*.webp` are real captures of the app with its fictional sample center,
-"Apex Science Institute". They were taken from a private local copy of the app with its own
-throwaway database — no customer data. The WhatsApp message in the 9 PM chapter is a
-recreation, but its text is exactly what the app pre-fills for that sample student.
+`src/assets/product/*.webp` are real captures of the app with its fictional sample center, "Apex Science
+Institute", from a private local copy with a throwaway database: no customer data. The WhatsApp message
+is a recreation with the exact text the app pre-fills for that sample student.
 
-How they were made, so they can be redone when the app changes:
+- `hero-dashboard`: whole window at 1440 × 900, 2x. `hero-phone`, `results-phone`: 390 × 844, 3x.
+- `att-list`, `att-parents`, `fees-stats`, `fees-overdue`: single cards captured at a 1060 px wide window, 2x.
+- `marks-sheet`: main area at 1440 × 900, 2x, cropped left of the Remarks column.
+- `report-card`: the top of the printed report card page.
 
-- `hero-dashboard` — whole window at 1440 × 900, 2x. `hero-phone`, `results-phone` — 390 × 844, 3x.
-- `att-list`, `att-parents`, `fees-stats`, `fees-overdue` — single app cards captured as element
-  screenshots at a 1060 px wide window (2x), so the cards are compact and readable; corners made
-  transparent so they can carry a shadow.
-- `marks-sheet` — main area at 1440 × 900 (2x) with the cursor in roll 03's mark box, cropped to the
-  left of the Remarks column. The callout pin in `Features.tsx` is placed in % of this image.
-- `report-card` — the printed report card page, top of the paper.
+## Pages
 
-## Keep in step with the app
+Home, `/demo`, `/features`, six pages under `/features/`, `/home-tutors`, `/coaching-institutes`, `/schools`, `/guides` and three guides, `/templates`, `/pricing` and the 404. Guides and audience pages are listed in `src/lib/guides.ts`. To add a feature page, add it to `src/lib/features.ts` (menu, footer, home cards and llms.txt follow), its ten questions to `src/lib/faqs.ts`, and the page to `src/pages/features/`. The working demos are in `src/components/demos/`.
 
-- Prices and student limits: `plans` in `src/lib/content.ts` mirrors `power-my-tutor/src/lib/plans.ts`
-  (and the products in Dodo Payments).
-- Claims: only list features that are live in the app.
+App screens in `src/assets/product` come from the app's fictional sample center. Phone numbers, emails and the invoice QR code are masked; keep it that way when you replace one.
+
+Videos in `public/media` are silent recordings of the app with the same sample center. `Clip.astro` plays a short one while it is on screen; `Tour.astro` plays the full tour, whose chapter times are in `src/lib/guides.ts`. The downloads in `public/templates` are plain CSV files with formulas.

@@ -1,0 +1,53 @@
+---
+import { ChevronDown, Plus, X } from '@lucide/astro';
+import type { Faq } from '@/lib/faqs';
+
+interface Props { faqs: Faq[]; title: string }
+const { faqs, title } = Astro.props;
+const columns = [faqs.slice(0, 5), faqs.slice(5)];
+---
+
+<section id="faq" aria-labelledby="faq-title" class="section border-t border-ink/10">
+  <div class="shell max-w-[1120px]">
+    <div class="reveal text-center">
+      <p class="text-[13px] font-bold tracking-[0.14em] text-leaf">FAQ</p>
+      <h2 id="faq-title" class="h2 mt-1">{title}</h2>
+    </div>
+    <div class="mt-5 grid items-start gap-2 md:grid-cols-2 md:gap-3">
+      {columns.map((col, c) => (
+        <div id={c ? 'faq-more' : undefined} class:list={['grid gap-2 md:gap-3', c && 'more']}>
+          {col.map((f, i) => (
+            <details open={c === 0 && i === 0} class="group rounded-2xl border border-line bg-white">
+              <summary class="flex min-h-14 list-none items-center justify-between gap-4 px-4 py-3 text-[16px] font-semibold sm:px-6 [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-leaf group-open:border-green group-open:bg-leaf group-open:text-white" aria-hidden="true">
+                  <Plus class="size-4 group-open:hidden" /><X class="hidden size-4 group-open:block" />
+                </span>
+              </summary>
+              <p class="px-4 pb-4 text-[15.5px] leading-relaxed text-ink-soft sm:px-6 sm:pb-5">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+    <button id="faq-toggle" type="button" class="mx-auto mt-4 hidden size-12 items-center justify-center rounded-full border border-line bg-white" aria-label="Show five more questions" aria-expanded="false" aria-controls="faq-more"><ChevronDown class="size-5 transition-transform" aria-hidden="true" /></button>
+  </div>
+</section>
+
+<style>
+  /* Phones show five questions and an arrow. Without script all ten are shown. */
+  @media (max-width: 767px) {
+    :global(.js) .more:not(.shown) { display: none; }
+    :global(.js) #faq-toggle { display: flex; }
+  }
+  #faq-toggle[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+</style>
+
+<script>
+  const toggle = document.getElementById('faq-toggle')!;
+  toggle.addEventListener('click', () => {
+    const open = document.getElementById('faq-more')!.classList.toggle('shown');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Show fewer questions' : 'Show five more questions');
+  });
+</script>

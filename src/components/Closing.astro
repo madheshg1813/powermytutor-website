@@ -1,0 +1,21 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { site } from '@/lib/site';
+
+interface Props { title: string; text: string; link?: { label: string; href: string } }
+const { title, text, link = { label: 'See pricing', href: '/pricing' } } = Astro.props;
+---
+
+<section aria-labelledby="closing-title" class="on-dark closing overflow-hidden text-white">
+  <div class="shell grid gap-6 py-12 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:py-28">
+    <h2 id="closing-title" class="reveal font-display text-[2.1rem] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4.2rem]">{title}</h2>
+    <div class="reveal lg:pb-2">
+      <p class="text-[16px] leading-relaxed text-white/85 sm:text-[18px]">{text}</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Start your center <ArrowRight class="size-4" aria-hidden="true" /></a><a href={link.href} class="btn-dark-line btn-lg">{link.label}</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing { background: radial-gradient(60% 120% at 100% 100%, #1f7a4b, transparent 70%), var(--color-forest); }
+</style>

@@ -1,0 +1,52 @@
+---
+import { ArrowRight, Minus, Plus } from '@lucide/astro';
+import { branchAddon, plans } from '@/lib/content';
+import { site } from '@/lib/site';
+---
+
+<!-- Works out the plan and price from the number of active students and branches. -->
+<div id="finder" data-plans={JSON.stringify(plans)} data-addon={JSON.stringify(branchAddon)} class="rounded-[28px] border border-line bg-white p-5 shadow-soft sm:p-8">
+  <label class="block"><span class="flex items-baseline justify-between text-[16px] font-semibold">Active students <output data-students-out class="font-display text-[24px] font-extrabold tabular-nums">120</output></span>
+    <input data-students type="range" min="0" max="100" value="24" class="range" aria-label="Active students" /></label>
+  <div class="mt-2 flex items-center justify-between">
+    <span id="branch-label" class="text-[16px] font-semibold">Branches</span>
+    <span class="flex items-center gap-2" role="group" aria-labelledby="branch-label">
+      <button type="button" data-step="-1" aria-label="One branch fewer" class="flex size-11 items-center justify-center rounded-full border border-ink/20 disabled:opacity-40"><Minus class="size-4" aria-hidden="true" /></button>
+      <output data-branches class="w-8 text-center font-display text-[20px] font-bold tabular-nums">1</output>
+      <button type="button" data-step="1" aria-label="One branch more" class="flex size-11 items-center justify-center rounded-full border border-ink/20 disabled:opacity-40"><Plus class="size-4" aria-hidden="true" /></button>
+    </span>
+  </div>
+  <div class="mt-5 border-t border-line pt-5" aria-live="polite">
+    <p class="text-[15px] text-ink-muted">Your plan is <b data-plan class="text-ink">Starter</b></p>
+    <p class="mt-1"><b data-price class="font-display text-[3.4rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums">$9</b> <span class="text-ink-muted">a month</span></p>
+    <p class="mt-2 text-[15px] text-ink-soft">or <b data-year>$90</b> a year, which is two months free</p>
+  </div>
+  <a href={site.signupUrl} class="btn-cta btn-lg mt-5 w-full">Get started <ArrowRight class="size-4" aria-hidden="true" /></a>
+</div>
+
+<style>.range { width: 100%; height: 44px; accent-color: var(--color-leaf); cursor: pointer; }</style>
+
+<script>
+  const root = document.getElementById('finder')!;
+  const plans = JSON.parse(root.dataset.plans!) as { name: string; monthly: number; yearly: number; students: number | null }[];
+  const addon = JSON.parse(root.dataset.addon!) as { monthly: number; yearly: number };
+  const slider = root.querySelector<HTMLInputElement>('[data-students]')!;
+  let branches = 1;
+  const put = (k: string, v: string) => { root.querySelector(`[data-${k}]`)!.textContent = v; };
+  // The slider is finer at the small end, where most centers are: 0–60 covers 1–300, 60–85 covers 300–1,000.
+  const count = (v: number) => (v <= 60 ? Math.max(1, Math.round((v * 5) / 10) * 10) : v <= 85 ? Math.round((300 + (v - 60) * 28) / 20) * 20 : 1000 + (v - 85) * 100);
+  const draw = () => {
+    const n = count(+slider.value);
+    const plan = plans.find((p) => p.students === null || n <= p.students)!;
+    put('students-out', +slider.value === 100 ? '2,500+' : n.toLocaleString('en-US'));
+    slider.setAttribute('aria-valuetext', `${n} students`);
+    put('branches', String(branches));
+    put('plan', plan.name);
+    put('price', `$${plan.monthly + (branches - 1) * addon.monthly}`);
+    put('year', `$${plan.yearly + (branches - 1) * addon.yearly}`);
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => { b.disabled = b.dataset.step === '-1' ? branches === 1 : branches === 20; });
+  };
+  slider.addEventListener('input', draw);
+  root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => { branches += +b.dataset.step!; draw(); }));
+  draw();
+</script>

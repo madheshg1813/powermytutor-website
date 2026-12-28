@@ -1,0 +1,58 @@
+---
+const rows = [['Manav Kulkarni', '45'], ['Shruti Joseph', '26'], ['Janani Krishnan', 'A'], ['Lavanya Srinivasan', '33'], ['Nila Subramanian', '']];
+---
+
+<!-- A small working marks sheet out of 50, with the app's default grades. -->
+<div id="sheet" class="overflow-hidden rounded-3xl border border-line bg-white">
+  <div class="grid grid-cols-3 gap-3 border-b border-line bg-mint px-4 py-4 sm:px-7" aria-live="polite">
+    <p class="text-[13px] text-ink-soft sm:text-[14px]">Entered<b data-entered class="block font-display text-[22px] leading-tight text-ink tabular-nums sm:text-[28px]"></b></p>
+    <p class="text-[13px] text-ink-soft sm:text-[14px]">Class average<b data-average class="block font-display text-[22px] leading-tight text-ink tabular-nums sm:text-[28px]"></b></p>
+    <p class="text-[13px] text-ink-soft sm:text-[14px]">Highest<b data-highest class="block font-display text-[22px] leading-tight text-ink tabular-nums sm:text-[28px]"></b></p>
+  </div>
+  <table class="w-full text-[15px]">
+    <thead><tr class="text-left text-[13px] text-ink-muted"><th class="px-4 py-3 font-medium sm:px-7">Student</th><th class="px-1.5 py-3 font-medium">Out of 50</th><th class="px-1.5 py-3 font-medium">Score</th><th class="py-3 pr-4 font-medium sm:pr-7">Grade</th></tr></thead>
+    <tbody>
+      {rows.map(([name, mark]) => (
+        <tr class="border-t border-line">
+          <th scope="row" class="px-4 py-2 text-left font-medium sm:px-7">{name}</th>
+          <td class="px-1.5 py-2"><input value={mark} inputmode="text" autocomplete="off" maxlength="4" enterkeyhint="next" aria-label={`Marks for ${name}, out of 50. Type A for absent`} class="h-11 w-[60px] sm:w-[72px] rounded-xl border border-ink/25 bg-white text-center text-[16px] font-semibold tabular-nums aria-[invalid=true]:border-[#a4201c] aria-[invalid=true]:text-[#a4201c]" /></td>
+          <td data-score class="px-1.5 py-2 font-semibold tabular-nums"></td>
+          <td data-grade class="py-2 pr-4 font-semibold sm:pr-7"></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const sheet = document.getElementById('sheet')!;
+  const inputs = [...sheet.querySelectorAll('input')];
+  const grade = (p: number) => (p >= 90 ? 'A+' : p >= 80 ? 'A' : p >= 70 ? 'B+' : p >= 60 ? 'B' : p >= 50 ? 'C' : 'D');
+  const set = (name: string, value: string) => { sheet.querySelector(`[data-${name}]`)!.textContent = value; };
+  const draw = () => {
+    const scores: number[] = [];
+    let entered = 0;
+    for (const input of inputs) {
+      const v = input.value.trim();
+      const absent = /^a/i.test(v);
+      const n = Number(v);
+      const bad = v !== '' && !absent && !(n >= 0 && n <= 50);
+      const row = input.closest('tr')!;
+      input.setAttribute('aria-invalid', String(bad));
+      if (v !== '' && !bad) entered++;
+      const p = v !== '' && !absent && !bad ? Math.round(n * 20) / 10 : null;
+      if (p !== null) scores.push(p);
+      row.querySelector('[data-score]')!.textContent = bad ? 'Over 50' : absent ? 'Absent' : p === null ? '–' : `${p}%`;
+      row.querySelector('[data-grade]')!.textContent = p === null ? '–' : grade(p);
+    }
+    set('entered', `${entered}/${inputs.length}`);
+    set('average', scores.length ? `${Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10}%` : '–');
+    set('highest', scores.length ? `${Math.max(...scores)}%` : '–');
+  };
+  inputs.forEach((input, i) => {
+    input.addEventListener('input', draw);
+    input.addEventListener('focus', () => input.select());
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inputs[(i + 1) % inputs.length].focus(); } });
+  });
+  draw();
+</script>

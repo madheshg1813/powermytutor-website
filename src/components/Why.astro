@@ -1,0 +1,45 @@
+---
+import { Check, X } from '@lucide/astro';
+import { comparison, facts } from '@/lib/content';
+import { icons } from '@/lib/icons';
+---
+
+<section id="why" aria-labelledby="why-title" class="section border-t border-ink/10 bg-white">
+  <div class="shell">
+    <div class="reveal grid gap-3 lg:grid-cols-[1.9fr_1fr] lg:items-end lg:gap-12">
+      <h2 id="why-title" class="h2">Why choose one app over a register, a spreadsheet and a fee book</h2>
+      <p class="lead">Because those three never talk to each other, and you end up being the one who joins them up.</p>
+    </div>
+
+    <ul class="reveal mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+      {facts.map((f) => {
+        const Icon = icons[f.icon];
+        return (
+          <li class="flex gap-2.5 rounded-2xl border border-line bg-paper p-3 sm:gap-3.5 sm:p-4">
+            <span class="icon-box"><Icon aria-hidden="true" /></span>
+            <span><b class="block text-[14px] leading-tight font-bold sm:text-[16px]">{f.title}</b><span class="mt-1 block text-[13px] leading-snug text-ink-muted sm:text-[14px]">{f.text}</span></span>
+          </li>
+        );
+      })}
+    </ul>
+
+    <!-- One list: swipe cards on phones, a ledger with two columns from tablet up. -->
+    <div class="reveal mt-5 md:overflow-hidden md:rounded-3xl md:border md:border-line">
+      <div class="hidden grid-cols-[1fr_1.5fr_1.9fr] font-display text-[15px] font-bold md:grid" aria-hidden="true">
+        <span class="bg-cream px-6 py-3">The job</span><span class="bg-cream px-6 py-3 text-ink-muted">By hand</span><span class="bg-forest px-6 py-3 text-white">With Power My Tutor</span>
+      </div>
+      <ul class="swipe -mx-5 gap-3 px-5 max-md:scroll-px-5 md:mx-0 md:block md:px-0" tabindex="0" aria-label="By hand compared with Power My Tutor">
+        {comparison.map((c) => {
+          const Icon = icons[c.id];
+          return (
+            <li class="w-[80%] shrink-0 snap-start overflow-hidden rounded-2xl border border-line md:grid md:w-auto md:grid-cols-[1fr_1.5fr_1.9fr] md:rounded-none md:border-0 md:border-t">
+              <h3 class="flex items-center gap-3 px-4 pt-4 font-display text-[17px] font-bold tracking-tight md:px-6 md:py-3.5"><Icon class="size-5 text-leaf" aria-hidden="true" />{c.area}</h3>
+              <p class="flex gap-2.5 px-4 py-3 text-[15px] leading-snug text-ink-muted md:items-center md:px-6 md:py-3.5"><X class="mt-0.5 size-4 shrink-0 md:mt-0" aria-hidden="true" /><span><span class="sr-only">By hand: </span>{c.before}</span></p>
+              <p class="flex h-full gap-2.5 bg-mint px-4 py-3.5 text-[15px] leading-snug font-medium md:items-center md:px-6 md:py-3.5"><Check class="mt-0.5 size-4 shrink-0 text-leaf md:mt-0" aria-hidden="true" /><span><span class="sr-only">With Power My Tutor: </span>{c.after}</span></p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>

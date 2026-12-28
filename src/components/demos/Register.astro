@@ -1,0 +1,59 @@
+---
+import { MessageCircle } from '@lucide/astro';
+const students = ['Tarun Gupta', 'Shruti Nair', 'Akash Pillai', 'Varun Nair', 'Arjun Reddy', 'Kabir Varghese'];
+---
+
+<!-- A small working copy of the attendance screen: tap a name, and the parent's message is written. -->
+<div id="register" class="grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
+  <div class="overflow-hidden rounded-3xl bg-white text-ink">
+    <div class="flex items-end justify-between px-5 pt-5 pb-3 sm:px-6">
+      <p><b class="font-display text-[18px] font-bold tracking-tight">Class XI, Morning</b><span class="block text-[14px] text-ink-muted">Tap a student to mark them absent</span></p>
+      <p class="text-[15px] text-ink-muted"><b data-count class="font-display text-[24px] text-ink tabular-nums">6</b>/6 present</p>
+    </div>
+    <ul>
+      {students.map((s) => (
+        <li class="border-t border-line">
+          <button type="button" data-name={s} aria-pressed="false" class="row flex min-h-[52px] w-full items-center justify-between gap-3 px-5 text-left text-[15.5px] font-medium sm:px-6">
+            {s}<span class="state rounded-full border border-line px-3 py-1 text-[13px] font-semibold text-leaf">Present</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="flex flex-col rounded-3xl border border-white/20 p-5 sm:p-7" aria-live="polite">
+    <p class="flex items-center gap-2 text-[15px] font-semibold"><MessageCircle class="size-5 text-[#7ddba6]" aria-hidden="true" />Messages ready for parents</p>
+    <p data-empty class="my-auto py-6 text-[16px] leading-relaxed text-white/80">Everyone is here. Tap a name to see the message their parent would get.</p>
+    <ul data-list class="mt-4 grid gap-3"></ul>
+  </div>
+</div>
+
+<style>
+  .row[aria-pressed='true'] { background: #fbeceb; }
+  .row[aria-pressed='true'] .state { background: #a4201c; border-color: #a4201c; color: #fff; }
+  #register :global(.msg) { background: #d9fdd3; color: var(--color-ink); border-radius: 14px 2px 14px 14px; padding: 10px 14px; font-size: 14.5px; line-height: 1.45; }
+</style>
+
+<script>
+  const root = document.getElementById('register')!;
+  const rows = [...root.querySelectorAll<HTMLButtonElement>('.row')];
+  const list = root.querySelector('[data-list]')!;
+  const draw = () => {
+    const away = rows.filter((r) => r.getAttribute('aria-pressed') === 'true');
+    root.querySelector('[data-count]')!.textContent = String(rows.length - away.length);
+    root.querySelector<HTMLElement>('[data-empty]')!.hidden = away.length > 0;
+    list.replaceChildren(...away.slice(-3).map((r) => {
+      const li = document.createElement('li');
+      li.className = 'msg';
+      li.textContent = `Hello, ${r.dataset.name!.split(' ')[0]} was absent from Morning class today. Please let us know if everything is fine.`;
+      return li;
+    }));
+  };
+  const flip = (r: HTMLButtonElement) => {
+    const absent = r.getAttribute('aria-pressed') !== 'true';
+    r.setAttribute('aria-pressed', String(absent));
+    r.querySelector('.state')!.textContent = absent ? 'Absent' : 'Present';
+    draw();
+  };
+  rows.forEach((r) => r.addEventListener('click', () => flip(r)));
+  flip(rows[1]);
+</script>

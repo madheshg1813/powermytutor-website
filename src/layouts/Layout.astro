@@ -1,0 +1,104 @@
+---
+import { Font } from 'astro:assets';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { site } from '@/lib/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** JSON-LD nodes for this page's @graph. */
+  graph?: object[];
+  /** Pages that should never be indexed, such as the 404. */
+  noindex?: boolean;
+}
+const { title, description, graph = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href;
+const image = new URL('/og.jpg', site.url).href;
+// Set PUBLIC_NOINDEX=true on preview or staging builds.
+const hidden = noindex || import.meta.env.PUBLIC_NOINDEX === 'true';
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={hidden ? 'noindex,follow' : 'index,follow'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Power My Tutor dashboard" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <Font cssVariable="--font-sora" preload />
+    <Font cssVariable="--font-inter" preload />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const whole = () => root.classList.add('whole');
+        root.classList.add('js');
+        // Opened at a section, reloaded or returned to: the browser needs the full page to find the place.
+        let jump; try { jump = sessionStorage.getItem('jump'); } catch {}
+        if (jump || location.hash || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') whole();
+        document.addEventListener('click', (e) => { if (e.target.closest?.('[data-jump]')) whole(); }, true);
+      })();
+    </script>
+    {graph.length > 0 && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
+    )}
+  </head>
+  <body>
+    <button type="button" data-jump="main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</button>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      // Links to a section scroll there without adding a # to the address. From another page, the section is remembered until that page opens.
+      const jump = (id: string) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.scrollIntoView();
+        el.tabIndex = -1;
+        el.focus({ preventScroll: true });
+      };
+      document.addEventListener('click', (e) => {
+        const link = (e.target as Element).closest<HTMLElement>('[data-jump]');
+        if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (link instanceof HTMLAnchorElement && link.pathname !== location.pathname) {
+          try { sessionStorage.setItem('jump', link.dataset.jump!); } catch { /* opens at the top */ }
+          return;
+        }
+        e.preventDefault();
+        jump(link.dataset.jump!);
+      });
+      let wanted = location.hash.slice(1);
+      try { wanted = sessionStorage.getItem('jump') || wanted; sessionStorage.removeItem('jump'); } catch { /* storage is off */ }
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      if (wanted) { if (document.readyState === 'complete') jump(wanted); else window.addEventListener('load', () => jump(wanted), { once: true }); }
+
+      // Fade sections up the first time they scroll into view.
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -6% 0px' },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

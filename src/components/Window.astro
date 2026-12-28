@@ -1,0 +1,20 @@
+---
+import { LockKeyhole } from '@lucide/astro';
+import { Image } from 'astro:assets';
+
+/** A browser window around a real app screen. */
+interface Props { src: ImageMetadata; alt: string; sizes: string; address?: string; eager?: boolean; class?: string; style?: string }
+const { src, alt, sizes, address = 'app.powermytutor.com', eager = false } = Astro.props;
+---
+
+<div class:list={['overflow-hidden rounded-xl bg-white shadow-shot sm:rounded-[18px]', Astro.props.class]} style={Astro.props.style}>
+  <div class="relative flex h-6 items-center justify-center border-b border-ink/10 bg-cream text-[10px] text-ink-muted sm:h-9 sm:text-[12.5px]" aria-hidden="true">
+    <span class="absolute left-3 flex gap-1.5 sm:left-4"><i></i><i></i><i></i></span>
+    <LockKeyhole class="mr-1.5 size-3" />{address}
+  </div>
+  <Image src={src} alt={alt} widths={[480, 720, 1080, 1600, 2160]} sizes={sizes} quality={74} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class="block h-auto w-full" />
+</div>
+
+<style>
+  i { width: 8px; height: 8px; border-radius: 99px; background: rgb(28 25 23 / 0.16); }
+</style>

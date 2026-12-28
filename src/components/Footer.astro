@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import { features } from '@/lib/features';
+import { audiences, guides } from '@/lib/guides';
+import { site } from '@/lib/site';
+
+const columns = [
+  { title: 'Features', links: features.map((f) => ({ label: f.label, href: f.href })) },
+  { title: 'Product', links: [{ label: 'Demo video', href: '/demo' }, { label: 'All features', href: '/features' }, { label: 'Pricing', href: '/pricing' }, ...audiences.map((a) => ({ label: a.label, href: a.href })), { label: 'How it works', href: '/', jump: 'how' }] },
+  { title: 'Resources', links: [{ label: 'All guides', href: '/guides' }, ...guides.map((g) => ({ label: g.label, href: g.href })), { label: 'Free templates', href: '/templates' }] },
+  { title: 'Get started', links: [{ label: 'Sign up', href: site.signupUrl }, { label: 'Log in', href: site.loginUrl }, { label: 'Questions', href: '/', jump: 'faq' }] },
+];
+---
+
+<footer class="border-t border-ink/10">
+  <div class="shell grid gap-8 py-9 sm:py-14 lg:grid-cols-[1fr_3fr]">
+    <div class="max-w-xs">
+      <Logo />
+      <p class="mt-2 text-[15px] leading-relaxed text-ink-muted">Tuition center software for batches, attendance, marks, fees and parent results.</p>
+    </div>
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
+      {columns.map((c) => (
+        <div>
+          <p class="text-[14px] font-bold">{c.title}</p>
+          <ul class="mt-1">{c.links.map((l) => <li><a href={l.href} data-jump={'jump' in l ? l.jump : undefined} class="inline-flex min-h-11 items-center text-[15px] text-ink-soft underline-offset-4 hover:text-ink hover:underline">{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="border-t border-ink/10"><p class="shell py-5 text-[13px] text-ink-muted">© {new Date().getFullYear()} Power My Tutor. Screens show a sample center with made-up students.</p></div>
+</footer>

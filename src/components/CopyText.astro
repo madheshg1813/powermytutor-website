@@ -1,0 +1,26 @@
+---
+import { Check, Copy } from '@lucide/astro';
+/** A message people can copy with one tap. */
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+
+<div class="copy flex h-full flex-col rounded-2xl border border-line bg-white p-5">
+  <h3 class="font-display text-[17px] font-bold tracking-tight">{title}</h3>
+  <p class="mt-2 mb-4 rounded-xl rounded-tl-sm bg-[#e3f6d8] p-3.5 text-[15px] leading-relaxed whitespace-pre-line text-ink">{text}</p>
+  <button type="button" class="btn-line mt-auto self-start" aria-label={`Copy message: ${title}`}><Copy class="size-4" aria-hidden="true" /><Check class="hidden size-4 text-leaf" aria-hidden="true" /><span aria-live="polite">Copy</span></button>
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach((box) => {
+    const button = box.querySelector('button')!;
+    const word = button.querySelector('span')!;
+    button.addEventListener('click', async () => {
+      const ok = await navigator.clipboard.writeText(box.querySelector('p')!.textContent!).then(() => true, () => false);
+      word.textContent = ok ? 'Copied' : 'Select the text to copy it';
+      button.children[0].classList.toggle('hidden', ok);
+      button.children[1].classList.toggle('hidden', !ok);
+      setTimeout(() => { word.textContent = 'Copy'; button.children[0].classList.remove('hidden'); button.children[1].classList.add('hidden'); }, 2000);
+    });
+  });
+</script>

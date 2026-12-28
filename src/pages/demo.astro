@@ -1,0 +1,87 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Clip from '@/components/Clip.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Tour from '@/components/Tour.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { tour } from '@/lib/guides';
+import { pageGraph } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/demo';
+const title = 'Tuition Center App Demo Video | Power My Tutor';
+const description = 'Watch a 79-second demo of the tuition center app: adding students, attendance, marks, parent results, fees, report cards and insights. No sign-up needed.';
+const crumbs = [{ name: 'Demo', path }];
+const faqs = pageFaqs.demo;
+const video = `${site.url}/media/tour.mp4`;
+const graph = [
+  ...pageGraph({ path, title, description, crumbs, faqs }),
+  { '@type': 'VideoObject', '@id': `${site.url}${path}#video`, name: 'Power My Tutor product tour', description, thumbnailUrl: `${site.url}/media/tour.webp`, uploadDate: '2026-12-28T00:00:00+05:30', duration: `PT${Math.floor(tour.seconds / 60)}M${tour.seconds % 60}S`, contentUrl: video, publisher: { '@id': `${site.url}/#organization` },
+    hasPart: tour.chapters.map((c, i) => ({ '@type': 'Clip', name: c.title, startOffset: c.at, endOffset: tour.chapters[i + 1]?.at ?? tour.seconds, url: `${site.url}${path}?t=${c.at}` })) },
+];
+const tries = [
+  { href: '/features/attendance', jump: 'try', title: 'Mark a register', text: 'Six sample students. Tap who is absent.' },
+  { href: '/features/marks-and-exams', jump: 'try', title: 'Type some marks', text: 'See the average and grades change.' },
+  { href: '/features/parent-results', jump: 'try', title: 'Be the parent', text: 'Open results with an exam password.' },
+  { href: '/features/fees', jump: 'month', title: 'Plan a fee month', text: 'Move the billing day and due date.' },
+];
+const clips = tour.chapters.filter((c) => c.clip !== 'parents');
+const parent = tour.chapters.find((c) => c.clip === 'parents')!;
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section>
+    <div class="shell pt-3 pb-8">
+      <Crumbs items={crumbs} class="flex justify-center" />
+      <div class="mx-auto mt-3 text-center">
+        <h1 class="font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.2rem]">Tuition center app demo in 79 seconds</h1>
+        <p class="lead mx-auto mt-4 max-w-[560px] lg:mt-3 lg:max-w-none">The whole job, from adding students to calling a parent. Recorded in the real app.</p>
+      </div>
+      <div class="fit mx-auto mt-7" style="--rest:16rem;--ratio:2.3"><Tour /></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="border-y border-ink/10 py-9 sm:py-14">
+    <div class="shell grid gap-3 md:grid-cols-[1fr_1.4fr] md:items-center md:gap-16">
+      <h2 id="why-title" class="reveal h2">Why we show the real screens</h2>
+      <p class="lead reveal">What you see is what you get after signing up, with your own names in it. Nothing in these clips is a mock-up or a plan for later, so you can judge it by watching.</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="section">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How to try the coaching app yourself</h2>
+      <ul class="reveal mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
+        {tries.map((t) => <li><a href={t.href} data-jump={t.jump} class="group flex h-full flex-col rounded-2xl bg-mint p-4 sm:p-6"><h3 class="font-display text-[17px] leading-tight font-bold tracking-tight sm:text-[20px]">{t.title}</h3><span class="mt-1.5 mb-4 text-[14.5px] leading-snug text-ink-soft sm:text-[16px]">{t.text}</span><ArrowRight class="mt-auto size-5 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a></li>)}
+      </ul>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Start with your own students <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="clips-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <h2 id="clips-title" class="reveal h2 lg:text-center">Watch each tuition task on its own</h2>
+      <ul class="reveal swipe fit mt-5 lg:overflow-visible gap-4 max-lg:w-auto max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-4" style="--rest:24rem;--ratio:2.05">
+        {clips.map((c) => <li class="w-[86%] shrink-0 snap-start sm:w-[60%] lg:w-auto"><Clip name={c.clip} label={c.text} /><h3 class="mt-2 font-display text-[19px] font-bold tracking-tight"><a href={c.href} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{c.title}</a></h3><p class="text-[15px] leading-snug text-ink-soft">{c.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="parent-title" class="on-dark section bg-forest text-white">
+    <div class="shell grid items-center gap-8 md:grid-cols-[1fr_270px] md:gap-20 lg:px-24">
+      <div class="reveal"><h2 id="parent-title" class="h2">What a parent sees on their phone</h2><p class="lead mt-4 !text-white/85">{parent.text} There is no account to make and no app to install, so nobody has to ask you how it works.</p><a href={parent.href} class="btn-dark-line btn-lg mt-6">More about parent results</a></div>
+      <Clip name="parents" phone label="Opening exam results as a parent" class="mx-auto w-[180px] md:w-full" />
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Before you press play, or after" />
+  <Closing title="Now see it with your own batches" text="Sign in with Google, add one batch and mark it. That is enough to know if it suits you." />
+</Layout>
+<script>
+  // /demo?t=45 opens the tour at that chapter (the links search engines show for each part).
+  const t = Number(new URLSearchParams(location.search).get('t'));
+  if (t) window.addEventListener('load', () => document.querySelector<HTMLButtonElement>(`.chapter[data-at="${t}"]`)?.click());
+</script>

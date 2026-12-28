@@ -1,0 +1,27 @@
+---
+import { tools } from '@/lib/content';
+import { icons } from '@/lib/icons';
+---
+
+<section id="tools" aria-labelledby="tools-title" class="section border-t border-ink/10">
+  <div class="shell lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
+    <div class="reveal lg:sticky lg:top-28 lg:self-start">
+      <h2 id="tools-title" class="h2">Batch, exam and branch records behind the scenes</h2>
+      <p class="lead mt-3">These come with every plan and support the six main tools.</p>
+    </div>
+    <ul class="reveal mt-7 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-0">
+      {tools.map((t) => {
+        const Icon = icons[t.icon];
+        return (
+          <li class="flex gap-2.5 rounded-2xl border border-line bg-white p-3 sm:gap-4 sm:p-5">
+            <span class="icon-box"><Icon aria-hidden="true" /></span>
+            <div>
+              <h3 class="text-[14px] leading-tight font-bold sm:text-[17px]">{t.title}</h3>
+              <p class="mt-1 text-[13px] leading-snug text-ink-muted sm:text-[15px]">{t.text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

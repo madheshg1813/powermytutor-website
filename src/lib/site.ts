@@ -7,11 +7,11 @@ export const site = {
   loginUrl: 'https://app.powermytutor.com/login',
   title: 'Tuition Center Management Software | Power My Tutor',
   description:
-    'Run your tuition center in one app: students, batches, attendance, marks, fees and report cards, with results parents can check on their phone. From $9 a month.',
+    'Run your tuition center in one app: batches, attendance, marks, fees and report cards, with results parents check on their phone. From $9 a month.',
   nav: [
-    { label: 'Features', href: '#features' },
-    { label: 'How it works', href: '#day' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Demo', href: '/demo' },
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Guides', href: '/guides' },
+    { label: 'Templates', href: '/templates' },
   ],
 } as const;
