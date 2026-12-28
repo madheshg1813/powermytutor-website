@@ -76,6 +76,18 @@ export const plans = [
 
 export const branchAddon = { monthly: 5, yearly: 50 };
 
+/**
+ * Monthly prices in rupees, shown to visitors in India. While this is null, everyone sees dollars.
+ * A year costs ten times the month, as in dollars. The app must charge these same amounts.
+ */
+const rupees = null as { starter: number; growth: number; pro: number; branch: number } | null;
+
+/** Every dollar amount on the site and its rupee price, for lib/currency.ts. */
+export const inRupees: Record<number, number> | null = rupees && Object.fromEntries([
+  ...plans.map((p) => [p.monthly, p.yearly, rupees[p.id]]),
+  [branchAddon.monthly, branchAddon.yearly, rupees.branch],
+].flatMap(([month, year, inr]) => [[month, inr], [year, inr * 10], [month * 12, inr * 12]]));
+
 export const included = ['Attendance and batches', 'Marks entry and exams', 'Report cards', 'Fees and invoices', 'Results link for parents', 'WhatsApp messages', 'CSV exports and backups'];
 
 /** Ten questions: the first list fills the left column, the second the right. See docs/faq-index.md. */

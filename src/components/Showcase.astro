@@ -26,7 +26,7 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
 ---
 
 <div class="mt-9 text-left lg:mt-7">
-  <div id="screens" role="tablist" aria-label="See the app" class="swipe -mx-5 gap-2 px-5 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0">
+  <div id="screens" data-still role="tablist" aria-label="See the app" class="swipe -mx-5 gap-2 px-5 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0">
     {tabs.map((t, i) => (
       <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`screen-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} class="tab flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold text-ink-soft transition-colors hover:border-ink/40 hover:text-ink sm:px-2 aria-selected:border-forest aria-selected:bg-forest aria-selected:text-white">
         <t.icon class="size-[18px] shrink-0 max-lg:sm:hidden" aria-hidden="true" />{t.label}
@@ -137,6 +137,8 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
 </style>
 
 <script>
+  import { autoplay } from '@/lib/autoplay';
+
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('#screens [role=tab]')];
   const pick = (i: number, focus = false) => {
     tabs.forEach((t, k) => {
@@ -155,4 +157,25 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
       if (to !== undefined) { e.preventDefault(); pick(to, true); }
     });
   });
+
+  // On phones the screens change by themselves. They share the tallest one's height, so the page below never jumps.
+  const small = window.matchMedia('(max-width: 639px)');
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+  const box = panels[0].parentElement!;
+  const now = () => tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  let width = 0;
+  const level = () => {
+    if (box.clientWidth === width) return;
+    width = box.clientWidth;
+    panels.forEach((p) => { p.style.minHeight = ''; });
+    if (!small.matches) return;
+    const shown = now();
+    const tall = Math.max(...panels.map((p) => { p.hidden = false; const h = p.offsetHeight; p.hidden = true; return h; }));
+    panels[shown].hidden = false;
+    panels.forEach((p) => { p.style.minHeight = `${tall}px`; });
+  };
+  level();
+  window.addEventListener('resize', level);
+  const show = autoplay({ root: box.parentElement!, after: box, count: tabs.length, current: now, go: (i) => { pick(i); show.paint(); }, fits: () => !small.matches, label: 'the screens' });
+  tabs.forEach((t) => t.addEventListener('click', () => { show.stop(); show.paint(); }));
 </script>

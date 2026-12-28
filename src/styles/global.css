@@ -45,15 +45,23 @@
   .btn-cta, .btn-line, .btn-dark-line { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[15px] font-semibold whitespace-nowrap transition duration-200 active:scale-[0.98]; }
   /* `hidden` always wins, even over a display utility. */
   [hidden] { display: none !important; }
-  .btn-lg { @apply min-h-[52px] px-7 text-[16px]; }
+  .btn-lg { @apply min-h-[46px] px-5 text-[15px]; }
   .btn-cta { @apply bg-cta text-white hover:bg-cta-hover; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 12px 24px -14px rgb(28 25 23 / 0.6); }
   .btn-line { @apply border border-ink/20 bg-white text-ink hover:border-ink/45; }
-  .btn-dark-line { @apply border border-white/30 text-white hover:border-white/70 hover:bg-white/10; }
+  .btn-dark-line { @apply border border-white bg-white text-ink hover:bg-white/85; }
 
   /* Sideways cards on phones: the next card peeks in, and each one snaps into place.
      `relative` keeps absolutely placed children (such as sr-only text) from widening the page. */
   .swipe { @apply relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain; scrollbar-width: none; }
   .swipe::-webkit-scrollbar { display: none; }
+
+  /* Dots and pause button under a row that moves by itself (lib/autoplay.ts). */
+  .auto-bar { @apply mx-auto flex min-h-11 items-center justify-center gap-1.5 px-4; }
+  .auto-bar i { width: 6px; height: 6px; border-radius: 9px; background: currentColor; opacity: 0.35; transition: width 0.3s, opacity 0.3s; }
+  .auto-bar i.on { width: 20px; opacity: 1; }
+  .auto-bar svg { width: 14px; height: 14px; margin-left: 6px; fill: currentColor; }
+  .auto-bar .off, .auto-bar.stopped .on:not(i) { display: none; }
+  .auto-bar.stopped .off { display: inline; }
 
   .icon-box { @apply flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-mint text-leaf sm:size-10; }
   .icon-box svg { @apply size-[18px]; }
@@ -69,12 +77,21 @@
   .js .reveal.in { opacity: 1; transform: none; }
 }
 
-/* Phones: buttons are compact, only as wide as their words, and two main buttons share one row. */
+/* A button on its own under a section sits in the middle of the page. */
+main .shell > :is(div, p):has(> :is(.btn-cta, .btn-line, .btn-dark-line):only-child) { text-align: center; }
+
+/* Phones: every button is compact and centred, and two main buttons share one row. */
 @media (max-width: 639px) {
   main .btn-lg { min-height: 44px; padding: 8px 18px; font-size: 15px; }
-  main .btn-lg:not(.w-full) { width: fit-content; align-self: flex-start; }
-  main :has(> .btn-lg + .btn-lg) { flex-direction: row; gap: 10px; }
-  main :has(> .btn-lg + .btn-lg) > .btn-lg { gap: 6px; padding-inline: clamp(9px, 3.8vw, 16px); font-size: clamp(12.5px, 3.75vw, 15px); }
+  main :is(.btn-cta, .btn-line, .btn-dark-line):not(.w-full, .self-start, .max-lg\:hidden, .max-sm\:hidden) { display: flex; width: fit-content; margin-inline: auto; }
+  main :has(> .btn-lg + .btn-lg) { flex-direction: row; justify-content: center; gap: 10px; }
+  main :has(> .btn-lg + .btn-lg) > .btn-lg { margin-inline: 0; gap: 6px; padding-inline: clamp(9px, 3.8vw, 16px); font-size: clamp(12.5px, 3.75vw, 15px); }
+}
+
+/* Phones: headings and the lines under them are centred like the buttons. Cards, lists and guide articles stay left. */
+@media (max-width: 639px) {
+  main > section :is(h1, h2, .lead, .intro):not(article *), main nav[aria-label='Breadcrumb'] { text-align: center; }
+  main nav[aria-label='Breadcrumb'] ol { justify-content: center; }
 }
 
 /* The narrowest phones: paired buttons drop their icons so both labels fit. */

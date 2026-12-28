@@ -50,7 +50,7 @@ const flow = [
 <Layout title={title} description={description} graph={graph}>
   <section class="overflow-hidden">
     <div class="shell pt-3 sm:text-center">
-      <Crumbs items={crumbs} class="flex sm:justify-center" />
+      <Crumbs items={crumbs} class="flex justify-center" />
       <h1 class="mx-auto mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[clamp(2.5rem,3.5vw,3rem)]">Tuition center software features in every plan</h1>
       <p class="lead mx-auto mt-4 max-w-[560px] lg:mt-3">Six main tools and the records behind them. Nothing here is an add-on.</p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:mt-5"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/pricing" class="btn-line btn-lg">See pricing</a></div>
@@ -88,8 +88,8 @@ const flow = [
         {features.map((f, i) => (
           <article class="reveal grid gap-5 border-t border-line py-6 sm:py-9 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div class:list={[i % 2 && 'lg:order-2']}>
-              <h3 class="font-display text-[1.6rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-[2.1rem]">{f.title}</h3>
-              <p class="lead mt-2">{f.text}</p>
+              <h3 class="font-display max-sm:text-center text-[1.6rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-[2.1rem]">{f.title}</h3>
+              <p class="lead mt-2 max-sm:text-center">{f.text}</p>
               <ul class="mt-4 grid gap-2 text-[16px] max-sm:hidden">{more[f.id].map((m) => <li class="flex gap-3"><i class="mt-[9px] size-2 shrink-0 rounded-full bg-green"></i>{m}</li>)}</ul>
               <a href={f.href} class="btn-line mt-5">More about {f.label.toLowerCase()} <ArrowRight class="size-4" aria-hidden="true" /></a>
             </div>

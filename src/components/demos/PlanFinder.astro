@@ -27,6 +27,8 @@ import { site } from '@/lib/site';
 <style>.range { width: 100%; height: 44px; accent-color: var(--color-leaf); cursor: pointer; }</style>
 
 <script>
+  import { money } from '@/lib/currency';
+
   const root = document.getElementById('finder')!;
   const plans = JSON.parse(root.dataset.plans!) as { name: string; monthly: number; yearly: number; students: number | null }[];
   const addon = JSON.parse(root.dataset.addon!) as { monthly: number; yearly: number };
@@ -42,11 +44,12 @@ import { site } from '@/lib/site';
     slider.setAttribute('aria-valuetext', `${n} students`);
     put('branches', String(branches));
     put('plan', plan.name);
-    put('price', `$${plan.monthly + (branches - 1) * addon.monthly}`);
-    put('year', `$${plan.yearly + (branches - 1) * addon.yearly}`);
+    put('price', money([plan.monthly, 1], [addon.monthly, branches - 1]));
+    put('year', money([plan.yearly, 1], [addon.yearly, branches - 1]));
     root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => { b.disabled = b.dataset.step === '-1' ? branches === 1 : branches === 20; });
   };
   slider.addEventListener('input', draw);
   root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => { branches += +b.dataset.step!; draw(); }));
+  document.addEventListener('rupees', draw);
   draw();
 </script>

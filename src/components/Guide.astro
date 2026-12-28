@@ -28,13 +28,13 @@ const graph = [
       <Crumbs items={crumbs} />
       <h1 class="mt-3 max-w-[900px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">{h1}</h1>
       <p class="lead mt-4 max-w-[640px] sm:mt-6">{lead}</p>
-      <p class="mt-4 text-[14.5px] text-ink-muted">{me.minutes} minute read</p>
+      <p class="intro mt-4 text-[14.5px] text-ink-muted">{me.minutes} minute read</p>
     </div>
   </section>
 
   <div class="shell grid gap-6 py-8 sm:py-16 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
     <nav aria-label="On this page" class="min-w-0 lg:sticky lg:top-24 lg:self-start">
-      <ul class="swipe gap-2 lg:block">
+      <ul data-still class="swipe gap-2 lg:block">
         {sections.map((s) => <li class="shrink-0"><a href={path} data-jump={s.id} class="flex min-h-11 items-center rounded-lg border border-line px-3.5 text-[15px] whitespace-nowrap text-ink-soft hover:text-ink max-lg:bg-white lg:rounded-none lg:border-0 lg:border-l-2 lg:whitespace-normal lg:hover:border-green">{s.label}</a></li>)}
       </ul>
     </nav>

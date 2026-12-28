@@ -21,7 +21,7 @@ const still = (clip: string) => (clip === 'attendance' ? '/media/tour.webp' : `/
       </span>
     </button>
   </div>
-  <ol class="swipe mt-2.5 gap-2 lg:mt-0 lg:grid lg:grid-rows-7 lg:gap-1.5 lg:overflow-visible" aria-label="Tour chapters">
+  <ol data-still class="swipe mt-2.5 gap-2 lg:mt-0 lg:grid lg:grid-rows-7 lg:gap-1.5 lg:overflow-visible" aria-label="Tour chapters">
     {tour.chapters.map((c) => {
       const Icon = icon[c.clip];
       return (

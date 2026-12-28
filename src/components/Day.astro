@@ -1,5 +1,4 @@
 ---
-import { Pause, Play } from '@lucide/astro';
 import Clip from './Clip.astro';
 import WhatsApp from './WhatsApp.astro';
 import { day } from '@/lib/content';
@@ -17,12 +16,9 @@ const clips = {
 <!-- The day at a tuition center. The clock buttons move the track; without script it still swipes. -->
 <section id="day" aria-labelledby="day-title" class="section">
   <div class="shell">
-    <div class="reveal flex items-end justify-between gap-4">
-      <div><h2 id="day-title" class="h2">Attendance, marks, fees and results, hour by hour</h2>
-      <p class="lead mt-3 max-sm:hidden">Pick a time of day to see the screen that handles it.</p></div>
-      <button id="day-pause" type="button" hidden class="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white" aria-label="Pause the slides">
-        <Pause class="size-4" aria-hidden="true" /><Play class="hidden size-4" aria-hidden="true" />
-      </button>
+    <div class="reveal">
+      <h2 id="day-title" class="h2">Attendance, marks, fees and results, hour by hour</h2>
+      <p class="lead mt-3 max-sm:hidden">Pick a time of day to see the screen that handles it.</p>
     </div>
 
     <div class="mt-5">
@@ -38,7 +34,7 @@ const clips = {
   </div>
 
   <div class="shell max-lg:px-0">
-    <ul id="day-track" class="swipe mt-3 gap-3 max-lg:scroll-px-5 max-lg:px-5 lg:gap-8 lg:rounded-[28px]" tabindex="0" aria-label="Screens through the day">
+    <ul id="day-track" data-still class="swipe scroll-smooth mt-3 gap-3 motion-reduce:scroll-auto max-lg:scroll-px-5 max-lg:px-5 lg:gap-8 lg:rounded-[28px]" tabindex="0" aria-label="Screens through the day">
       {day.map((c) => {
         const Icon = icons[c.id];
         return (
@@ -77,47 +73,27 @@ const clips = {
 </style>
 
 <script>
+  import { autoplay } from '@/lib/autoplay';
+
   const track = document.getElementById('day-track')!;
   const slides = [...track.children] as HTMLElement[];
   const stops = [...document.querySelectorAll<HTMLButtonElement>('#day-rail button')];
-  const pause = document.getElementById('day-pause') as HTMLButtonElement;
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const small = window.matchMedia('(max-width: 1023px)');
-  let current = 0;
-  let stopped = false; // the visitor pressed pause or picked a time
-  let busyUntil = 0; // the visitor is touching or has just swiped
-  let visible = false;
 
   const pad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-  const go = (i: number) => track.scrollTo({ left: slides[i].offsetLeft - pad(), behavior: calm.matches ? 'auto' : 'smooth' });
+  const go = (i: number) => track.scrollTo({ left: slides[i].offsetLeft - pad() });
+  const current = () => stops.findIndex((s) => s.getAttribute('aria-pressed') === 'true');
   const mark = () => {
     const x = track.scrollLeft + pad();
     const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    current = end ? slides.length - 1 : slides.reduce((best, s, i) => (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? i : best), 0);
-    stops.forEach((s, i) => s.setAttribute('aria-pressed', String(i === current)));
+    const at = end ? slides.length - 1 : slides.reduce((best, s, i) => (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? i : best), 0);
+    stops.forEach((s, i) => s.setAttribute('aria-pressed', String(i === at)));
+    auto.paint();
   };
-  const setStopped = (v: boolean) => {
-    stopped = v;
-    pause.setAttribute('aria-label', v ? 'Play the slides' : 'Pause the slides');
-    pause.firstElementChild!.classList.toggle('hidden', v);
-    pause.lastElementChild!.classList.toggle('hidden', !v);
-  };
-  const showPause = () => { pause.hidden = !small.matches || calm.matches; };
+  // On phones and tablets the day plays by itself until someone takes over.
+  const auto = autoplay({ root: track, after: track, count: slides.length, current, go, fits: () => !small.matches, label: 'the slides' });
 
   let frame = 0;
   track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(mark); }, { passive: true });
-  stops.forEach((s, i) => s.addEventListener('click', () => { setStopped(true); go(i); }));
-  pause.addEventListener('click', () => setStopped(!stopped));
-  const hold = () => { busyUntil = Date.now() + 6000; };
-  for (const e of ['pointerdown', 'pointermove', 'touchmove', 'wheel', 'keydown']) track.addEventListener(e, hold, { passive: true });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.6 }).observe(track);
-  small.addEventListener('change', showPause);
-  calm.addEventListener('change', showPause);
-  showPause();
-
-  // On phones and tablets the day plays by itself, one screen every two seconds, until someone takes over.
-  setInterval(() => {
-    if (!small.matches || calm.matches || stopped || !visible || document.hidden || Date.now() < busyUntil || track.matches(':focus-visible')) return;
-    go((current + 1) % slides.length);
-  }, 2000);
+  stops.forEach((s, i) => s.addEventListener('click', () => { auto.stop(); go(i); }));
 </script>

@@ -125,6 +125,9 @@ const steps = [
 </style>
 
 <script>
+  import { autoplay } from '@/lib/autoplay';
+
+  const list = document.getElementById('part-list')!;
   const lens = document.getElementById('lens')!;
   const parts = [...document.querySelectorAll<HTMLButtonElement>('#part-list button')];
   const show = (p: HTMLButtonElement) => {
@@ -132,6 +135,13 @@ const steps = [
     lens.style.top = `${p.dataset.top}%`;
     lens.style.height = `${p.dataset.height}%`;
   };
-  parts.forEach((p) => p.addEventListener('click', () => show(p)));
   show(parts[0]);
+  // On phones the list is a sideways row, and it moves through the parts by itself.
+  const auto = autoplay({
+    root: list, after: list, count: parts.length, label: 'the parts',
+    current: () => parts.findIndex((p) => p.getAttribute('aria-pressed') === 'true'),
+    go: (i) => { show(parts[i]); auto.paint(); list.scrollTo({ left: parts[i].offsetLeft - parts[0].offsetLeft, behavior: 'smooth' }); },
+    fits: () => list.scrollWidth <= list.clientWidth + 4,
+  });
+  parts.forEach((p) => p.addEventListener('click', () => { auto.stop(); show(p); auto.paint(); }));
 </script>

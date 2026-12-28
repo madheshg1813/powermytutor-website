@@ -35,7 +35,7 @@ const parent = tour.chapters.find((c) => c.clip === 'parents')!;
 <Layout title={title} description={description} graph={graph}>
   <section>
     <div class="shell pt-3 pb-8">
-      <Crumbs items={crumbs} class="flex sm:justify-center" />
+      <Crumbs items={crumbs} class="flex justify-center" />
       <div class="mx-auto mt-3 sm:text-center">
         <h1 class="font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.2rem]">Tuition center app demo in 79 seconds</h1>
         <p class="lead mx-auto mt-4 max-w-[560px] lg:mt-3 lg:max-w-none">The whole job, from adding students to calling a parent. Recorded in the real app.</p>
@@ -72,7 +72,7 @@ const parent = tour.chapters.find((c) => c.clip === 'parents')!;
 
   <section aria-labelledby="parent-title" class="on-dark section bg-forest text-white">
     <div class="shell grid items-center gap-8 md:grid-cols-[1fr_270px] md:gap-20 lg:px-24">
-      <div class="reveal"><h2 id="parent-title" class="h2">What a parent sees on their phone</h2><p class="lead mt-4 !text-white/85">{parent.text} There is no account to make and no app to install, so nobody has to ask you how it works.</p><a href={parent.href} class="btn-dark-line btn-lg mt-6">More about parent results</a></div>
+      <div class="reveal"><h2 id="parent-title" class="h2">What a parent sees on their phone</h2><p class="lead mt-4 !text-white/85">{parent.text} There is no account to make and no app to install, so nobody has to ask you how it works.</p><a href={parent.href} class="btn-cta btn-lg mt-6">More about parent results</a></div>
       <Clip name="parents" phone label="Opening exam results as a parent" class="mx-auto w-[180px] md:w-full" />
     </div>
   </section>

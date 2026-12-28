@@ -58,3 +58,9 @@ Home, `/demo`, `/features`, six pages under `/features/`, `/home-tutors`, `/coac
 App screens in `src/assets/product` come from the app's fictional sample center. Phone numbers, emails and the invoice QR code are masked; keep it that way when you replace one.
 
 Videos in `public/media` are silent recordings of the app with the same sample center. `Clip.astro` plays a short one while it is on screen; `Tour.astro` plays the full tour, whose chapter times are in `src/lib/guides.ts`. The downloads in `public/templates` are plain CSV files with formulas.
+
+## Prices in India
+
+Visitors with an Indian IP address see rupees; everyone else sees dollars. Set the monthly amounts in `rupees` in
+`src/lib/content.ts`. While it is `null`, everyone sees dollars. The country comes from Cloudflare (`/cdn-cgi/trace`), so the
+domain must stay proxied through Cloudflare. On `npm run dev` you see the prices as a visitor in India would.
