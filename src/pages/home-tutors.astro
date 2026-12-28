@@ -50,7 +50,7 @@ const week = [
     <div class="shell">
       <h2 id="why-title" class="reveal h2 max-w-[760px]">Why private tutors move off the notebook</h2>
       <div class="reveal mt-6 overflow-x-auto sm:mt-10" tabindex="0" role="region" aria-label="A tutor’s week on paper and in the app">
-        <table class="w-full min-w-[540px] text-left text-[16px] sm:text-[17px]"><thead><tr class="border-b-2 border-ink text-[15px]"><th scope="col" class="py-3 pr-4">Each week</th><th scope="col" class="px-4 py-3">On paper</th><th scope="col" class="rounded-t-lg bg-mint px-4 py-3 text-leaf">In the app</th></tr></thead><tbody>{week.map((w) => <tr class="border-b border-line"><th scope="row" class="py-4 pr-4 font-semibold">{w.job}</th><td class="px-4 py-4 text-ink-soft">{w.paper}</td><td class="bg-mint px-4 py-4 font-medium"><Check class="mr-2 inline size-4 text-leaf" aria-hidden="true" />{w.app}</td></tr>)}</tbody></table>
+        <table class="w-full table-fixed text-left text-[14px] sm:table-auto sm:text-[17px]"><thead><tr class="border-b-2 border-ink text-[14px] sm:text-[15px]"><th scope="col" class="w-[31%] py-3 pr-2 sm:w-auto sm:pr-4">Each week</th><th scope="col" class="px-2 sm:px-4 py-3">On paper</th><th scope="col" class="rounded-t-lg bg-mint px-2 sm:px-4 py-3 text-leaf">In the app</th></tr></thead><tbody>{week.map((w) => <tr class="border-b border-line"><th scope="row" class="py-4 pr-4 font-semibold">{w.job}</th><td class="px-2 sm:px-4 py-4 text-ink-soft">{w.paper}</td><td class="bg-mint px-2 sm:px-4 py-4 font-medium"><Check class="mr-2 inline size-4 text-leaf max-sm:hidden" aria-hidden="true" />{w.app}</td></tr>)}</tbody></table>
       </div>
     </div>
   </section>
@@ -58,8 +58,8 @@ const week = [
   <section id="how" aria-labelledby="how-title" class="section border-t border-ink/10">
     <div class="shell">
       <h2 id="how-title" class="reveal h2">How it fits around a home tuition class</h2>
-      <ol class="reveal mt-6 grid gap-6 sm:mt-10 md:grid-cols-3 md:gap-10">{phones.map((p, i) => <li class="grid grid-cols-[auto_1fr] gap-x-4 md:block"><span class="font-display text-[2.4rem] leading-none font-extrabold text-green md:text-[3.4rem]" aria-hidden="true">{i + 1}</span><div><h3 class="font-display text-[20px] font-bold tracking-tight md:mt-3">{p.title}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{p.text}</p></div></li>)}</ol>
-      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Add your first batch <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+      <ol class="reveal mt-6 grid gap-6 sm:mt-10 md:grid-cols-3 md:gap-10">{phones.map((p, i) => <li class="grid grid-cols-[1.9rem_1fr] gap-x-3 md:block"><span class="font-display text-[2.4rem] leading-none font-extrabold text-green md:text-[3.4rem]" aria-hidden="true">{i + 1}</span><div><h3 class="font-display text-[20px] font-bold tracking-tight md:mt-3">{p.title}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{p.text}</p></div></li>)}</ol>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg">Add your first batch <ArrowRight class="size-4" aria-hidden="true" /></a></div>
     </div>
   </section>
 
@@ -80,5 +80,5 @@ const week = [
     { id: 'fees', text: 'If you are never quite sure who has paid.' },
   ]} />
   <Faq faqs={faqs} title="Questions from home tutors" />
-  <Closing title="Teach tomorrow with one less notebook" text="Add tonight’s batch, then mark it on your phone when they arrive." link={{ label: 'Read: start a tuition center', href: '/guides/start-a-tuition-center' }} />
+  <Closing title="Teach tomorrow with one less notebook" text="Add tonight’s batch, then mark it on your phone when they arrive." link={{ label: 'Read the guide', href: '/guides/start-a-tuition-center' }} />
 </Layout>

@@ -10,7 +10,7 @@ const all = [{ name: 'Home', path: '/' }, ...items];
     {all.map((c, i) => (
       <li class="flex items-center">
         {i > 0 && <ChevronRight class="mx-1 size-3.5 opacity-60" aria-hidden="true" />}
-        {i < all.length - 1 ? <a href={c.path} class="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline">{c.name}</a> : <span aria-current="page" class="font-semibold">{c.name}</span>}
+        {i < all.length - 1 ? <a href={c.path} class:list={["inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline", i === 0 && "-mr-[5px]"]}>{c.name}</a> : <span aria-current="page" class="font-semibold">{c.name}</span>}
       </li>
     ))}
   </ol>

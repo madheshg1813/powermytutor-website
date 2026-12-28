@@ -69,6 +69,19 @@
   .js .reveal.in { opacity: 1; transform: none; }
 }
 
+/* Phones: buttons are compact, only as wide as their words, and two main buttons share one row. */
+@media (max-width: 639px) {
+  main .btn-lg { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+  main .btn-lg:not(.w-full) { width: fit-content; align-self: flex-start; }
+  main :has(> .btn-lg + .btn-lg) { flex-direction: row; gap: 10px; }
+  main :has(> .btn-lg + .btn-lg) > .btn-lg { gap: 6px; padding-inline: clamp(9px, 3.8vw, 16px); font-size: clamp(12.5px, 3.75vw, 15px); }
+}
+
+/* The narrowest phones: paired buttons drop their icons so both labels fit. */
+@media (max-width: 349px) {
+  main :has(> .btn-lg + .btn-lg) > .btn-lg svg { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }

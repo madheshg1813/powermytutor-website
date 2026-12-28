@@ -55,10 +55,10 @@ const steps = [['Download', 'Pick a sheet. It saves as a CSV file.'], ['Open', '
         <div class:list={['reveal', i % 2 && 'lg:order-2']}>
           <h2 id={`${s.id}-title`} class="h2">{s.name}</h2>
           <p class="lead mt-3">{s.text}</p>
-          <a href={`/templates/${s.file}.csv`} download class="btn-cta btn-lg mt-6 max-sm:w-full"><Download class="size-4" aria-hidden="true" />Download the {s.id === 'attendance' ? 'register' : s.id === 'marks' ? 'marks sheet' : s.id === 'fees' ? 'fee tracker' : 'student list'}</a>
+          <a href={`/templates/${s.file}.csv`} download class="btn-cta btn-lg mt-6"><Download class="size-4" aria-hidden="true" />Download the {s.id === 'attendance' ? 'register' : s.id === 'marks' ? 'marks sheet' : s.id === 'fees' ? 'fee tracker' : 'student list'}</a>
         </div>
         <div class="reveal min-w-0 overflow-x-auto rounded-xl border border-line shadow-soft" tabindex="0" role="region" aria-label={`Preview: ${s.name}`}>
-          <table class="w-full text-left text-[15px] tabular-nums"><thead><tr class="bg-leaf text-white">{s.head.map((h) => <th scope="col" class="px-3 py-3 font-semibold sm:px-4">{h}</th>)}</tr></thead><tbody class="divide-y divide-line">{s.rows.map((r) => <tr class="divide-x divide-line">{r.map((c) => <td class:list={['px-3 py-3 whitespace-nowrap sm:px-4', (c === 'A' || c === 'Overdue') && 'bg-[#fbe9e7] font-semibold text-[#9c2115]', c === 'Paid' && 'bg-mint font-semibold text-leaf']}>{c}</td>)}</tr>)}</tbody></table>
+          <table class="w-full text-left text-[13px] tabular-nums sm:text-[15px]"><thead><tr class="bg-leaf text-white">{s.head.map((h) => <th scope="col" class="px-2 py-3 font-semibold sm:px-4">{h}</th>)}</tr></thead><tbody class="divide-y divide-line">{s.rows.map((r) => <tr class="divide-x divide-line">{r.map((c) => <td class:list={['px-2 py-3 whitespace-nowrap sm:px-4', (c === 'A' || c === 'Overdue') && 'bg-[#fbe9e7] font-semibold text-[#9c2115]', c === 'Paid' && 'bg-mint font-semibold text-leaf']}>{c}</td>)}</tr>)}</tbody></table>
         </div>
       </div>
     </section>

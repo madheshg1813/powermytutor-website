@@ -13,13 +13,13 @@ const systems = [
   <fieldset>
     <legend class="font-display text-[17px] font-bold tracking-tight sm:text-[19px]">What does your school call them?</legend>
     <div class="mt-3 grid grid-cols-4 gap-1.5 rounded-xl bg-cream p-1.5">
-      {systems.map((s, i) => <label class="name flex min-h-11 cursor-pointer items-center justify-center rounded-lg text-[14px] font-semibold sm:text-[15.5px]"><input type="radio" name="naming" value={s.id} data-word={s.word} data-names={s.names.join(',')} checked={i === 0} class="sr-only" />{s.label}</label>)}
+      {systems.map((s, i) => <label class="name flex min-h-11 cursor-pointer items-center justify-center rounded-lg text-[clamp(12px,3.6vw,14px)] font-semibold sm:text-[15.5px]"><input type="radio" name="naming" value={s.id} data-word={s.word} data-names={s.names.join(',')} checked={i === 0} class="sr-only" />{s.label}</label>)}
     </div>
   </fieldset>
   <ol class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4" aria-label="Classes in the school">
     {roman.map((n, i) => (
-      <li class:list={['rounded-xl p-3', i === 7 ? 'bg-forest text-white' : 'bg-mint', i > 8 && 'max-sm:hidden']}>
-        <b class="block font-display text-[16px] leading-tight font-bold whitespace-nowrap sm:text-[18px] lg:text-[15.5px] xl:text-[18px]" data-class={i}>Class {n}</b>
+      <li class:list={['rounded-xl p-3 max-[380px]:px-2', i === 7 ? 'bg-forest text-white' : 'bg-mint', i > 8 && 'max-sm:hidden']}>
+        <b class="block font-display text-[clamp(12.5px,3.9vw,16px)] leading-tight font-bold whitespace-nowrap sm:text-[18px] lg:text-[15.5px] xl:text-[18px]" data-class={i}>Class {n}</b>
         <span class="mt-1.5 flex gap-1 text-[13px] font-semibold"><span class:list={['sec', i === 7 && 'dark']}>A</span><span class:list={['sec', i === 7 && 'dark']}>B</span></span>
       </li>
     ))}

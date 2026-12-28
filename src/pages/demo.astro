@@ -35,8 +35,8 @@ const parent = tour.chapters.find((c) => c.clip === 'parents')!;
 <Layout title={title} description={description} graph={graph}>
   <section>
     <div class="shell pt-3 pb-8">
-      <Crumbs items={crumbs} class="flex justify-center" />
-      <div class="mx-auto mt-3 text-center">
+      <Crumbs items={crumbs} class="flex sm:justify-center" />
+      <div class="mx-auto mt-3 sm:text-center">
         <h1 class="font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.2rem]">Tuition center app demo in 79 seconds</h1>
         <p class="lead mx-auto mt-4 max-w-[560px] lg:mt-3 lg:max-w-none">The whole job, from adding students to calling a parent. Recorded in the real app.</p>
       </div>
@@ -57,7 +57,7 @@ const parent = tour.chapters.find((c) => c.clip === 'parents')!;
       <ul class="reveal mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
         {tries.map((t) => <li><a href={t.href} data-jump={t.jump} class="group flex h-full flex-col rounded-2xl bg-mint p-4 sm:p-6"><h3 class="font-display text-[17px] leading-tight font-bold tracking-tight sm:text-[20px]">{t.title}</h3><span class="mt-1.5 mb-4 text-[14.5px] leading-snug text-ink-soft sm:text-[16px]">{t.text}</span><ArrowRight class="mt-auto size-5 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a></li>)}
       </ul>
-      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Start with your own students <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg">Start with your own students <ArrowRight class="size-4" aria-hidden="true" /></a></div>
     </div>
   </section>
 

@@ -10,7 +10,7 @@ const { title = 'Tuition software pricing by class size' } = Astro.props;
 
 <section id="pricing" aria-labelledby="pricing-title" class="section border-t border-ink/10 bg-white">
   <div class="shell">
-    <div class="reveal mx-auto text-center">
+    <div class="reveal mx-auto sm:text-center">
       <h2 id="pricing-title" class="h2">{title}</h2>
       <p class="lead mt-2">Every plan has every feature. You pay only for how many active students you teach.</p>
       <fieldset class="mt-4 inline-flex rounded-full bg-cream p-1">
@@ -44,8 +44,8 @@ const { title = 'Tuition software pricing by class size' } = Astro.props;
       <ul class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[14px] text-ink-soft sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6 sm:text-[15px]" aria-label="Included in every plan">
         {included.map((f) => <li class="flex gap-2"><Check class="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden="true" />{f}</li>)}
       </ul>
-      {Astro.props.more && <p class="mt-4 text-center"><a href="/pricing" class="btn-line">Work out your price</a></p>}
-      <p class="mx-auto mt-4 max-w-[1000px] text-center text-[14px] leading-relaxed text-ink-muted">One branch is included; each extra branch is ${branchAddon.monthly} a month (${branchAddon.yearly} a year). Prices in US dollars. No free trial; cancel any time from Settings.</p>
+      {Astro.props.more && <p class="mt-5 sm:mt-4 sm:text-center"><a href="/pricing" class="btn-line">Work out your price</a></p>}
+      <p class="mx-auto mt-4 max-w-[1000px] sm:text-center text-[14px] leading-relaxed text-ink-muted">One branch is included; each extra branch is ${branchAddon.monthly} a month (${branchAddon.yearly} a year). Prices in US dollars. No free trial; cancel any time from Settings.</p>
     </div>
   </div>
 </section>

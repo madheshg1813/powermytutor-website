@@ -57,7 +57,7 @@ const steps = [
     <div class="shell">
       <h2 id="why-title" class="reveal h2 max-w-[760px]">Why tutors choose it over a paper register</h2>
       <ul class="reveal mt-7 grid gap-6 sm:mt-12 md:grid-cols-3 md:gap-10">
-        {why.map((w) => <li class="grid grid-cols-[124px_1fr] items-center gap-x-4 md:block"><p class="font-display text-[3.2rem] leading-none font-extrabold tracking-[-0.06em] text-green md:text-[6rem]">{w.big}</p><div><h3 class="font-display text-[18px] font-bold tracking-tight md:mt-4 md:text-[21px]">{w.title}</h3><p class="mt-1 text-[15px] leading-relaxed text-ink-soft md:mt-2 md:text-[16px]">{w.text}</p></div></li>)}
+        {why.map((w) => <li class="grid grid-cols-[92px_1fr] items-start gap-x-4 md:block"><p class="font-display text-[2.7rem] leading-none font-extrabold tracking-[-0.06em] text-green md:text-[6rem]">{w.big}</p><div><h3 class="font-display text-[18px] font-bold tracking-tight md:mt-4 md:text-[21px]">{w.title}</h3><p class="mt-1 text-[15px] leading-relaxed text-ink-soft md:mt-2 md:text-[16px]">{w.text}</p></div></li>)}
       </ul>
     </div>
   </section>
@@ -69,7 +69,7 @@ const steps = [
         <ol class="reveal swipe gap-3 max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 mt-5 lg:mt-7 lg:block lg:overflow-visible" tabindex="0" aria-label="Steps">
           {steps.map((s, i) => <li class="relative max-lg:w-[78%] max-lg:shrink-0 max-lg:snap-start max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:p-4 lg:border-l-2 lg:border-green/35 lg:pb-7 lg:pl-8 lg:last:border-transparent lg:last:pb-0"><span class="flex max-lg:mb-2.5 lg:absolute lg:top-0 lg:-left-[17px] size-8 items-center justify-center rounded-full bg-leaf text-[15px] font-bold text-white" aria-hidden="true">{i + 1}</span><h3 class="font-display text-[19px] font-bold tracking-tight">{s.title}</h3><p class="mt-1 max-w-[520px] text-[16px] leading-relaxed text-ink-soft">{s.text}</p></li>)}
         </ol>
-        <div class="reveal mt-5 lg:mt-7"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Mark your first batch <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+        <div class="reveal mt-5 lg:mt-7"><a href={site.signupUrl} class="btn-cta btn-lg">Mark your first batch <ArrowRight class="size-4" aria-hidden="true" /></a></div>
       </div>
       <div class="phone reveal mx-auto w-[140px] lg:w-full"><Image src={phone} alt="Marking a batch on a phone: each student has a Present button" widths={[220, 440, 640]} sizes="(min-width: 1024px) 310px, 210px" quality={76} /></div>
     </div>

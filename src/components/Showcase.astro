@@ -59,7 +59,7 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
                 </svg>
                 <p class="mt-3 flex gap-5 text-[14px] text-ink-muted"><span class="flex items-center gap-2"><i class="h-1 w-5 rounded bg-green"></i>Class average</span><span class="flex items-center gap-2"><i class="w-5 border-t-2 border-dashed border-ink-muted"></i>Highest score</span></p>
               </div>
-              <div class="grid grid-cols-3 gap-3">{[['32', 'Active students'], ['90.8%', 'Attendance'], ['100%', 'Pass rate']].map(([n, l]) => <div class="card p-3 sm:py-3 lg:px-5"><b class="block font-display text-[1.25rem] font-extrabold tracking-tight lg:text-[1.7rem]">{n}</b><span class="text-[13px] leading-tight text-ink-muted sm:text-[14.5px]">{l}</span></div>)}</div>
+              <div class="grid grid-cols-3 gap-3">{[['32', 'Students'], ['90.8%', 'Attendance'], ['100%', 'Pass rate']].map(([n, l]) => <div class="card p-3 sm:py-3 lg:px-5"><b class="block font-display text-[1.25rem] font-extrabold tracking-tight max-[350px]:text-[1rem] lg:text-[1.7rem]">{n}</b><span class="text-[13px] leading-tight text-ink-muted sm:text-[14.5px]">{l}</span></div>)}</div>
             </>
           )}
           {t.id === 'attendance' && (

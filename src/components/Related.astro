@@ -10,7 +10,7 @@ const { title, items } = Astro.props;
 
 <section aria-labelledby="related-title" class="border-t border-ink/10 py-10 sm:py-16">
   <div class="shell">
-    <h2 id="related-title" class="font-display text-[1.35rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-[1.8rem]">{title}</h2>
+    <h2 id="related-title" class="font-display text-[1.35rem] leading-tight font-extrabold tracking-[-0.03em] text-balance sm:text-[1.8rem]">{title}</h2>
     <ul class="mt-4 divide-y divide-line border-y border-line sm:mt-7">
       {items.map((r) => {
         const f = feature(r.id);

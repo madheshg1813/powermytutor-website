@@ -58,7 +58,7 @@ const plans = [['Growth', '$19', 'Up to 1,000 active students'], ['Pro', '$49', 
     <div class="shell">
       <h2 id="how-title" class="reveal h2">How a coaching test week runs</h2>
       <ol tabindex="0" aria-label="A test week" class="reveal swipe mt-6 gap-3 max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 sm:mt-10 lg:grid lg:grid-cols-4 lg:gap-5">{cycle.map((c) => <li class="w-[74%] shrink-0 snap-start rounded-2xl bg-mint p-5 sm:w-[42%] sm:p-7 lg:w-auto"><p class="text-[15px] font-semibold text-leaf">{c.day}</p><h3 class="mt-6 font-display text-[21px] leading-tight font-bold tracking-tight lg:mt-14">{c.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{c.text}</p></li>)}</ol>
-      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg max-sm:w-full">Plan your next test <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+      <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg">Plan your next test <ArrowRight class="size-4" aria-hidden="true" /></a></div>
     </div>
   </section>
 
@@ -74,7 +74,7 @@ const plans = [['Growth', '$19', 'Up to 1,000 active students'], ['Pro', '$49', 
   <section aria-labelledby="price-title" class="section border-t border-ink/10">
     <div class="shell max-w-[980px]"><h2 id="price-title" class="reveal h2">Coaching software pricing by institute size</h2>
       <dl class="reveal mt-6 divide-y divide-line border-y border-line sm:mt-10">{plans.map(([n, p, t]) => <div class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-5 sm:grid-cols-[1.2fr_1.4fr_auto]"><dt class="font-display text-[20px] font-bold tracking-tight sm:text-[24px]">{n}</dt><dd class="text-[16px] text-ink-soft max-sm:order-3 max-sm:col-span-2">{t}</dd><dd class="font-display text-[24px] font-extrabold sm:text-[32px]">{p}<span class="font-sans text-[15px] font-normal text-ink-muted"> a month</span></dd></div>)}</dl>
-      <div class="reveal mt-6"><a href="/pricing" class="btn-line btn-lg max-sm:w-full">Find your plan</a></div></div>
+      <div class="reveal mt-6"><a href="/pricing" class="btn-line btn-lg">Find your plan</a></div></div>
   </section>
 
   <Related title="The tools institutes open every week" items={[

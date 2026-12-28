@@ -47,7 +47,7 @@ const graph = [
       <h2 id="more-title" class="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] sm:text-[1.8rem]">{moreTitle}</h2>
       <ul class="mt-4 grid gap-3 sm:mt-7 md:grid-cols-3">
         {[...guides.filter((g) => g !== me), { href: '/templates', label: 'Free spreadsheet templates', text: 'Register, marks sheet, fee tracker and student list.' }].map((g) => (
-          <li><a href={g.href} class="group flex h-full flex-col rounded-2xl border border-line p-5 transition-colors hover:border-ink/40"><b class="font-display text-[18px] font-bold tracking-tight">{g.label}</b><span class="mt-1 text-[15px] text-ink-soft">{g.text}</span><ArrowRight class="mt-auto size-5 pt-1 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a></li>
+          <li><a href={g.href} class="group flex h-full flex-col rounded-2xl border border-line p-5 transition-colors hover:border-ink/40"><b class="font-display text-[18px] font-bold tracking-tight">{g.label}</b><span class="mt-1 text-[15px] text-ink-soft">{g.text}</span><ArrowRight class="mt-3 size-5 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a></li>
         ))}
       </ul>
     </div>

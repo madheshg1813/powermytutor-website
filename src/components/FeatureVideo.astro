@@ -18,7 +18,7 @@ const { name, title, text, label, phone = false, points = [] } = Astro.props;
     </div>
   ) : (
     <div class="shell">
-      <div class="reveal text-center"><h2 id="watch-title" class="h2">{title}</h2><p class="lead mx-auto mt-2">{text}</p></div>
+      <div class="reveal sm:text-center"><h2 id="watch-title" class="h2">{title}</h2><p class="lead mx-auto mt-2">{text}</p></div>
       <Clip name={name} label={label} class="fit mx-auto mt-6" style="--rest:17rem" />
     </div>
   )}
