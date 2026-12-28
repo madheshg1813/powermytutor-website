@@ -2,7 +2,7 @@
 // The rules are explained in CLAUDE.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
-const SITE = 'https://powermytutor.com';
+const SITE = 'https://www.powermytutor.com';
 const DIST = new URL('../dist/', import.meta.url);
 const NOT_PAGES = ['/404', '/login', '/signup']; // the error page and the redirects to the app
 const NO_FAQ = ['/guides']; // a list of links with no questions on it

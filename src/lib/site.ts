@@ -1,7 +1,7 @@
 /** One source of truth for the site's name, addresses and navigation. */
 export const site = {
   name: 'Power My Tutor',
-  url: 'https://powermytutor.com',
+  url: 'https://www.powermytutor.com',
   appUrl: 'https://app.powermytutor.com',
   signupUrl: 'https://app.powermytutor.com/signup',
   loginUrl: 'https://app.powermytutor.com/login',

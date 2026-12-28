@@ -1,6 +1,6 @@
 # Power My Tutor — website
 
-The marketing site for **powermytutor.com**. It is a separate project and repo from the app
+The marketing site for **www.powermytutor.com** (powermytutor.com redirects there, by a Redirect Rule in Cloudflare). It is a separate project and repo from the app
 (`power-my-tutor`, served at app.powermytutor.com). Every sign-up and log-in button links to the app.
 
 ## Run

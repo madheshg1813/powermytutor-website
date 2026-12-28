@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://powermytutor.com',
+  site: 'https://www.powermytutor.com',
   output: 'static',
   // Keep the normal spaces between inline elements (Astro 7 strips them by default).
   compressHTML: true,
