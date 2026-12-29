@@ -1,41 +1,37 @@
 ---
 import { Check, X } from '@lucide/astro';
-import { comparison, facts } from '@/lib/content';
+import { Image } from 'astro:assets';
+import mark from '@/assets/brand/logo-160.png';
+import { comparison } from '@/lib/content';
 import { icons } from '@/lib/icons';
 ---
 
 <section id="why" aria-labelledby="why-title" class="section border-t border-ink/10 bg-white">
   <div class="shell">
-    <div class="reveal grid gap-3 lg:grid-cols-[1.9fr_1fr] lg:items-end lg:gap-12">
-      <h2 id="why-title" class="h2">Why choose one app over a register, a spreadsheet and a fee book</h2>
-      <p class="lead">Because those three never talk to each other, and you end up being the one who joins them up.</p>
+    <div class="reveal head">
+      <h2 id="why-title" class="h2">Why choose one app over a register and a fee book</h2>
+      <p class="lead mt-3">Everything you keep on paper today, in one place.</p>
     </div>
 
-    <ul class="reveal mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
-      {facts.map((f) => {
-        const Icon = icons[f.icon];
-        return (
-          <li class="flex gap-2.5 rounded-2xl border border-line bg-paper p-3 sm:gap-3.5 sm:p-4">
-            <span class="icon-box"><Icon aria-hidden="true" /></span>
-            <span><b class="block text-[14px] leading-tight font-bold sm:text-[16px]">{f.title}</b><span class="mt-1 block text-[13px] leading-snug text-ink-muted sm:text-[14px]">{f.text}</span></span>
-          </li>
-        );
-      })}
-    </ul>
-
-    <!-- One list: swipe cards on phones, a ledger with two columns from tablet up. -->
-    <div class="reveal mt-5 md:overflow-hidden md:rounded-3xl md:border md:border-line">
-      <div class="hidden grid-cols-[1fr_1.5fr_1.9fr] font-display text-[15px] font-bold md:grid" aria-hidden="true">
-        <span class="bg-cream px-6 py-3">The job</span><span class="bg-cream px-6 py-3 text-ink-muted">By hand</span><span class="bg-forest px-6 py-3 text-white">With Power My Tutor</span>
+    <!-- One list: swipe cards on phones. From tablet up, our column is a raised card that stands above and below the others. -->
+    <div class="reveal relative mt-5 md:mt-14 md:mb-4">
+      <div class="absolute inset-0 rounded-3xl bg-cream max-md:hidden" aria-hidden="true"></div>
+      <div class="absolute right-0 -top-8 -bottom-4 w-[45.98%] rounded-3xl border-2 border-ink bg-white shadow-shot max-md:hidden" aria-hidden="true"></div>
+      <div class="relative z-[1] hidden grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,2fr)] items-center font-display text-[15px] font-bold text-ink-muted md:grid" aria-hidden="true">
+        <span class="px-6">The job</span><span class="px-4 lg:px-6">By hand</span>
+        <span class="-mt-8 flex h-[84px] items-center gap-3 px-6 text-ink lg:px-8"><Image src={mark} alt="" width={48} height={48} densities={[1, 2, 3]} class="size-11 lg:size-12" /><span class="text-[21px] font-extrabold tracking-[-0.03em] lg:text-[25px]">Power My Tutor</span></span>
       </div>
       <ul class="swipe -mx-5 gap-3 px-5 max-md:scroll-px-5 md:mx-0 md:block md:px-0" tabindex="0" aria-label="By hand compared with Power My Tutor">
         {comparison.map((c) => {
           const Icon = icons[c.id];
           return (
-            <li class="w-[80%] shrink-0 snap-start overflow-hidden rounded-2xl border border-line md:grid md:w-auto md:grid-cols-[1fr_1.5fr_1.9fr] md:rounded-none md:border-0 md:border-t">
-              <h3 class="flex items-center gap-3 px-4 pt-4 font-display text-[17px] font-bold tracking-tight md:px-6 md:py-3.5"><Icon class="size-5 text-leaf" aria-hidden="true" />{c.area}</h3>
-              <p class="flex gap-2.5 px-4 py-3 text-[15px] leading-snug text-ink-muted md:items-center md:px-6 md:py-3.5"><X class="mt-0.5 size-4 shrink-0 md:mt-0" aria-hidden="true" /><span><span class="sr-only">By hand: </span>{c.before}</span></p>
-              <p class="flex h-full gap-2.5 bg-mint px-4 py-3.5 text-[15px] leading-snug font-medium md:items-center md:px-6 md:py-3.5"><Check class="mt-0.5 size-4 shrink-0 text-leaf md:mt-0" aria-hidden="true" /><span><span class="sr-only">With Power My Tutor: </span>{c.after}</span></p>
+            <li class="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-cream max-md:border-2 max-md:border-ink md:grid md:w-auto md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,2fr)] md:items-center md:rounded-none md:bg-transparent">
+              <h3 class="flex items-center gap-3 px-4 pt-4 font-display text-[17px] leading-tight font-bold tracking-tight md:h-full md:border-t md:border-ink/10 md:px-6 md:py-3"><Icon class="size-5 shrink-0 text-ink-muted" aria-hidden="true" />{c.area}</h3>
+              <p class="flex items-center gap-2.5 px-4 py-3 text-[16px] leading-snug text-ink-muted md:h-full md:border-t md:border-ink/10 lg:px-6"><span class="mark bg-[#f3d3cd] text-[#9c2115]"><X class="size-3.5" aria-hidden="true" /></span><span><span class="sr-only">By hand: </span>{c.before}</span></p>
+              <div class="flex-1 bg-white px-4 py-3.5 md:h-full md:border-t md:border-line md:bg-transparent md:mx-0.5 md:flex md:min-h-[68px] md:flex-col md:justify-center md:px-6 md:py-3 lg:px-8">
+                <p class="mb-3 flex items-center gap-2 font-display text-[15px] font-extrabold tracking-tight md:hidden" aria-hidden="true"><Image src={mark} alt="" width={28} height={28} densities={[1, 2, 3]} class="size-7" />Power My Tutor</p>
+                <p class="flex items-center gap-3"><span class="mark !size-7 bg-leaf text-white"><Check class="size-[18px]" aria-hidden="true" /></span><span><span class="sr-only">With Power My Tutor: </span><b class="block font-display text-[17px] leading-tight font-bold tracking-tight lg:text-[18.5px]">{c.win}</b></span></p>
+              </div>
             </li>
           );
         })}
@@ -43,3 +39,7 @@ import { icons } from '@/lib/icons';
     </div>
   </div>
 </section>
+
+<style>
+  .mark { display: flex; width: 22px; height: 22px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 99px; }
+</style>

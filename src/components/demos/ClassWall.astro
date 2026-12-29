@@ -18,7 +18,7 @@ const systems = [
   </fieldset>
   <ol class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4" aria-label="Classes in the school">
     {roman.map((n, i) => (
-      <li class:list={['rounded-xl p-3 max-[380px]:px-2', i === 7 ? 'bg-forest text-white' : 'bg-mint', i > 8 && 'max-sm:hidden']}>
+      <li class:list={['rounded-xl p-3 max-[380px]:px-2', i === 7 ? 'bg-ink text-white' : 'bg-cream', i > 8 && 'max-sm:hidden']}>
         <b class="block font-display text-[clamp(12.5px,3.9vw,16px)] leading-tight font-bold whitespace-nowrap sm:text-[18px] lg:text-[15.5px] xl:text-[18px]" data-class={i}>Class {n}</b>
         <span class="mt-1.5 flex gap-1 text-[13px] font-semibold"><span class:list={['sec', i === 7 && 'dark']}>A</span><span class:list={['sec', i === 7 && 'dark']}>B</span></span>
       </li>

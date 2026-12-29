@@ -19,7 +19,7 @@ const messages = [
 const talk = ['Start with one thing the student does well', 'Show the scores before giving your opinion', 'Name one thing to work on, not five', 'Ask what the parent sees at home', 'Agree one next step and when you will check it'];
 ---
 
-<Guide path="/guides/parent-communication" title="Parent Communication for Tutors: A Guide | Power My Tutor" description="What to tell tuition parents, how often, and the words to use: absence, marks and meeting messages you can copy, plus a five-point plan for hard talks." h1="Parent communication for tuition centers" lead="Parents pay you, but they never see the lesson. What you send them is all they have to judge it by."
+<Guide path="/guides/parent-communication" title="Parent Communication for Tutors: A Guide | Power My Tutor" description="What to tell tuition parents, how often, and the words to use: absence, marks and meeting messages you can copy, plus a five-point plan for hard talks." h1="Parent communication for tuition centers" lead="Parents pay you, but they never see the lesson. What you send them is all they have to judge it by. Send absences the same day, results after each test and a fuller report once a term."
   sections={[{ id: 'why', label: 'Why it matters' }, { id: 'how', label: 'What to send, and when' }, { id: 'messages', label: 'Messages to copy' }, { id: 'meeting', label: 'The hard conversation' }, { id: 'app', label: 'Fewer messages to answer' }]}
   faqs={pageFaqs.guideParents} faqTitle="Questions about talking to tuition parents" moreTitle="More help with running your center" closing={{ title: 'Give parents a link instead of your evening', text: 'They check marks when it suits them, and you hear from the ones who really need to talk.', link: { label: 'See parent results', href: '/features/parent-results' } }}>
   <section id="why">
@@ -30,7 +30,7 @@ const talk = ['Start with one thing the student does well', 'Show the scores bef
   <section id="how" class="wide">
     <h2>What to send tuition parents, and when</h2>
     <ul class="grid gap-3 sm:grid-cols-2">
-      {rhythm.map((r) => <li class="rounded-2xl bg-mint p-5 sm:p-6"><p class="text-[14.5px] font-semibold text-leaf">{r.when}</p><h3 class="mt-1 font-display text-[20px] font-bold tracking-tight">{r.what}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{r.why}</p><p class="mt-3 text-[15px] font-medium">Send by: {r.how}</p></li>)}
+      {rhythm.map((r) => <li class="rounded-2xl bg-cream p-5 sm:p-6"><p class="text-[14.5px] font-semibold text-leaf">{r.when}</p><h3 class="mt-1 font-display text-[20px] font-bold tracking-tight">{r.what}</h3><p class="mt-1 text-[16px] leading-relaxed text-ink-soft">{r.why}</p><p class="mt-3 text-[15px] font-medium">Send by: {r.how}</p></li>)}
     </ul>
   </section>
   <section id="messages" class="wide">

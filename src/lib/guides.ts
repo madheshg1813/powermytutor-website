@@ -1,14 +1,15 @@
-/** Guides and audience pages: used by the menu, footer, home page, guides page and llms.txt. Change `updated` when a guide is rewritten. */
+/** Guides and audience pages: used by the menu, footer, home page, guides page and llms.txt. */
 export const guides = [
-  { href: '/guides/collect-tuition-fees', label: 'Collect tuition fees on time', text: 'A monthly routine, a one-page fee policy and four messages to copy.', minutes: 4, published: '2026-12-28', updated: '2026-12-28', topic: 'Fees' },
-  { href: '/guides/start-a-tuition-center', label: 'Start a tuition center', text: 'What to decide, set up and record before the first batch arrives.', minutes: 5, published: '2026-12-28', updated: '2026-12-28', topic: 'Getting started' },
-  { href: '/guides/parent-communication', label: 'Keep parents informed', text: 'What to send, when to send it, and the words for difficult messages.', minutes: 4, published: '2026-12-28', updated: '2026-12-28', topic: 'Parents' },
+  { href: '/guides/collect-tuition-fees', label: 'Collect tuition fees on time', text: 'A monthly routine, a one-page fee policy and four messages to copy.', minutes: 4, published: '2026-12-28', topic: 'Fees' },
+  { href: '/guides/start-a-tuition-center', label: 'Start a tuition center', text: 'What to decide, set up and record before the first batch arrives.', minutes: 5, published: '2026-12-28', topic: 'Getting started' },
+  { href: '/guides/parent-communication', label: 'Keep parents informed', text: 'What to send, when to send it, and the words for difficult messages.', minutes: 4, published: '2026-12-28', topic: 'Parents' },
 ] as const;
 
 export const audiences = [
-  { href: '/home-tutors', label: 'Home tutors', text: 'You teach, mark, message and collect. Keep all of it on your phone.' },
+  { href: '/sports-and-arts-academies', label: 'Sports and arts', text: 'Karate, swimming, football, music, dance and more, tracked by level.' },
   { href: '/coaching-institutes', label: 'Coaching institutes', text: 'Several batches, weekly tests and a lot of parents to answer.' },
-  { href: '/schools', label: 'Schools', text: 'Every class and section, from the morning register to the report card.' },
+  { href: '/schools', label: 'Schools', text: 'Classes, sections, term results, term fees and sports teams.' },
+  { href: '/home-tutors', label: 'Home tutors', text: 'You teach, mark, message and collect. Keep all of it on your phone.' },
 ] as const;
 
 /** The product tour in public/media/tour.mp4. Times are in seconds. */

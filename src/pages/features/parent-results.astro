@@ -1,13 +1,13 @@
 ---
-import { ArrowRight, EyeOff, KeyRound, Power, UsersRound } from '@lucide/astro';
+import { ArrowRight, Award, BookOpen, CalendarCheck, EyeOff, Images, KeyRound, Megaphone, Power, Receipt, UsersRound, Video, CalendarX2 } from '@lucide/astro';
 import { Image } from 'astro:assets';
-import result from '@/assets/product/ph-results.webp';
+import home from '@/assets/product/ph-family.webp';
+import belts from '@/assets/product/ph-belts.webp';
 import codes from '@/assets/product/ui-results-codes.webp';
 import controls from '@/assets/product/ui-results-controls.webp';
 import ExamPassword from '@/components/demos/ExamPassword.astro';
 import Related from '@/components/Related.astro';
 import FeatureVideo from '@/components/FeatureVideo.astro';
-import WhatsApp from '@/components/WhatsApp.astro';
 import Closing from '@/components/Closing.astro';
 import Crumbs from '@/components/Crumbs.astro';
 import Faq from '@/components/Faq.astro';
@@ -17,14 +17,24 @@ import { pageGraph, service } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 const path = '/features/parent-results';
-const title = 'Share Exam Results with Parents Online | Power My Tutor';
-const description = 'Give parents one link for every test. They enter an exam password and see marks, ranks and the class average for their child’s batch. No app or account needed.';
-const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Parent results', path }];
+const title = 'Parent Portal and Exam Results Online | Power My Tutor';
+const description = 'A parent portal for attendance, progress, fees and notices, plus one link for exam results that opens with a password. It works in any phone’s browser.';
+const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Parent portal', path }];
 const faqs = pageFaqs.parents;
-const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Online exam results for parents', description) });
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Parent portal for academies and schools', description) });
 
 const before = ['Photos of a marks list in a group chat', 'The same question from twenty parents', 'Every child’s marks visible to everyone'];
 const after = ['One link that stays the same all year', 'Parents look it up when it suits them', 'Each batch opens only with its own password'];
+const portal = [
+  { icon: CalendarCheck, title: 'Attendance', text: 'Every class, and the monthly percentage' },
+  { icon: Award, title: 'Levels or marks', text: 'Belts and skills, or test scores and rank' },
+  { icon: Receipt, title: 'Fees', text: 'What is due, with invoices and receipts' },
+  { icon: BookOpen, title: 'Homework', text: 'Or practice, with the due date' },
+  { icon: Megaphone, title: 'Notices', text: 'Holidays, events and class news' },
+  { icon: Video, title: 'Online classes', text: 'A Join button when it is time' },
+  { icon: Images, title: 'Class gallery', text: 'Photos the teacher has shared' },
+  { icon: CalendarX2, title: 'Leave', text: 'Ask for a day off and see the reply' },
+];
 const steps = [
   { title: 'Create your link', text: 'It takes your center’s name, for example app.powermytutor.com/c/apex. Share it with parents once.' },
   { title: 'Finish the marks', text: 'A test appears on the link when every mark is in, so ranks never shift while you are typing.' },
@@ -43,15 +53,25 @@ const privacy = [
     <div class="shell grid gap-6 pt-3 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
       <div class="lg:py-10">
         <Crumbs items={crumbs} />
-        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Share exam results with parents in one link</h1>
-        <p class="lead mt-4 max-w-[520px] !text-white/80 sm:mt-6">Parents open it on their phone, enter the exam password and find their child. Your own phone stays quiet.</p>
-        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="try" class="btn-dark-line btn-lg">Open it as a parent</a></div>
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">A parent portal that answers before they ask</h1>
+        <p class="lead mt-4 max-w-[520px] !text-white/80 sm:mt-6">Power My Tutor gives each family a login to see attendance, progress, fees and notices for their own child. The portal opens in the browser of the phone they already have, with nothing to install.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="try" class="btn-dark-line btn-lg">Try a results page</a></div>
       </div>
-      <div class="flex items-center justify-center gap-4 pb-9 lg:gap-7 lg:py-10"><WhatsApp class="w-[54%] max-w-[260px] text-ink" /><div class="phone w-[38%] max-w-[250px] ring-1 ring-white/25"><Image src={result} alt="Exam results on a parent’s phone: the class average, the top three and a search box to find their child" widths={[150, 260, 520]} sizes="(min-width: 1024px) 250px, 38vw" quality={78} loading="eager" fetchpriority="high" /></div></div>
+      <div class="flex items-center justify-center gap-4 pb-9 lg:gap-7 lg:py-10"><div class="phone w-[44%] max-w-[240px] ring-1 ring-white/25"><Image src={home} alt="A parent’s home page: the next class, attendance, fees due, belt and practice for one child" widths={[170, 240, 480]} sizes="(min-width: 1024px) 240px, 44vw" quality={78} loading="eager" fetchpriority="high" /></div><div class="phone w-[44%] max-w-[240px] ring-1 ring-white/25 lg:mt-14"><Image src={belts} alt="A child’s karate progress: two of four White belt skills learned, and the belts still to come" widths={[170, 240, 480]} sizes="(min-width: 1024px) 240px, 44vw" quality={78} loading="eager" /></div></div>
     </div>
   </section>
 
-  <FeatureVideo name="parents" title="Watch a parent find their child’s marks" text="This is the whole job from their side, on an ordinary phone." label="A parent enters the exam password and finds their child" phone points={['Open the link you sent', 'Type the exam password', 'Tap their child’s name']} />
+  <section aria-labelledby="portal-title" class="section">
+    <div class="shell">
+      <h2 id="portal-title" class="reveal h2">What each family finds in the parent portal</h2>
+      <p class="lead reveal mt-2">One login for each child. Parents with two or three switch between them.</p>
+      <ul class="reveal mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-8 lg:grid-cols-4">
+        {portal.map((p) => <li class="flex gap-3 rounded-2xl border border-line bg-white p-3.5 max-sm:flex-col sm:p-5"><span class="icon-box"><p.icon aria-hidden="true" /></span><span><h3 class="font-display text-[16px] leading-tight font-bold tracking-tight sm:text-[18px]">{p.title}</h3><span class="mt-1 block text-[14px] leading-snug text-ink-soft sm:text-[15px]">{p.text}</span></span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <FeatureVideo name="parents" title="Watch a parent open one exam’s results" text="The results link needs no login, so it suits families who only want the marks." label="A parent enters the exam password and finds their child" phone points={['Open the link you sent', 'Type the exam password', 'Tap their child’s name']} />
 
   <section aria-labelledby="why-title" class="section">
     <div class="shell">
@@ -76,7 +96,7 @@ const privacy = [
     </div>
   </section>
 
-  <section id="try" aria-labelledby="try-title" class="section bg-mint">
+  <section id="try" aria-labelledby="try-title" class="section bg-cream">
     <div class="shell grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-16">
       <div class="reveal"><h2 id="try-title" class="h2">Open a student result page as a parent</h2><p class="lead mt-4 max-w-[460px]">Type the sample password and look for a student by name. This is all a parent has to do after each test.</p></div>
       <ExamPassword />
@@ -99,5 +119,5 @@ const privacy = [
     { id: 'insights', text: 'Tells you which parents to ring before they ring you.' },
   ]} />
   <Faq faqs={faqs} title="What parents and tutors ask about results" />
-  <Closing title="Send parents a link instead of a photo" text="Enter one test and create your results link this evening." />
+  <Closing phone="family" title="Give parents one place to look" text="Create the first few family logins this evening and see what they see." />
 </Layout>

@@ -10,24 +10,40 @@ const path = '/guides';
 const title = 'Guides for Running a Tuition Center | Power My Tutor';
 const description = 'Practical guides for tutors and coaching centers: collecting fees on time, starting a tuition center and keeping parents informed, with messages to copy.';
 const graph = pageGraph({ path, title, description, crumbs: [{ name: 'Guides', path }], list: guides });
+const first = [
+  { when: 'Fees keep arriving late', href: '/guides/collect-tuition-fees', words: 'Set up a monthly fee routine', text: 'before you send another reminder. The guide puts your rules on one page, gives every family the same due date and has four messages to copy, from the first invoice to a family that needs more time to pay.' },
+  { when: 'You are about to open', href: '/guides/start-a-tuition-center', words: 'Open with one full batch', text: 'and grow from there. The guide helps you choose a subject, set the timing and the fee, fill the first seats, and decide what to buy first and which records to keep. A rented room can wait until the batches you have already filled would pay for it.' },
+  { when: 'Parents keep asking', href: '/guides/parent-communication', words: 'Decide what to tell parents, and when', text: 'so they stop having to ask. The guide has the words for absences, marks and meetings, and a five-point plan for telling a family that their child is falling behind.' },
+];
 ---
 
 <Layout title={title} description={description} graph={graph}>
   <section>
     <div class="shell pt-3 pb-12 sm:pb-20">
       <Crumbs items={[{ name: 'Guides', path }]} />
-      <h1 class="mt-3 max-w-[860px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Guides for running a tuition center</h1>
-      <p class="lead mt-4 max-w-[560px] sm:mt-6">Short, practical and free. Each one has something you can use today, whether you use the app or not.</p>
+      <div class="head">
+        <h1 class="mt-3 max-w-[860px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Guides for running a tuition center</h1>
+        <p class="lead mt-4 max-w-[560px] sm:mt-6">Free guides for tutors and coaching centers on collecting fees, starting a center and keeping parents informed. Each one is short and has something you can use today, whether you use the app or not.</p>
+      </div>
       <ul class="mt-8 divide-y divide-line border-y border-line sm:mt-14">
         {guides.map((g) => (
           <li><a href={g.href} class="group grid gap-1 py-6 sm:grid-cols-[160px_1fr_auto] sm:items-center sm:gap-8 sm:py-9">
             <span class="text-[15px] font-semibold text-leaf">{g.topic}</span>
-            <span><h2 class="font-display text-[1.5rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-[2rem]">{g.label}</h2><span class="mt-1 block text-[16.5px] text-ink-soft">{g.text}</span></span>
+            <span><h2 class="!text-left font-display text-[1.5rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-[2rem]">{g.label}</h2><span class="mt-1 block text-[16.5px] text-ink-soft">{g.text}</span></span>
             <span class="mt-2 flex items-center gap-3 text-[15px] text-ink-muted sm:mt-0">{g.minutes} min <ArrowRight class="size-5 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
           </a></li>
         ))}
       </ul>
-      <a href="/templates" class="group mt-8 flex flex-col gap-4 rounded-2xl bg-mint p-6 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-9"><span class="flex size-14 shrink-0 items-center justify-center rounded-lg bg-white text-leaf"><Download class="size-6" aria-hidden="true" /></span><span class="flex-1"><b class="font-display text-[1.35rem] font-extrabold tracking-[-0.03em]">Free tuition templates</b><span class="mt-1 block text-[16.5px] text-ink-soft">Attendance register, marks sheet, fee tracker and student list. They open in Excel and Google Sheets.</span></span><ArrowRight class="size-6 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+      <a href="/templates" class="group mt-8 flex flex-col gap-4 rounded-2xl bg-cream p-6 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-9"><span class="flex size-14 shrink-0 items-center justify-center rounded-lg bg-white text-leaf"><Download class="size-6" aria-hidden="true" /></span><span class="flex-1"><b class="font-display text-[1.35rem] font-extrabold tracking-[-0.03em]">Free tuition templates</b><span class="mt-1 block text-[16.5px] text-ink-soft">Attendance register, marks sheet, fee tracker and student list. They open in Excel and Google Sheets.</span></span><ArrowRight class="size-6 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+    </div>
+  </section>
+  <section aria-labelledby="first-title" class="section border-t border-ink/10">
+    <div class="shell">
+      <h2 id="first-title" class="h2">Which tuition guide to read first</h2>
+      <p class="lead mt-3">Pick the one that sounds like your week. You can read the other two later.</p>
+      <ul class="mt-7 grid gap-7 sm:mt-10 md:grid-cols-3 md:gap-10">
+        {first.map((f) => <li class="border-t-2 border-ink pt-4"><h3 class="font-display text-[20px] leading-tight font-bold tracking-tight">{f.when}</h3><p class="mt-2 text-[16px] leading-relaxed text-ink-soft"><a href={f.href} class="font-semibold text-leaf underline underline-offset-4">{f.words}</a> {f.text}</p></li>)}
+      </ul>
     </div>
   </section>
   <Closing title="Read less, run your center more" text="When a sheet stops being enough, the app does the same jobs with less typing." link={{ label: 'Watch the tour', href: '/demo' }} />

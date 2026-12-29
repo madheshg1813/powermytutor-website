@@ -54,11 +54,13 @@ is a recreation with the exact text the app pre-fills for that sample student.
 
 ## Pages
 
-Home, `/demo`, `/features`, six pages under `/features/`, `/home-tutors`, `/coaching-institutes`, `/schools`, `/guides` and three guides, `/templates`, `/pricing` and the 404. Guides and audience pages are listed in `src/lib/guides.ts`. To add a feature page, add it to `src/lib/features.ts` (menu, footer, home cards and llms.txt follow), its ten questions to `src/lib/faqs.ts`, and the page to `src/pages/features/`. The working demos are in `src/components/demos/`.
+Home, `/demo`, `/features`, eight pages under `/features/`, `/sports-and-arts-academies`, `/home-tutors`, `/coaching-institutes`, `/schools`, `/guides` and three guides, `/templates`, `/pricing` and the 404. Guides and audience pages are listed in `src/lib/guides.ts`. To add a feature page, add it to `src/lib/features.ts` (menu, footer, home cards and llms.txt follow), its ten questions to `src/lib/faqs.ts`, and the page to `src/pages/features/`. The working demos are in `src/components/demos/`.
 
 App screens in `src/assets/product` come from the app's fictional sample center. Phone numbers, emails and the invoice QR code are masked; keep it that way when you replace one.
 
-Videos in `public/media` are silent recordings of the app with the same sample center. `Clip.astro` plays a short one while it is on screen; `Tour.astro` plays the full tour, whose chapter times are in `src/lib/guides.ts`. The downloads in `public/templates` are plain CSV files with formulas.
+Videos in `public/media` are silent recordings of the app with the same sample center. `Clip.astro` plays a short one while it is on screen; `Tour.astro` plays the full tour, whose chapter times are in `src/lib/guides.ts`. The home page film is `Explainer.astro`; it was drawn in code, and `film/README.md` says how to change it. The downloads in `public/templates` are plain CSV files with formulas.
+
+Version two screens (`win-belts`, `win-academy`, `win-teachers`, `ph-teacher`, `ph-family`, `ph-belts`) come from the app's sample karate and football academies, with phone numbers and emails masked.
 
 ## Prices in India
 

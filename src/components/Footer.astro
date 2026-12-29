@@ -2,7 +2,11 @@
 import Logo from './Logo.astro';
 import { features } from '@/lib/features';
 import { audiences, guides } from '@/lib/guides';
+import { pathOf, updatedOn } from '@/lib/pages';
 import { site } from '@/lib/site';
+
+const updated = updatedOn(pathOf(Astro.url));
+const shown = updated && new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const columns = [
   { title: 'Features', links: features.map((f) => ({ label: f.label, href: f.href })) },
@@ -15,8 +19,8 @@ const columns = [
 <footer class="border-t border-ink/10">
   <div class="shell grid gap-8 py-9 sm:py-14 lg:grid-cols-[1fr_3fr]">
     <div class="max-w-xs">
-      <Logo />
-      <p class="mt-2 text-[15px] leading-relaxed text-ink-muted">Tuition center software for batches, attendance, marks, fees and parent results.</p>
+      <Logo lazy />
+      <p class="mt-2 text-[15px] leading-relaxed text-ink-muted">One app for academies, tuition centers and schools: attendance, levels, marks, fees and parent updates.</p>
     </div>
     <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
       {columns.map((c) => (
@@ -27,5 +31,5 @@ const columns = [
       ))}
     </nav>
   </div>
-  <div class="border-t border-ink/10"><p class="shell py-5 text-[13px] text-ink-muted">© {new Date().getFullYear()} Power My Tutor. Screens show a sample center with made-up students.</p></div>
+  <div class="border-t border-ink/10"><p class="shell py-5 text-[13px] text-ink-muted">© {new Date().getFullYear()} Power My Tutor. Screens show sample centers with made-up students.{shown && <> Page updated <time datetime={updated}>{shown}</time>.</>}</p></div>
 </footer>

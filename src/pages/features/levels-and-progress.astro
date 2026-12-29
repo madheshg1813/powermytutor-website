@@ -1,0 +1,110 @@
+---
+import { ArrowRight, Award } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import path3 from '@/assets/product/ph-belts.webp';
+import list from '@/assets/product/win-belts.webp';
+import BeltTest from '@/components/demos/BeltTest.astro';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Mini from '@/components/Mini.astro';
+import Stairs from '@/components/Stairs.astro';
+import Window from '@/components/Window.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { abacus, arts, karate, music, silambam, sport, swimming, taekwondo } from '@/lib/ladders';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/features/levels-and-progress';
+const title = 'Belt and Level Tracking Software | Power My Tutor';
+const description = 'Track karate belts, music grades and sports levels skill by skill. See who is ready to move up, give badges and certificates, and let parents follow along.';
+const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Levels and belts', path }];
+const faqs = pageFaqs.levels;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Belt and level tracking software', description) });
+
+const why: { title: string; text: string; tint: string; rows: [string, string, ('ok' | 'dark' | 'plain')?, string?][] }[] = [
+  { title: 'Every teacher uses the same list', text: 'A new coach can see what each student has done, without asking the last one.', tint: 'bg-mist', rows: [['Stances & blocks', 'Ticked', 'ok', 'Coach Ravi'], ['Punches & kicks', 'Ticked', 'ok', 'Coach Imran']] },
+  { title: 'Nobody waits too long', text: 'Students who have finished every skill are counted at the top of the page.', tint: 'bg-[#f2c14b]', rows: [['Kabir Rao', 'Ready', 'dark', 'Yellow belt'], ['Meera Patel', 'Ready', 'dark', 'Orange belt']] },
+  { title: 'Parents see small steps', text: 'Between two belts there are four skills to be proud of, and they show up one at a time.', tint: 'bg-[#fbe5df]', rows: [['Kata', 'Learned', 'ok'], ['Sparring', 'Next']] },
+];
+const steps = [
+  { title: 'Start from a ready list', text: 'Each activity comes with levels and skills. Rename them or write your own.' },
+  { title: 'Tick skills in class', text: 'The teacher opens a student on their phone and ticks what they can now do.' },
+  { title: 'Complete the level', text: 'The student gets a badge and a certificate, and the next level begins.' },
+];
+/** From ACTIVITIES in the app: the ready-made levels and the skills of one of them. */
+const sets = [
+  { name: 'Karate and judo', steps: karate, label: '7 belts', skills: 'Kata, sparring, throws' },
+  { name: 'Taekwondo', steps: taekwondo, label: '6 belts', skills: 'Kicks, poomsae' },
+  { name: 'Swimming', steps: swimming, label: '5 levels', skills: 'Float 10 seconds, freestyle 25 m' },
+  { name: 'Music', steps: music, label: '8 grades', skills: 'Scales, pieces, theory' },
+  { name: 'Abacus', steps: abacus, label: '8 levels', skills: 'Bead work, speed, mental maths' },
+  { name: 'Silambam', steps: silambam, label: '5 levels', skills: 'Rotations, footwork' },
+  { name: 'Football and other sports', steps: sport, label: '3 levels', skills: 'Dribbling, passing, match play' },
+  { name: 'Dance, art, chess, yoga', steps: arts, label: '3 levels', skills: 'First routine, shading, endgames' },
+];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="overflow-hidden bg-[#f2c14b]">
+    <div class="shell grid gap-7 pt-3 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-14">
+      <div class="lg:py-10">
+        <Crumbs items={crumbs} />
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.8rem]">Belt and level tracking software</h1>
+        <p class="lead mt-4 max-w-[470px] !text-ink sm:mt-6">Power My Tutor tracks belts for karate, grades for music and levels for swimming, skill by skill. Teachers tick what each student can do, and the app shows who is ready to move up.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Start free trial <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="try" class="btn-line btn-lg">Try a belt test</a></div>
+      </div>
+      <div class="relative pb-8 lg:py-12">
+        <Window src={list} alt="The Belts screen of a karate academy: 24 students, two ready for the next level, and each student’s belt with skills done" sizes="(min-width: 1024px) 620px, 92vw" eager />
+        <div class="phone absolute right-3 -bottom-10 w-[26%] max-lg:hidden"><Image src={path3} alt="The same belts as a parent sees them on a phone" widths={[160, 320, 480]} sizes="160px" quality={76} loading="eager" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[820px]">Why a skills list beats the coach’s memory</h2>
+      <ul tabindex="0" aria-label="Reasons" class="reveal swipe mt-6 gap-3 max-md:-mx-5 max-md:scroll-px-5 max-md:px-5 sm:mt-8 md:grid md:grid-cols-3 md:gap-6">
+        {why.map((w) => <li class="w-[82%] shrink-0 snap-start md:w-auto"><Mini rows={w.rows} class:list={['h-[172px] rounded-2xl px-5 sm:px-6', w.tint]} /><h3 class="mt-4 font-display text-[20px] leading-tight font-bold tracking-tight sm:text-[22px]">{w.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{w.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- The three steps climb, and each one wears the next belt. -->
+  <section id="how" aria-labelledby="how-title" class="section overflow-hidden border-t border-ink/10">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How a student moves up a level</h2>
+      <ol class="reveal mt-6 grid gap-3 lg:mt-9 lg:grid-cols-3 lg:items-end lg:gap-0">
+        {steps.map((s, i) => <li class:list={['overflow-hidden border border-ink/10 bg-cream max-lg:rounded-2xl lg:rounded-t-2xl', ['lg:h-[210px]', 'lg:h-[250px]', 'lg:h-[290px]'][i]]}><i class="block h-4 border-b border-ink/10 lg:h-6" style={`background:${karate[i][1]}`} aria-hidden="true"></i><div class="p-5 sm:p-7"><p class="text-[15px] font-semibold text-leaf">Step {i + 1}</p><h3 class="mt-1 font-display text-[21px] leading-tight font-bold tracking-tight lg:text-[24px]">{s.title}</h3><p class="mt-2 text-[16px] leading-relaxed text-ink-soft">{s.text}</p>{i === 2 && <p class="mt-5 flex items-center gap-3 rounded-xl bg-mint p-3 text-[15px] font-semibold text-leaf max-lg:hidden" aria-hidden="true"><Award class="size-6" />Orange belt certificate</p>}</div></li>)}
+      </ol>
+      <div class="reveal mt-6 lg:mt-7"><a href={site.signupUrl} class="btn-cta btn-lg">Set up your levels <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section id="try" aria-labelledby="try-title" class="section bg-[#fbf0c9]">
+    <div class="shell grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div class="reveal"><h2 id="try-title" class="h2">Move a karate student up a belt</h2><p class="lead mt-4 max-w-[460px]">Tick the skills she has shown you. When all four are done, complete the level and see what the parent would be told.</p><div class="mt-9 rounded-2xl bg-white px-5 pt-8 pb-4 max-lg:hidden"><Stairs id="belt-path" steps={karate} at={1} class="!h-[150px]" /><p class="mt-3 flex justify-between text-[15px] text-ink-soft"><span>White belt</span><span>Black belt</span></p></div></div>
+      <BeltTest />
+    </div>
+  </section>
+
+  <section aria-labelledby="sets-title" class="section">
+    <div class="shell">
+      <h2 id="sets-title" class="reveal h2">Levels that are ready on the first day</h2>
+      <p class="lead reveal mt-2">Use them as they are, or change every word to match your syllabus.</p>
+      <ul class="reveal mt-5 grid grid-cols-2 gap-3 lg:mt-7 lg:grid-cols-4 lg:gap-5">
+        {sets.map((s) => <li class="flex flex-col rounded-2xl border border-line p-4 sm:p-5"><Stairs steps={s.steps} class="!h-[60px] !gap-[3px] sm:!h-[82px] sm:!gap-[5px]" /><h3 class="mt-4 font-display text-[16px] leading-tight font-bold tracking-tight sm:text-[18px]">{s.name}</h3><p class="mt-1 text-[15px] font-semibold text-leaf">{s.label}</p><p class="mt-0.5 text-[14.5px] leading-snug text-ink-soft">{s.skills}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Related title="What sits beside each level" items={[
+    { id: 'attendance', text: 'Shows if a student has come often enough to be graded.' },
+    { id: 'parents', text: 'Lets families follow each skill, badge and certificate.' },
+    { id: 'teachers', text: 'Gives every coach a login to tick skills in their own classes.' },
+  ]} />
+  <Faq faqs={faqs} title="Questions about levels and belts" />
+  <Closing phone="belts" title="Know who is ready before the grading" text="Add one batch, tick what they can do today, and your next grading list is made." />
+</Layout>

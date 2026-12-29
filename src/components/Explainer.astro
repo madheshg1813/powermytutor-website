@@ -1,0 +1,61 @@
+---
+import { Pause, Play, Volume2, VolumeX } from '@lucide/astro';
+import { explainer } from '@/lib/content';
+
+/**
+ * The explainer film. It plays by itself without sound, and starts again with the voice when someone asks for it.
+ * Phones get the tall cut. Nothing but the first picture loads before the page itself is ready.
+ */
+---
+
+<div class="film relative mx-auto overflow-hidden rounded-xl bg-[#f2c14b] shadow-shot sm:rounded-2xl">
+  <picture>
+    <source media="(max-width: 639px)" srcset="/media/explainer-tall.webp" width="864" height="1080" />
+    <img src="/media/explainer-wide.webp" alt="A teacher with six karate students in coloured belts, beside the words: You teach all evening." width="1600" height="800" fetchpriority="high" class="block h-auto w-full" />
+  </picture>
+  <video id="explainer" muted loop playsinline preload="none" width="1600" height="800" aria-label={explainer.label} data-wide="/media/explainer-wide.mp4" data-tall="/media/explainer-tall.mp4" class="absolute inset-0 size-full">
+    <track kind="captions" srclang="en" label="English" src="/media/explainer.vtt" />
+  </video>
+  <div class="absolute inset-x-3 bottom-3 flex items-center justify-between sm:inset-x-4 sm:bottom-4">
+    <button type="button" class="ctl" data-film="toggle" aria-label="Play the film"><Play class="is-play size-[18px] fill-current" aria-hidden="true" /><Pause class="is-pause size-[18px] fill-current" aria-hidden="true" /></button>
+    <button type="button" class="ctl !w-auto gap-2 px-4" data-film="sound" aria-pressed="false"><VolumeX class="is-off size-5" aria-hidden="true" /><Volume2 class="is-on size-5" aria-hidden="true" /><span data-film-label>Turn on sound</span></button>
+  </div>
+  <i class="bar" aria-hidden="true"></i>
+</div>
+
+<style>
+  .ctl { display: inline-flex; height: 44px; width: 44px; align-items: center; justify-content: center; border-radius: 9px; background: var(--color-ink); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .ctl:hover { background: #3a3430; }
+  .film:not([data-playing]) .is-pause, .film[data-playing] .is-play, .film:not([data-sound]) .is-on, .film[data-sound] .is-off { display: none; }
+  .bar { position: absolute; inset-inline: 0; bottom: 0; height: 4px; background: var(--color-ink); transform: scaleX(var(--done, 0)); transform-origin: left; }
+  video:not([src]) { visibility: hidden; }
+</style>
+
+<script>
+  const v = document.getElementById('explainer') as HTMLVideoElement;
+  const box = v.closest<HTMLElement>('.film')!;
+  const [toggle, sound] = ['toggle', 'sound'].map((n) => box.querySelector<HTMLButtonElement>(`[data-film=${n}]`)!);
+  const label = box.querySelector('[data-film-label]')!;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let stopped = calm.matches;
+  const play = () => {
+    if (!v.src) v.src = window.matchMedia('(max-width: 639px)').matches ? v.dataset.tall! : v.dataset.wide!;
+    return v.play().catch(() => {}); // refused in low-power mode: the picture and the play button stay
+  };
+  const paint = () => {
+    box.toggleAttribute('data-playing', !v.paused);
+    box.toggleAttribute('data-sound', !v.muted);
+    toggle.setAttribute('aria-label', v.paused ? 'Play the film' : 'Pause the film');
+    sound.setAttribute('aria-pressed', String(!v.muted));
+    label.textContent = v.muted ? 'Turn on sound' : 'Sound on';
+  };
+  const listen = () => { v.muted = false; v.currentTime = 0; stopped = false; play().then(paint); };
+  for (const e of ['play', 'pause', 'volumechange']) v.addEventListener(e, paint);
+  v.addEventListener('timeupdate', () => box.style.setProperty('--done', String(v.currentTime / (v.duration || 1))));
+  toggle.addEventListener('click', () => { if (v.paused) { stopped = false; play(); } else { stopped = true; v.pause(); } });
+  sound.addEventListener('click', () => { if (v.muted) listen(); else v.muted = true; });
+  document.querySelector('[data-film-start]')?.addEventListener('click', () => { listen(); box.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); });
+  // It starts once the page has loaded and pauses when scrolled away.
+  const begin = () => new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!stopped) play(); }, { threshold: 0.3 }).observe(box);
+  if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin);
+</script>

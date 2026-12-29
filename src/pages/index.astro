@@ -11,18 +11,20 @@ import Resources from '@/components/Resources.astro';
 import TourBand from '@/components/TourBand.astro';
 import Why from '@/components/Why.astro';
 import Layout from '@/layouts/Layout.astro';
-import { faqs, plans } from '@/lib/content';
+import { explainer, faqs, plans } from '@/lib/content';
+import { updatedOn } from '@/lib/pages';
 import { site } from '@/lib/site';
 
 const org = { '@id': `${site.url}/#organization` };
 const graph = [
   { '@type': 'Organization', ...org, name: site.name, url: `${site.url}/`, logo: `${site.url}/brand/logo-512.png` },
   { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: org },
-  { '@type': 'WebPage', '@id': `${site.url}/#webpage`, url: `${site.url}/`, name: site.title, description: site.description, inLanguage: 'en-IN', isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#app` } },
+  { '@type': 'WebPage', '@id': `${site.url}/#webpage`, url: `${site.url}/`, name: site.title, description: site.description, inLanguage: 'en-IN', dateModified: updatedOn('/'), isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#app` } },
   {
     '@type': 'SoftwareApplication', '@id': `${site.url}/#app`, name: site.name, url: `${site.url}/`, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', description: site.description, publisher: org,
     offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.monthly, priceCurrency: 'USD', url: `${site.url}/pricing` })),
   },
+  { '@type': 'VideoObject', '@id': `${site.url}/#video`, name: explainer.label, description: explainer.description, thumbnailUrl: `${site.url}/media/explainer-wide.webp`, uploadDate: '2026-12-29T00:00:00+05:30', duration: `PT${explainer.seconds}S`, contentUrl: `${site.url}/media/explainer-wide.mp4`, publisher: org },
   { '@type': 'FAQPage', '@id': `${site.url}/#faqpage`, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
@@ -37,6 +39,6 @@ const graph = [
   <Audience />
   <Pricing more />
   <Resources />
-  <Faq faqs={faqs} title="Questions about running your center on it" />
-  <Closing title="Take tomorrow’s attendance on your phone" text="Set up your center tonight and be ready for the 6 AM batch. From $9 a month, and you can cancel any time." />
+  <Faq faqs={faqs} title="Questions about running your academy on it" />
+  <Closing title="Take tomorrow’s attendance on your phone" text="Set up your academy tonight and be ready for the first batch. Free for 5 days, then from $9 a month." />
 </Layout>

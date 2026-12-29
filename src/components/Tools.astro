@@ -4,12 +4,12 @@ import { icons } from '@/lib/icons';
 ---
 
 <section id="tools" aria-labelledby="tools-title" class="section border-t border-ink/10">
-  <div class="shell lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
-    <div class="reveal lg:sticky lg:top-28 lg:self-start">
-      <h2 id="tools-title" class="h2">Batch, exam and branch records behind the scenes</h2>
-      <p class="lead mt-3">These come with every plan and support the six main tools.</p>
+  <div class="shell">
+    <div class="reveal head">
+      <h2 id="tools-title" class="h2">Events, notices, expenses and more in every plan</h2>
+      <p class="lead mt-3">The smaller jobs of the week, in the same app as the main tools.</p>
     </div>
-    <ul class="reveal mt-7 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-0">
+    <ul class="reveal mt-7 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
       {tools.map((t) => {
         const Icon = icons[t.icon];
         return (

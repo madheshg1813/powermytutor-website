@@ -20,7 +20,7 @@ const records = [
 const spend = { now: ['A whiteboard and good light', 'Chairs for one batch', 'Printed worksheets', 'A phone number parents can use'], later: ['A second room', 'A signboard', 'A website', 'Extra teachers'] };
 ---
 
-<Guide path="/guides/start-a-tuition-center" title="How to Start a Tuition Center: A Guide | Power My Tutor" description="How to start a tuition center from one batch: choosing a subject, setting the timing and fee, filling seats, what to buy first and which records to keep." h1="How to start a tuition center from one batch" lead="You don’t need a building. You need one full batch, a fee that covers your time, and records you can trust in six months."
+<Guide path="/guides/start-a-tuition-center" title="How to Start a Tuition Center: A Guide | Power My Tutor" description="How to start a tuition center from one batch: choosing a subject, setting the timing and fee, filling seats, what to buy first and which records to keep." h1="How to start a tuition center from one batch" lead="You don’t need a building. You need one full batch, a fee that covers your time, and records you can trust in six months. Fill that batch first, and add a second timing or a room when it pays for itself."
   sections={[{ id: 'why', label: 'Why start small' }, { id: 'how', label: 'Six steps' }, { id: 'spend', label: 'What to buy' }, { id: 'records', label: 'Records to keep' }, { id: 'app', label: 'When you outgrow paper' }]}
   faqs={pageFaqs.guideStart} faqTitle="Starting a tuition center: common questions" moreTitle="Next steps for a new center" closing={{ title: 'Set up your first batch properly', text: 'Classes, timing, students and fees in one place, before the second batch makes it hard.', link: { label: 'For home tutors', href: '/home-tutors' } }}>
   <section id="why">
@@ -37,14 +37,14 @@ const spend = { now: ['A whiteboard and good light', 'Chairs for one batch', 'Pr
   <section id="spend">
     <h2>What a new coaching center should buy first</h2>
     <div class="grid overflow-hidden rounded-2xl border border-line sm:grid-cols-2">
-      <div class="bg-mint p-5 sm:p-7"><h3 class="font-display text-[18px] font-bold">Before the first lesson</h3><ul class="mt-3 grid gap-2 text-[16.5px]">{spend.now.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="bg-cream p-5 sm:p-7"><h3 class="font-display text-[18px] font-bold">Before the first lesson</h3><ul class="mt-3 grid gap-2 text-[16.5px]">{spend.now.map((x) => <li>{x}</li>)}</ul></div>
       <div class="p-5 sm:p-7"><h3 class="font-display text-[18px] font-bold">When the batches pay for it</h3><ul class="mt-3 grid gap-2 text-[16.5px] text-ink-soft">{spend.later.map((x) => <li>{x}</li>)}</ul></div>
     </div>
   </section>
   <section id="records" class="wide">
     <h2>Tuition center records to keep from day one</h2>
     <div class="overflow-x-auto rounded-2xl border border-line" tabindex="0" role="region" aria-label="Records to keep">
-      <table class="w-full min-w-[560px] text-left text-[16px]"><thead class="bg-mint text-[14.5px]"><tr><th scope="col" class="px-5 py-3">Record</th><th scope="col" class="px-5 py-3">What to write down</th><th scope="col" class="px-5 py-3">When</th></tr></thead><tbody class="divide-y divide-line">{records.map((r) => <tr><th scope="row" class="px-5 py-3.5 font-semibold">{r.what}</th><td class="px-5 py-3.5 text-ink-soft">{r.keep}</td><td class="px-5 py-3.5 text-ink-soft">{r.when}</td></tr>)}</tbody></table>
+      <table class="w-full min-w-[560px] text-left text-[16px]"><thead class="bg-cream text-[14.5px]"><tr><th scope="col" class="px-5 py-3">Record</th><th scope="col" class="px-5 py-3">What to write down</th><th scope="col" class="px-5 py-3">When</th></tr></thead><tbody class="divide-y divide-line">{records.map((r) => <tr><th scope="row" class="px-5 py-3.5 font-semibold">{r.what}</th><td class="px-5 py-3.5 text-ink-soft">{r.keep}</td><td class="px-5 py-3.5 text-ink-soft">{r.when}</td></tr>)}</tbody></table>
     </div>
     <p class="t mt-4">We made a sheet for each of these. <a class="link" href="/templates">Download the free templates</a> and use them until you need more.</p>
   </section>

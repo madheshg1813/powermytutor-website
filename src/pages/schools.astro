@@ -14,34 +14,34 @@ import { pageGraph, service } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 const path = '/schools';
-const title = 'Simple School Management Software | Power My Tutor';
-const description = 'School software for daily attendance, exam marks, report cards, monthly fees and results parents check on their phone. From $9 a month, every feature included.';
+const title = 'School Management Software, Made Simple | Power My Tutor';
+const description = 'School software for sections, attendance, term results, term fees and sports teams, with logins for teachers and parents. From $9 a month after a trial.';
 const crumbs = [{ name: 'Schools', path }];
 const faqs = pageFaqs.schools;
 const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('School management software', description) });
 const people = [
-  { who: 'The class teacher', tint: 'bg-mint', title: 'No adding up at midnight', text: 'Totals, percentages, grades and ranks appear as the marks are typed.' },
-  { who: 'The school office', tint: 'bg-[#fbf0c9]', title: 'No hunting through the fee book', text: 'The month shows what was billed, what came in and which families still owe.' },
-  { who: 'The principal', tint: 'bg-cream', title: 'No waiting for a summary', text: 'Compare sections, subjects and exams, and see which students need attention.' },
+  { who: 'The class teacher', tint: 'bg-mist', title: 'No adding up at midnight', text: 'Subject teachers enter their own marks. The class teacher adds remarks and publishes the term.' },
+  { who: 'The school office', tint: 'bg-[#fbf0c9]', title: 'No hunting through the fee book', text: 'The term shows what was billed, what came in and which families still owe.' },
+  { who: 'The principal', tint: 'bg-cream', title: 'No waiting for a summary', text: 'Compare sections, subjects and exams, and see which classes haven’t been marked today.' },
 ];
 const year = [
-  { when: 'Before school opens', title: 'Add classes and sections', text: 'Create Class I to XII in one step, add a section to each, then paste in the students.' },
-  { when: 'Every morning', title: 'Take the register', text: 'Everyone starts present. Mark who is missing and message their parents.' },
-  { when: 'After each exam', title: 'Enter marks, share results', text: 'Parents open one link and see only the section their child is in.' },
-  { when: 'End of term', title: 'Print the report cards', text: 'One page for each student, ready for the parent-teacher meeting.' },
+  { when: 'Before school opens', title: 'Set up the school', text: 'Choose your board, terms, classes, sections and subjects, then give each section its teachers.' },
+  { when: 'Every morning', title: 'Take the register', text: 'Each class teacher marks their own section on a phone before the first lesson.' },
+  { when: 'Each term', title: 'Send one fee bill', text: 'Set the fee parts for each class. Families can pay in parts and get a receipt each time.' },
+  { when: 'End of term', title: 'Publish the results', text: 'Parents see term marks, grades and remarks. Print report cards for the parent-teacher meeting.' },
 ];
-const covers = ['Daily attendance for each section', 'Unit tests, term exams and grades', 'Report cards and ranked result sheets', 'Monthly fee invoices and overdue lists', 'Results and messages for parents', 'Past academic years, kept to look back on'];
-const leaves = ['Period-by-period timetables', 'Admissions and online applications', 'Transport, library and hostel', 'Staff payroll and leave', 'Term or yearly fee plans', 'Separate logins for each teacher'];
+const covers = ['Boards, terms, classes and sections', 'Class tests, term exams and PE grades', 'Term fee bills with part payments', 'Logins for teachers and parents', 'Sports teams, matches and fitness tests', 'Teacher check-in, leave and payslips'];
+const leaves = ['Period-by-period timetables', 'Admissions and online applications', 'Transport and bus routes', 'Library and hostel records'];
 ---
 
 <Layout title={title} description={description} graph={graph}>
-  <section class="on-dark overflow-hidden bg-forest text-white">
+  <section class="overflow-hidden bg-mist">
     <div class="shell grid gap-7 pt-3 pb-9 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-12">
       <div>
         <Crumbs items={crumbs} />
-        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Simple school management software</h1>
-        <p class="lead mt-4 max-w-[480px] !text-white/85">Attendance, exams, report cards and fees for every class and section, without a big system to learn.</p>
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/demo" class="btn-dark-line btn-lg">Watch the tour</a></div>
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">School management software, made simple</h1>
+        <p class="lead mt-4 max-w-[480px]">Power My Tutor is school software for sections, attendance, term results, term fees and sports teams. Every teacher and family gets their own login, and it runs in the browser on any phone or laptop.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/demo" class="btn-line btn-lg">Watch the tour</a></div>
       </div>
       <ClassWall />
     </div>
@@ -66,7 +66,7 @@ const leaves = ['Period-by-period timetables', 'Admissions and online applicatio
     </div>
   </section>
 
-  <section aria-labelledby="exam-title" class="section bg-mint">
+  <section aria-labelledby="exam-title" class="section bg-cream">
     <div class="shell grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
       <div class="reveal">
         <h2 id="exam-title" class="h2">School report cards and rank lists from one set of marks</h2>
@@ -92,7 +92,7 @@ const leaves = ['Period-by-period timetables', 'Admissions and online applicatio
   <Related title="Where most schools begin" items={[
     { id: 'attendance', text: 'Replaces the register in every classroom.' },
     { id: 'marks', text: 'Takes a whole section’s marks from one spreadsheet column.' },
-    { id: 'fees', text: 'Raises the month’s fee invoices for each family.' },
+    { id: 'fees', text: 'Bills each family for the term and keeps track of part payments.' },
   ]} />
   <Faq faqs={faqs} title="Questions from schools" />
   <Closing title="Try it with one class first" text="Add a single section, take the register for a week, then bring in the rest of the school." />

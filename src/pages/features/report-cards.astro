@@ -16,7 +16,7 @@ import { pageGraph, service } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 const path = '/features/report-cards';
-const title = 'Report Card Maker for Tuition Centers | Power My Tutor';
+const title = 'Report Card Maker for Schools & Tuition | Power My Tutor';
 const description = 'Print a report card for every student from the marks you already entered, with scores, rank, a progress chart and remarks. One student or the whole batch.';
 const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Report cards', path }];
 const faqs = pageFaqs.reports;
@@ -47,8 +47,8 @@ const steps = [
     <div class="shell grid gap-7 pt-3 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
       <div class="lg:pt-14 lg:pb-28">
         <Crumbs items={crumbs} />
-        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Report card maker for tuition centers</h1>
-        <p class="lead mt-4 max-w-[460px] !text-ink sm:mt-6">Print a full progress report for each student in the batch, without writing one by hand.</p>
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Report card maker for schools and tuition</h1>
+        <p class="lead mt-4 max-w-[460px] !text-ink sm:mt-6">Power My Tutor prints a progress report for every student in a batch, for schools and tuition centers. Scores, class rank and a chart come from the marks you entered, so no card is written by hand.</p>
         <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="parts" class="btn-line btn-lg">Look inside a card</a></div>
       </div>
       <div class="grid grid-cols-2 items-start gap-3 overflow-hidden max-lg:h-[270px] sm:gap-5 sm:max-lg:h-[430px] lg:h-[560px] lg:pt-14">
@@ -85,7 +85,7 @@ const steps = [
   <section id="parts" aria-labelledby="parts-title" class="section border-t border-ink/10">
     <div class="shell grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-20">
       <div class="min-w-0 lg:sticky lg:top-28">
-        <h2 id="parts-title" class="reveal h2">What a tuition progress report includes</h2>
+        <h2 id="parts-title" class="reveal h2">What a student progress report includes</h2>
         <div id="part-list" class="mt-6 flex gap-2.5 max-lg:-mx-5 max-lg:overflow-x-auto max-lg:px-5 max-lg:pb-3 lg:mt-5 lg:grid lg:gap-1">
           {parts.map((p, i) => (
             <button type="button" data-top={p.top} data-height={p.height} aria-pressed={i === 0 ? 'true' : 'false'} class="part rounded-2xl max-lg:w-[250px] max-lg:shrink-0 max-lg:border max-lg:border-line px-4 py-3 text-left transition-colors hover:bg-white sm:px-5">
@@ -114,7 +114,7 @@ const steps = [
     { id: 'parents', text: 'Keeps parents informed between one printed card and the next.' },
   ]} />
   <Faq faqs={faqs} title="Report card and result sheet questions" />
-  <Closing title="Walk into the parent meeting prepared" text="Enter this term’s marks and print a card for every student." />
+  <Closing phone="marks" title="Walk into the parent meeting prepared" text="Enter this term’s marks and print a card for every student." />
 </Layout>
 
 <style>

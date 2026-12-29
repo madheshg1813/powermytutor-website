@@ -5,9 +5,9 @@ export const site = {
   appUrl: 'https://app.powermytutor.com',
   signupUrl: 'https://app.powermytutor.com/signup',
   loginUrl: 'https://app.powermytutor.com/login',
-  title: 'Tuition Center Management Software | Power My Tutor',
+  title: 'Academy Management Software | Power My Tutor',
   description:
-    'Run your tuition center in one app: batches, attendance, marks, fees and report cards, with results parents check on their phone. From $9 a month.',
+    'One app for tuition centers, schools and sports, music, dance and martial arts academies: attendance, marks, levels, fees and parents. From $9 a month.',
   nav: [
     { label: 'Demo', href: '/demo' },
     { label: 'Pricing', href: '/pricing' },

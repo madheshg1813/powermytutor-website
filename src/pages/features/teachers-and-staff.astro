@@ -1,0 +1,98 @@
+---
+import { ArrowRight, Check, LogIn, LogOut, Minus } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import phone from '@/assets/product/ph-teacher.webp';
+import activity from '@/assets/product/win-teachers.webp';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Mini from '@/components/Mini.astro';
+import Window from '@/components/Window.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/features/teachers-and-staff';
+const title = 'Teacher Attendance and Salary App | Power My Tutor';
+const description = 'Give each teacher a login for their own classes. See who has checked in, approve leave, record salaries with payslips and spot classes nobody has marked.';
+const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Teachers and staff', path }];
+const faqs = pageFaqs.teachers;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Teacher attendance and salary software', description) });
+
+const day: { time: string; title: string; text: string; rows: [string, string, ('ok' | 'dark')?][] }[] = [
+  { time: '5:50 PM', title: 'Check in', text: 'One tap on their own phone when they reach the academy.', rows: [['My attendance', 'Check in', 'dark']] },
+  { time: '6:00 PM', title: 'Mark the class', text: 'Today’s batches are waiting, with the students in each.', rows: [['Juniors (9–14)', '16 here', 'ok']] },
+  { time: '7:00 PM', title: 'Tick skills or enter marks', text: 'Whichever their class uses. Parents see it afterwards.', rows: [['Punches & kicks', 'Learned', 'ok']] },
+  { time: '7:15 PM', title: 'Give practice', text: 'A line of text, a photo or a PDF, with a due date.', rows: [['Front kick, 3 × 10', 'Thursday']] },
+];
+const can = ['Their own classes and students', 'Attendance, levels or marks', 'Homework, lesson notes and class photos', 'Their own leave, salary and payslips'];
+const cannot = ['Other teachers’ classes', 'Your income, expenses and profit', 'Other people’s salaries', 'Your plan and settings'];
+/** Same sum as the app: monthly salary ÷ days in the month × unpaid leave days. */
+const monthly = 30000, days = 30, unpaid = 1;
+const cut = Math.round((monthly / days) * unpaid);
+const rs = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+const slip = [['Monthly salary', rs(monthly)], ['Leave this month', '2 days'], ['Paid leave allowed', '1 day'], ['Suggested cut', `− ${rs(cut)}`]];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="overflow-hidden bg-mist">
+    <div class="shell grid gap-7 pt-3 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-14">
+      <div class="lg:py-14">
+        <Crumbs items={crumbs} />
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.8rem]">Teacher attendance and salary app for academies</h1>
+        <p class="lead mt-4 max-w-[520px] sm:mt-6">Power My Tutor gives each teacher a login for their own classes. Academy owners see who came in, which classes were marked, who is on leave and what each person is owed.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Start free trial <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="pay" class="btn-line btn-lg">See how pay works</a></div>
+      </div>
+      <div class="relative flex h-[360px] justify-center lg:justify-end sm:h-[460px] lg:h-[520px] lg:pt-10"><Mini class="absolute top-[120px] left-0 z-10 w-[245px] max-lg:hidden" rows={[["Ravi Shankar", "5:52 PM", "ok", "Checked in"]]} /><Mini class="absolute top-[245px] -left-10 z-10 w-[245px] max-lg:hidden" rows={[["Imran Khan", "Approve", "dark", "Leave on Friday"]]} /><Mini class="absolute top-[370px] left-2 z-10 w-[225px] max-lg:hidden" rows={[["June payslip", "₹29,000"]]} /><div class="phone h-fit w-[230px] sm:w-[280px]"><Image src={phone} alt="A karate teacher’s page on a phone: checked in at 7:02 PM, today’s class, practice due and the next belt grading" widths={[230, 280, 560]} sizes="280px" quality={78} loading="eager" fetchpriority="high" /></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[860px]">Why give teachers their own login</h2>
+      <p class="lead reveal mt-2 max-w-[640px]">You stop typing what they already know, and they see only what they need.</p>
+      <div class="reveal mt-6 grid gap-3 md:grid-cols-2 md:gap-5 lg:mt-8">
+        <div class="on-dark rounded-2xl bg-ink p-5 text-white sm:p-8"><h3 class="font-display text-[20px] font-bold tracking-tight sm:text-[24px]">A teacher sees</h3><ul class="mt-4 grid gap-2.5 text-[16px] sm:text-[17.5px]">{can.map((c) => <li class="flex gap-3"><Check class="mt-1 size-[18px] shrink-0 text-[#7ddba6]" aria-hidden="true" />{c}</li>)}</ul></div>
+        <div class="rounded-2xl border border-line bg-paper p-5 sm:p-8"><h3 class="font-display text-[20px] font-bold tracking-tight sm:text-[24px]">Only you see</h3><ul class="mt-4 grid gap-2.5 text-[16px] text-ink-soft sm:text-[17.5px]">{cannot.map((c) => <li class="flex gap-3"><Minus class="mt-1 size-[18px] shrink-0 text-ink-muted" aria-hidden="true" />{c}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="on-dark section bg-ink text-white">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How a teacher’s evening goes</h2>
+      <ol tabindex="0" aria-label="A teacher’s evening" class="reveal swipe mt-6 gap-3 max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 sm:mt-9 lg:grid lg:grid-cols-4 lg:gap-5">
+        {day.map((d) => <li class="w-[74%] shrink-0 snap-start rounded-2xl bg-white/10 p-5 sm:w-[42%] sm:p-6 lg:w-auto"><p class="font-display text-[1.7rem] leading-none font-extrabold tracking-[-0.04em] text-[#7ddba6] lg:text-[2rem]">{d.time}</p><Mini rows={d.rows} class="mt-5" /><h3 class="mt-5 font-display text-[20px] leading-tight font-bold tracking-tight">{d.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed text-white/80">{d.text}</p></li>)}
+      </ol>
+      <div class="reveal mt-6 sm:mt-8"><a href={site.signupUrl} class="btn-cta btn-lg">Add your teachers <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="missed-title" class="section">
+    <div class="shell grid gap-7 lg:grid-cols-[1fr_1.4fr] lg:items-center lg:gap-16">
+      <div class="reveal"><h2 id="missed-title" class="h2">See which classes haven’t been marked</h2><p class="lead mt-3">If a class started and nobody took attendance, it is at the top of the list. Send that teacher a reminder on WhatsApp from the same row.</p><p class="lead mt-3">Below it, each teacher’s week: classes marked, homework given and exams with marks.</p></div>
+      <Window src={activity} alt="Teacher activity in a football academy: two classes not marked yet today, each with a Remind on WhatsApp button" sizes="(min-width: 1024px) 640px, 92vw" class="reveal" />
+    </div>
+  </section>
+
+  <section id="pay" aria-labelledby="pay-title" class="section bg-cream">
+    <div class="shell grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div class="reveal"><h2 id="pay-title" class="h2">Work out teacher salaries with leave included</h2><p class="lead mt-3 max-w-[500px]">Set a monthly amount and how many leave days are paid. The app suggests what to pay. You decide, pay as you usually do and record it, and the payslip is ready.</p></div>
+      <div class="reveal mx-auto w-full max-w-[460px] rounded-2xl bg-white p-5 shadow-soft sm:p-7">
+        <div class="flex items-center justify-between gap-3"><b class="font-display text-[20px] font-extrabold tracking-tight">June salary</b><span class="flex gap-3 text-[14px] text-ink-muted"><span class="flex items-center gap-1.5"><LogIn class="size-4" aria-hidden="true" />5:50</span><span class="flex items-center gap-1.5"><LogOut class="size-4" aria-hidden="true" />8:30</span></span></div>
+        <dl class="mt-3">{slip.map(([k, v]) => <div class="flex justify-between gap-4 border-t border-line py-3 text-[16px]"><dt class="text-ink-soft">{k}</dt><dd class="font-semibold tabular-nums">{v}</dd></div>)}<div class="flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4"><dt class="font-semibold">Suggested pay</dt><dd class="font-display text-[2rem] leading-none font-extrabold tracking-[-0.04em] text-leaf tabular-nums">{rs(monthly - cut)}</dd></div></dl>
+        <p class="mt-3 text-[14px] text-ink-muted">An example with a 30-day month.</p>
+      </div>
+    </div>
+  </section>
+
+  <Related title="Work your teachers can take off your hands" items={[
+    { id: 'attendance', text: 'Marked in the room by the person who is teaching.' },
+    { id: 'levels', text: 'Ticked by the coach who watched the student do it.' },
+    { id: 'marks', text: 'Entered by the teacher who corrected the papers.' },
+  ]} />
+  <Faq faqs={faqs} title="Questions about teacher logins and pay" />
+  <Closing phone="teacher" title="Let each teacher mark their own class" text="Add one teacher, give them a password, and see tonight’s attendance arrive by itself." />
+</Layout>

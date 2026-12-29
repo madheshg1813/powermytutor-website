@@ -1,0 +1,116 @@
+---
+import { ArrowRight, Medal, Mic, Swords, Theater } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import coach from '@/assets/product/ph-teacher.webp';
+import family from '@/assets/product/ph-family.webp';
+import academy from '@/assets/product/win-academy.webp';
+import Closing from '@/components/Closing.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Faq from '@/components/Faq.astro';
+import Related from '@/components/Related.astro';
+import Mini from '@/components/Mini.astro';
+import Stairs from '@/components/Stairs.astro';
+import Window from '@/components/Window.astro';
+import Layout from '@/layouts/Layout.astro';
+import { pageFaqs } from '@/lib/faqs';
+import { arts, karate, music, swimming } from '@/lib/ladders';
+import { pageGraph, service } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+const path = '/sports-and-arts-academies';
+const title = 'Sports, Music & Dance Academy Software | Power My Tutor';
+const description = 'Software for sports, music, dance and martial arts academies: attendance, belts and levels, events, monthly fees and a parent portal. From $9 a month.';
+const crumbs = [{ name: 'Sports and arts academies', path }];
+const faqs = pageFaqs.academies;
+const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Sports, music and dance academy software', description) });
+
+/** The app's own groups and activities. */
+const groups = [
+  { name: 'Martial arts', tint: 'bg-[#f2c14b]', words: 'Belts and practice', steps: karate, list: ['Karate', 'Taekwondo', 'Judo', 'Silambam'] },
+  { name: 'Sports', tint: 'bg-mist', words: 'Levels and drills', steps: swimming, list: ['Swimming', 'Cricket', 'Football', 'Badminton', 'Skating', 'Tennis', 'Volleyball', 'Basketball', 'Handball'] },
+  { name: 'Music and dance', tint: 'bg-[#fbe5df]', words: 'Grades and practice', steps: music, list: ['Music', 'Dance'] },
+  { name: 'Mind and making', tint: 'bg-cream', words: 'Levels and practice', steps: arts, list: ['Art and craft', 'Yoga and fitness', 'Chess', 'Abacus', 'Your own'] },
+];
+const why: { title: string; text: string; tint: string; rows: [string, string, ('ok' | 'plain')?, string?][] }[] = [
+  { title: 'No exams you don’t hold', text: 'If you teach by level, the marks and exam screens stay out of the menu.', tint: 'bg-[#fbf0c9]', rows: [['Levels', 'In your menu', 'ok'], ['Events', 'In your menu', 'ok'], ['Exams', 'Hidden']] },
+  { title: 'Fees by batch', text: 'The morning squad and the kids’ class can each have their own monthly fee.', tint: 'bg-[#fbe5df]', rows: [['Morning squad', '₹1,500', 'plain', 'Each month'], ['Kids’ class', '₹1,200', 'plain', 'Each month']] },
+  { title: 'Coaches on their phones', text: 'They mark who came and tick skills at the side of the pitch or pool.', tint: 'bg-mist', rows: [['Meera Patel', 'Present', 'ok'], ['Ball control', 'Learned', 'ok']] },
+];
+const month = [
+  { dot: 'bg-leaf', when: 'Every class', title: 'Mark who came', text: 'Each batch is listed on the days it meets, with its coach and place.' },
+  { dot: 'bg-[#8fd3ae]', when: 'Every week', title: 'Tick new skills', text: 'Parents see their child move forward without having to ask you.' },
+  { dot: 'bg-[#f2c14b]', when: 'On billing day', title: 'Fees go out', text: 'Each active student gets an invoice. Late ones are listed for you.' },
+  { dot: 'bg-[#e9a79d]', when: 'Before an event', title: 'Tell the families', text: 'Choose the batches taking part and their parents are told the date and place.' },
+];
+/** A sample month that starts on a Monday: classes on Monday, Wednesday and Friday, bills on the 5th, a grading on the 26th. */
+const days = Array.from({ length: 28 }, (_, i) => ({ n: i + 1, look: i === 4 ? 'bg-[#f2c14b]' : i === 25 ? 'bg-[#e9a79d]' : i % 7 === 4 ? 'bg-[#8fd3ae]' : [0, 2].includes(i % 7) ? 'bg-leaf text-white' : 'bg-cream text-ink-muted' }));
+const events = [
+  { icon: Swords, title: 'Belt grading', result: 'Passed' }, { icon: Medal, title: 'Tournament', result: 'Winner' },
+  { icon: Theater, title: 'Annual recital', result: 'Participated' }, { icon: Mic, title: 'Competition', result: 'Runner-up' },
+];
+---
+
+<Layout title={title} description={description} graph={graph}>
+  <section class="overflow-hidden bg-[#fbe5df]">
+    <div class="shell pt-3 pb-9">
+      <Crumbs items={crumbs} />
+      <div class="head mt-3">
+        <h1 class="font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.2rem]">Software for sports, music, dance and martial arts academies</h1>
+        <p class="lead mt-4">Power My Tutor helps sports, music, dance and martial arts academies track skills instead of marks. Take attendance, move students up a belt or level, run events and collect monthly fees by batch.</p><div class="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center"><a href={site.signupUrl} class="btn-cta btn-lg">Start free trial <ArrowRight class="size-4" aria-hidden="true" /></a><a href="/pricing" class="btn-line btn-lg">See pricing</a></div>
+      </div>
+      <div class="relative">
+        <Window src={academy} alt="A football academy’s dashboard: attendance, fees this month, today’s batches and the students ready for the next level" sizes="(min-width: 1240px) 1136px, 92vw" eager class="fit mt-8 lg:mt-7" style="--rest:22.5rem" />
+        <div class="phone absolute bottom-[-150px] left-2 w-[215px] max-xl:hidden"><Image src={coach} alt="A karate teacher’s page on a phone" widths={[215, 430]} sizes="215px" quality={76} loading="eager" /></div>
+        <div class="phone absolute right-2 bottom-[-90px] w-[215px] max-xl:hidden"><Image src={family} alt="A parent’s page on a phone" widths={[215, 430]} sizes="215px" quality={76} loading="eager" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="section">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2 max-w-[620px]">Why academies need more than a tuition app</h2>
+      <ul tabindex="0" aria-label="Reasons" class="reveal swipe mt-6 gap-3 max-md:-mx-5 max-md:scroll-px-5 max-md:px-5 sm:mt-8 md:grid md:grid-cols-3 md:gap-5">{why.map((w) => <li class:list={['flex w-[82%] shrink-0 snap-start flex-col rounded-2xl p-5 sm:p-6 md:w-auto', w.tint]}><h3 class="font-display text-[21px] leading-tight font-bold tracking-tight sm:text-[23px]">{w.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed">{w.text}</p><Mini rows={w.rows} class="mt-auto pt-6" /></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" class="on-dark section bg-ink text-white">
+    <div class="shell">
+      <h2 id="how-title" class="reveal h2">How a month runs at an activity academy</h2>
+      <div class="reveal mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
+        <div class="rounded-2xl bg-white p-4 text-ink sm:p-6" aria-hidden="true">
+          <p class="grid grid-cols-7 gap-1.5 pb-2 text-center text-[13px] font-semibold text-ink-muted sm:gap-2">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span>{d}</span>)}</p>
+          <p class="grid grid-cols-7 gap-1.5 sm:gap-2">{days.map((d) => <span class:list={['flex h-11 items-center justify-center rounded-lg font-display text-[16px] font-bold sm:h-[62px] sm:text-[19px]', d.look]}>{d.n}</span>)}</p>
+        </div>
+        <ol class="grid gap-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7">{month.map((m) => <li><p class="flex items-center gap-2.5 text-[15px] font-semibold text-white/85"><i class:list={['size-4 rounded', m.dot]} aria-hidden="true"></i>{m.when}</p><h3 class="mt-1.5 font-display text-[21px] font-bold tracking-tight lg:text-[23px]">{m.title}</h3><p class="mt-1 text-[16px] leading-relaxed text-white/80">{m.text}</p></li>)}</ol>
+      </div>
+      <div class="reveal mt-7"><a href={site.signupUrl} class="btn-cta btn-lg">Set up your academy <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kinds-title" class="section">
+    <div class="shell">
+      <h2 id="kinds-title" class="reveal h2">Pick what you teach, even if it is several things</h2>
+      <p class="lead reveal mt-2">Each one brings its own levels and its own words.</p>
+      <ul class="reveal mt-5 grid gap-3 sm:grid-cols-2 lg:mt-7 lg:gap-5">{groups.map((g) => <li class:list={['grid gap-5 rounded-2xl p-5 sm:p-6 lg:grid-cols-[1fr_190px] lg:items-end lg:gap-8', g.tint]}><div class="self-start"><h3 class="font-display text-[21px] font-extrabold tracking-tight lg:text-[24px]">{g.name}</h3><p class="text-[15px] font-medium text-ink-soft">{g.words}</p><p class="mt-4 flex flex-wrap gap-2">{g.list.map((a) => <span class="rounded-lg bg-white px-3 py-1.5 text-[15px] font-medium">{a}</span>)}</p></div><Stairs steps={g.steps} class="!h-[100px] max-lg:hidden" /></li>)}</ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="events-title" class="section overflow-hidden bg-cream">
+    <div class="shell grid gap-7 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-16">
+      <div class="reveal">
+        <h2 id="events-title" class="h2">Gradings, tournaments and recitals in one list</h2>
+        <p class="lead mt-3">Add the event, choose who takes part and enter the results after. Families are told both times, and each result comes with a certificate.</p>
+        <ul class="mt-6 grid grid-cols-2 gap-2.5 sm:gap-4">{events.map((e) => <li class="flex items-center gap-3 rounded-2xl bg-white p-3.5 text-ink sm:p-5"><e.icon class="size-6 shrink-0 text-leaf max-[350px]:hidden" aria-hidden="true" /><span><h3 class="font-display text-[16px] leading-tight font-bold tracking-tight sm:text-[19px]">{e.title}</h3><span class="text-[14px] text-ink-muted sm:text-[15px]">Result: {e.result}</span></span></li>)}</ul>
+      </div>
+      <div class="phone reveal mx-auto w-[210px] lg:w-[250px]"><Image src={family} alt="A parent’s phone with the next karate class, the child’s belt and an upcoming belt grading" widths={[210, 250, 500]} sizes="250px" quality={78} /></div>
+    </div>
+  </section>
+
+  <Related title="The tools activity academies start with" items={[
+    { id: 'levels', text: 'Belts, grades and levels, with the skills under each.' },
+    { id: 'fees', text: 'Monthly invoices for every squad, class and age group.' },
+    { id: 'teachers', text: 'Logins, check-in and pay for coaches who work part time.' },
+  ]} />
+  <Faq faqs={faqs} title="Questions from sports and arts academies" />
+  <Closing phone="family" title="Run your next grading from your phone" text="Choose your activity, add one batch, and see the levels already waiting for you." />
+</Layout>

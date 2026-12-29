@@ -24,11 +24,13 @@ const steps = [['Download', 'Pick a sheet. It saves as a CSV file.'], ['Open', '
 ---
 
 <Layout title={title} description={description} graph={graph}>
-  <section class="bg-mint">
+  <section class="bg-cream">
     <div class="shell pt-3 pb-10 sm:pb-16">
       <Crumbs items={crumbs} />
-      <h1 class="mt-3 max-w-[860px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Free tuition center templates for Excel</h1>
-      <p class="lead mt-4 max-w-[560px] sm:mt-6">Four sheets that cover the week. No sign-up and no email address.</p>
+      <div class="head">
+        <h1 class="mt-3 max-w-[860px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Free tuition center templates for Excel</h1>
+        <p class="lead mt-4 max-w-[560px] sm:mt-6">Four free spreadsheets for tuition centers: an attendance register, a marks sheet, a fee tracker and a student list. They open in Excel and Google Sheets, with no sign-up and no email address.</p>
+      </div>
       <div class="mt-6 grid grid-cols-2 gap-2.5 sm:mt-9 lg:grid-cols-4">
         {sheets.map((s) => <a href={path} data-jump={s.id} class="flex min-h-14 items-center rounded-lg border border-ink/15 bg-white px-4 text-[15px] leading-tight font-semibold hover:border-ink/45">{s.name}</a>)}
       </div>
@@ -36,9 +38,9 @@ const steps = [['Download', 'Pick a sheet. It saves as a CSV file.'], ['Open', '
   </section>
 
   <section aria-labelledby="why-title" class="section">
-    <div class="shell grid gap-4 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+    <div class="shell">
       <h2 id="why-title" class="reveal h2">Why start with a sheet that already adds up</h2>
-      <div class="reveal"><p class="lead">Most homemade sheets break when a row is added or someone types over a formula. These are kept plain on purpose: one row for each student, one job for each file, and totals at the end of the row.</p><p class="lead mt-3">They come with five sample names. Replace them with your own and copy the last row down for more.</p></div>
+      <div class="reveal head mt-3"><p class="lead">Most homemade sheets break when a row is added or someone types over a formula. These are kept plain on purpose: one row for each student, one job for each file, and totals at the end of the row.</p><p class="lead mt-3">They come with five sample names. Replace them with your own and copy the last row down for more.</p></div>
     </div>
   </section>
 
@@ -58,7 +60,7 @@ const steps = [['Download', 'Pick a sheet. It saves as a CSV file.'], ['Open', '
           <a href={`/templates/${s.file}.csv`} download class="btn-cta btn-lg mt-6"><Download class="size-4" aria-hidden="true" />Download the {s.id === 'attendance' ? 'register' : s.id === 'marks' ? 'marks sheet' : s.id === 'fees' ? 'fee tracker' : 'student list'}</a>
         </div>
         <div class="reveal min-w-0 overflow-x-auto rounded-xl border border-line shadow-soft" tabindex="0" role="region" aria-label={`Preview: ${s.name}`}>
-          <table class="w-full text-left text-[13px] tabular-nums sm:text-[15px]"><thead><tr class="bg-leaf text-white">{s.head.map((h) => <th scope="col" class="px-2 py-3 font-semibold sm:px-4">{h}</th>)}</tr></thead><tbody class="divide-y divide-line">{s.rows.map((r) => <tr class="divide-x divide-line">{r.map((c) => <td class:list={['px-2 py-3 whitespace-nowrap sm:px-4', (c === 'A' || c === 'Overdue') && 'bg-[#fbe9e7] font-semibold text-[#9c2115]', c === 'Paid' && 'bg-mint font-semibold text-leaf']}>{c}</td>)}</tr>)}</tbody></table>
+          <table class="w-full text-left text-[13px] tabular-nums sm:text-[15px]"><thead><tr class="bg-ink text-white">{s.head.map((h) => <th scope="col" class="px-2 py-3 font-semibold sm:px-4">{h}</th>)}</tr></thead><tbody class="divide-y divide-line">{s.rows.map((r) => <tr class="divide-x divide-line">{r.map((c) => <td class:list={['px-2 py-3 whitespace-nowrap sm:px-4', (c === 'A' || c === 'Overdue') && 'bg-[#fbe9e7] font-semibold text-[#9c2115]', c === 'Paid' && 'bg-mint font-semibold text-leaf']}>{c}</td>)}</tr>)}</tbody></table>
         </div>
       </div>
     </section>

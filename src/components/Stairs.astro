@@ -1,0 +1,18 @@
+---
+import type { Step } from '@/lib/ladders';
+
+/** Levels drawn as a staircase. Steps above `at` are still to come, so they are pale. */
+interface Props { steps: Step[]; at?: number; class?: string; id?: string }
+const { steps, at = steps.length - 1, id } = Astro.props;
+---
+
+<span id={id} class:list={['stairs', Astro.props.class]} aria-hidden="true">
+  {steps.map(([, colour], i) => <i class:list={{ todo: i > at, here: i === at && at < steps.length - 1 }} style={`--c:${colour};--h:${Math.round(26 + (74 * i) / Math.max(1, steps.length - 1))}%`}></i>)}
+</span>
+
+<style>
+  .stairs { display: flex; width: 100%; height: 84px; align-items: flex-end; gap: 5px; }
+  i { position: relative; height: var(--h); flex: 1; border-radius: 6px 6px 3px 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(28 25 23 / 0.16); transition: opacity 0.4s, transform 0.4s; transform-origin: bottom; }
+  .todo { opacity: 0.32; }
+  .here::before { content: ''; position: absolute; left: 50%; top: -20px; width: 13px; height: 13px; border: 3px solid #fff; border-radius: 99px; background: var(--color-green); box-shadow: 0 0 0 1.5px var(--color-green); transform: translateX(-50%); }
+</style>

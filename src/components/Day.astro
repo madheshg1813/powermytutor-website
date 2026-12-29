@@ -13,11 +13,11 @@ const clips = {
 };
 ---
 
-<!-- The day at a tuition center. The clock buttons move the track; without script it still swipes. -->
+<!-- The day at a center. The clock buttons move the track; without script it still swipes. -->
 <section id="day" aria-labelledby="day-title" class="section">
   <div class="shell">
-    <div class="reveal">
-      <h2 id="day-title" class="h2">Attendance, marks, fees and results, hour by hour</h2>
+    <div class="reveal head">
+      <h2 id="day-title" class="h2">A teaching day in the app, hour by hour</h2>
       <p class="lead mt-3 max-sm:hidden">Pick a time of day to see the screen that handles it.</p>
     </div>
 
@@ -65,11 +65,11 @@ const clips = {
   .stop[aria-pressed='true'] { color: var(--color-leaf); }
   .stop[aria-pressed='true']::before { border-color: var(--color-green); background: var(--color-green); box-shadow: 0 0 0 5px var(--color-mint); }
   /* The light through the day: sunrise, late afternoon, dusk, night, then a clear morning. */
-  .stage.attendance { background: linear-gradient(160deg, #fbf0c9, #e8f3ea); }
+  .stage.attendance { background: linear-gradient(160deg, #fbf0c9, #f7dfae); }
   .stage.marks { background: linear-gradient(160deg, #f5e6bd, #f5f1ea); }
-  .stage.fees { background: linear-gradient(160deg, #a9cdb6, #5b9474); }
-  .stage.parents { background: radial-gradient(circle at 20% 12%, #1c6a42, var(--color-forest) 60%); }
-  .stage.reports { background: linear-gradient(160deg, #e8f3ea, #fbf5df); }
+  .stage.fees { background: linear-gradient(160deg, #fbe5df, #f3c9bd); }
+  .stage.parents { background: linear-gradient(160deg, #e9eef5, #c9d5e6); }
+  .stage.reports { background: linear-gradient(160deg, #e9eef5, #fbf5df); }
 </style>
 
 <script>

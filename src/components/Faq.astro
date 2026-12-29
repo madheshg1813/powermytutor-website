@@ -1,6 +1,7 @@
 ---
 import { ChevronDown, Plus, X } from '@lucide/astro';
 import type { Faq } from '@/lib/faqs';
+import { withLinks } from '@/lib/text-links';
 
 interface Props { faqs: Faq[]; title: string }
 const { faqs, title } = Astro.props;
@@ -24,7 +25,7 @@ const columns = [faqs.slice(0, 5), faqs.slice(5)];
                   <Plus class="size-4 group-open:hidden" /><X class="hidden size-4 group-open:block" />
                 </span>
               </summary>
-              <p class="px-4 pb-4 text-[15.5px] leading-relaxed text-ink-soft sm:px-6 sm:pb-5">{f.a}</p>
+              <p class="px-4 pb-4 text-[15.5px] leading-relaxed text-ink-soft sm:px-6 sm:pb-5">{withLinks(f.q, f.a).map((t) => (t.href ? <a href={t.href} class="font-medium text-leaf underline underline-offset-4">{t.text}</a> : t.text))}</p>
             </details>
           ))}
         </div>

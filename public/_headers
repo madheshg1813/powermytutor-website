@@ -1,0 +1,21 @@
+# Sent by Cloudflare with every file. https://developers.cloudflare.com/workers/static-assets/headers/
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# These names change when the file does, so browsers can keep them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Films and share pictures keep their names, so they are kept for a day.
+/media/*
+  Cache-Control: public, max-age=86400
+/share/*
+  Cache-Control: public, max-age=86400
+
+# The spare Cloudflare address must not appear in search results.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

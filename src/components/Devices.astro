@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import dashboard from '@/assets/product/win-dashboard.webp';
-import phone from '@/assets/product/ph-dashboard.webp';
+import phone from '@/assets/product/ph-teacher.webp';
 import Window from './Window.astro';
 import { devicePoints } from '@/lib/content';
 import { icons } from '@/lib/icons';
@@ -11,7 +11,7 @@ import { icons } from '@/lib/icons';
   <div class="shell grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-16">
     <div class="reveal">
       <h2 id="devices-title" class="h2">One coaching institute app, on laptop and phone</h2>
-      <p class="lead mt-3">It runs in the browser, and both screens show the same center.</p>
+      <p class="lead mt-3">You see the whole institute. Each teacher sees their own classes.</p>
       <ul class="mt-5 divide-y divide-line border-y border-line sm:mt-7">
         {devicePoints.map((p) => {
           const Icon = icons[p.icon];
@@ -25,9 +25,9 @@ import { icons } from '@/lib/icons';
       </ul>
     </div>
     <!-- Laptop and phone stand on the same line inside one panel. -->
-    <div class="reveal grid grid-cols-[1fr_24%] items-end gap-3 rounded-2xl bg-mint p-4 sm:gap-6 sm:p-10">
+    <div class="reveal grid grid-cols-[1fr_24%] items-end gap-3 rounded-2xl bg-mist p-4 sm:gap-6 sm:p-10">
       <Window src={dashboard} alt="Class averages and exam plan on the laptop dashboard" sizes="(min-width: 1024px) 460px, 66vw" />
-      <div class="phone !rounded-[1rem] !p-[3px] sm:!rounded-[1.3rem] sm:!p-1"><Image src={phone} alt="Quick actions and center numbers on the phone" widths={[120, 240, 420]} sizes="(min-width: 1024px) 140px, 20vw" quality={74} class="!rounded-[0.85rem] sm:!rounded-[1.1rem]" /></div>
+      <div class="phone !rounded-[1rem] !p-[3px] sm:!rounded-[1.3rem] sm:!p-1"><Image src={phone} alt="A teacher’s own page on a phone: check-in, today’s class and practice due" widths={[120, 240, 420]} sizes="(min-width: 1024px) 140px, 20vw" quality={74} class="!rounded-[0.85rem] sm:!rounded-[1.1rem]" /></div>
     </div>
   </div>
 </section>

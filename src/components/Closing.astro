@@ -1,21 +1,44 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, Check } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import attendance from '@/assets/product/ph-attendance.webp';
+import belts from '@/assets/product/ph-belts.webp';
+import family from '@/assets/product/ph-family.webp';
+import fees from '@/assets/product/ph-fees.webp';
+import marks from '@/assets/product/ph-marks.webp';
+import teacher from '@/assets/product/ph-teacher.webp';
 import { site } from '@/lib/site';
 
-interface Props { title: string; text: string; link?: { label: string; href: string } }
-const { title, text, link = { label: 'See pricing', href: '/pricing' } } = Astro.props;
+/** The phone and the small label beside it belong to the page's subject. */
+const phones = {
+  attendance: { img: attendance, alt: 'A batch on the attendance screen of a phone', top: 'Morning batch', note: 'Everyone is marked' },
+  belts: { img: belts, alt: 'A student’s karate belts on a phone', top: 'Stances & blocks', note: 'Skill learned' },
+  family: { img: family, alt: 'A parent’s page for one child on a phone', top: 'Next class', note: 'Tomorrow, 5:00 PM' },
+  fees: { img: fees, alt: 'December fees on a phone', top: 'December fees', note: 'Every invoice made' },
+  marks: { img: marks, alt: 'Marks entry for one test on a phone', top: '45 out of 50', note: '90%, grade A+' },
+  teacher: { img: teacher, alt: 'A teacher’s own page on a phone', top: 'Checked in', note: 'Today, 7:02 PM' },
+};
+interface Props { title: string; text: string; link?: { label: string; href: string }; phone?: keyof typeof phones }
+const { title, text, link = { label: 'See pricing', href: '/pricing' }, phone = 'attendance' } = Astro.props;
+const show = phones[phone];
 ---
 
-<section aria-labelledby="closing-title" class="on-dark closing overflow-hidden text-white">
-  <div class="shell grid gap-6 py-12 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:py-28">
-    <h2 id="closing-title" class="reveal font-display text-[2.1rem] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4.2rem]">{title}</h2>
-    <div class="reveal lg:pb-2">
-      <p class="intro text-[16px] leading-relaxed text-white/85 sm:text-[18px]">{text}</p>
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Start your center <ArrowRight class="size-4" aria-hidden="true" /></a><a href={link.href} class="btn-dark-line btn-lg">{link.label}</a></div>
+<section aria-labelledby="closing-title" class="closing overflow-hidden">
+  <div class="shell grid gap-8 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-14 lg:pt-0">
+    <div class="reveal lg:py-20">
+      <h2 id="closing-title" class="font-display text-[2.1rem] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.2rem] lg:text-[3.8rem]">{title}</h2>
+      <p class="intro mt-4 max-w-[520px] text-[16px] leading-relaxed text-ink-soft max-sm:mx-auto sm:mt-5 sm:text-[18px]">{text}</p>
+      <div class="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row"><a href={site.signupUrl} class="btn-cta btn-lg">Start free trial <ArrowRight class="size-4" aria-hidden="true" /></a><a href={link.href} class="btn-line btn-lg">{link.label}</a></div>
+    </div>
+    <div class="relative mx-auto h-[210px] w-[230px] sm:h-[300px] sm:w-[270px] lg:h-[430px] lg:w-[290px] lg:self-end">
+      <div class="phone"><Image src={show.img} alt={show.alt} widths={[230, 290, 580]} sizes="290px" quality={76} /></div>
+      <p class="note" aria-hidden="true"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-leaf text-white"><Check class="size-5" /></span><span><b class="block font-display text-[15px] leading-tight font-bold">{show.top}</b><span class="text-[14px] text-ink-soft">{show.note}</span></span></p>
     </div>
   </div>
 </section>
 
 <style>
-  .closing { background: radial-gradient(60% 120% at 100% 100%, #1f7a4b, transparent 70%), var(--color-forest); }
+  .closing { background: radial-gradient(48% 95% at 82% 100%, #f2c14b, transparent 74%), var(--color-cream); }
+  .note { position: absolute; bottom: 34px; left: -52px; display: flex; align-items: center; gap: 11px; border-radius: 14px; background: #fff; padding: 11px 18px 11px 12px; color: var(--color-ink); white-space: nowrap; box-shadow: 0 18px 40px -16px rgb(28 25 23 / 0.4); }
+  @media (min-width: 1024px) { .note { bottom: 96px; left: -118px; } }
 </style>

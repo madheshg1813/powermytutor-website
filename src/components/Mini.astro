@@ -1,0 +1,27 @@
+---
+import { Check, X } from '@lucide/astro';
+
+/** A small, readable detail of the app drawn in code: white rows with a label on the right. The text beside it says the same. */
+type Row = readonly [text: string, tag?: string, tone?: 'ok' | 'bad' | 'dark' | 'plain', sub?: string];
+interface Props { rows?: readonly Row[]; class?: string }
+const { rows = [] } = Astro.props;
+---
+
+<div class:list={['mini', Astro.props.class]} aria-hidden="true">
+  <slot />
+  {rows.map(([text, tag, tone = 'plain', sub]) => (
+    <span class="line"><span class="min-w-0"><b>{text}</b>{sub && <small>{sub}</small>}</span>{tag && <span class:list={['tag', tone]}>{tone === 'ok' && <Check class="size-4" />}{tone === 'bad' && <X class="size-4" />}{tag}</span>}</span>
+  ))}
+</div>
+
+<style>
+  .mini { display: grid; align-content: center; gap: 8px; color: var(--color-ink); }
+  .line { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 10px; border-radius: 11px; background: #fff; padding: 7px 8px 7px 14px; font-size: 15px; line-height: 1.25; box-shadow: 0 0 0 1px rgb(28 25 23 / 0.05), 0 10px 20px -16px rgb(28 25 23 / 0.4); }
+  b { display: block; font-weight: 600; }
+  small { display: block; font-size: 13px; color: var(--color-ink-muted); }
+  .tag { display: inline-flex; min-height: 32px; flex-shrink: 0; align-items: center; gap: 5px; border-radius: 7px; padding: 0 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .plain { background: var(--color-cream); }
+  .ok { background: var(--color-mint); color: var(--color-leaf); }
+  .bad { background: #a3211a; color: #fff; }
+  .dark { background: var(--color-ink); color: #fff; }
+</style>

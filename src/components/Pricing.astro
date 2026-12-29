@@ -1,18 +1,18 @@
 ---
 import { ArrowRight, Check } from '@lucide/astro';
-import { branchAddon, included, plans } from '@/lib/content';
+import { branchAddon, included, plans, trialDays } from '@/lib/content';
 import { site } from '@/lib/site';
 
 /** `more` links to the pricing page, for use on other pages. */
 interface Props { more?: boolean; title?: string }
-const { title = 'Tuition software pricing by class size' } = Astro.props;
+const { title = 'Simple academy software pricing by student count' } = Astro.props;
 ---
 
 <section id="pricing" aria-labelledby="pricing-title" class="section border-t border-ink/10 bg-white">
   <div class="shell">
     <div class="reveal mx-auto text-center">
       <h2 id="pricing-title" class="h2">{title}</h2>
-      <p class="lead mt-2">Every plan has every feature. You pay only for how many active students you teach.</p>
+      <p class="lead mt-2">Every plan has every feature, and the first {trialDays} days are free. You pay only for how many active students you teach.</p>
       <fieldset class="mt-4 inline-flex rounded-full bg-cream p-1">
         <legend class="sr-only">Billing period</legend>
         <label class="period"><input type="radio" name="period" value="month" checked class="sr-only" />Monthly</label>
@@ -38,7 +38,7 @@ const { title = 'Tuition software pricing by class size' } = Astro.props;
         </thead>
         <tbody>
           <tr><th scope="row">Active students</th>{plans.map((p) => <td class:list={['font-semibold', p.id === 'growth' && 'warm']}>{p.students ? p.students.toLocaleString('en-US') : 'No limit'}</td>)}</tr>
-          <tr><th scope="row">Extra branch</th>{plans.map((p) => <td class:list={[p.id === 'growth' && 'warm']} data-month={`$${branchAddon.monthly}`} data-year={`$${branchAddon.yearly}`}>${branchAddon.monthly}</td>)}</tr>
+          <tr><th scope="row">Extra branch</th>{plans.map((p) => <td class:list={[p.id === 'growth' && 'warm']} data-month={`$${p.monthly}`} data-year={`$${p.yearly}`}>${p.monthly}</td>)}</tr>
           {included.map((f) => <tr><th scope="row">{f}</th>{plans.map((p) => <td class:list={[p.id === 'growth' && 'warm']}><Check class="mx-auto size-[18px] text-leaf" aria-hidden="true" /><span class="sr-only">Included</span></td>)}</tr>)}
           <tr><td></td>{plans.map((p) => <td class:list={['pick', p.id === 'growth' && 'warm']}><a href={site.signupUrl} aria-label={`Start with ${p.name}`} class:list={['w-full', p.id === 'growth' ? 'btn-cta' : 'btn-line']}>Start</a></td>)}</tr>
         </tbody>
@@ -49,7 +49,7 @@ const { title = 'Tuition software pricing by class size' } = Astro.props;
       {plans.map((p) => {
         const hot = p.id === 'growth';
         return (
-          <li class:list={['flex flex-col items-start rounded-2xl border p-6', hot ? 'on-dark border-forest bg-forest text-white' : 'border-line bg-paper']}>
+          <li class:list={['flex flex-col items-start rounded-2xl border p-6', hot ? 'on-dark border-ink bg-ink text-white' : 'border-line bg-paper']}>
             <div>
               <h3 class="font-display text-[20px] font-bold tracking-tight">{p.name}</h3>
               <p class:list={['mt-1 min-h-10 text-[14.5px] leading-snug', hot ? 'text-white/80' : 'text-ink-muted']}>{p.blurb}</p>
@@ -70,7 +70,7 @@ const { title = 'Tuition software pricing by class size' } = Astro.props;
         {included.map((f) => <li class="flex gap-2"><Check class="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden="true" />{f}</li>)}
       </ul>
       {Astro.props.more && <p class="mt-5 sm:mt-4 sm:text-center"><a href="/pricing" class="btn-line">Work out your price</a></p>}
-      <p class="mx-auto mt-4 max-w-[1000px] text-center text-[14px] leading-relaxed text-ink-muted">One branch is included; each extra branch is ${branchAddon.monthly} a month (${branchAddon.yearly} a year). Prices in US dollars. No free trial; cancel any time from Settings.</p>
+      <p class="mx-auto mt-4 max-w-[1000px] text-center text-[14px] leading-relaxed text-ink-muted">One branch is included; each extra branch is {branchAddon}. Prices in US dollars. No card is needed for the trial, and nothing is charged by itself when it ends.</p>
     </div>
   </div>
 </section>
@@ -83,8 +83,8 @@ const { title = 'Tuition software pricing by class size' } = Astro.props;
   .plans tbody th { padding-left: 12px; text-align: left; font-weight: 500; line-height: 1.3; }
   .plans thead th { padding-block: 14px 12px; }
   .plans .price { display: block; margin-top: 4px; font-family: var(--font-display); font-size: clamp(14px, 4.4vw, 26px); font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  .plans .hot { background: var(--color-forest); color: #fff; }
-  .plans .warm { background: var(--color-mint); }
+  .plans .hot { background: var(--color-ink); color: #fff; }
+  .plans .warm { background: #fdf7e3; }
   .plans .pick { padding: 12px 5px; }
   .plans .pick a { padding-inline: 4px; font-size: 14px; }
   .period { display: inline-flex; min-height: 44px; align-items: center; padding: 0 18px; border-radius: 99px; font-size: 14.5px; font-weight: 600; cursor: pointer; }

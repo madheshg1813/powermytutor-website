@@ -11,8 +11,8 @@ const icon = { ...icons, setup: icons.user };
 const still = (clip: string) => (clip === 'attendance' ? '/media/tour.webp' : `/media/tour-${clip}.webp`);
 ---
 
-<div class="tour on-dark overflow-hidden rounded-2xl bg-forest p-2.5 text-white shadow-shot sm:p-4 lg:grid lg:grid-cols-[1fr_248px] lg:gap-4 lg:rounded-3xl">
-  <div class="relative aspect-video overflow-hidden rounded-xl bg-mint ring-1 ring-white/20 lg:rounded-2xl">
+<div class="tour on-dark overflow-hidden rounded-2xl bg-ink p-2.5 text-white shadow-shot sm:p-4 lg:grid lg:grid-cols-[1fr_248px] lg:gap-4 lg:rounded-3xl">
+  <div class="relative aspect-video overflow-hidden rounded-xl bg-cream ring-1 ring-white/20 lg:rounded-2xl">
     <video id="tour" width="1600" height="900" playsinline preload="none" poster="/media/tour.webp" src="/media/tour.mp4" aria-label="Product tour with on-screen captions and no sound" class="absolute inset-0 size-full object-cover"></video>
     <button id="tour-play" type="button" class="group absolute inset-0 cursor-pointer text-ink" aria-label="Play the product tour">
       <span class="pill absolute bottom-[8%] left-[4%] flex items-center gap-2 rounded-full bg-white p-1.5 pr-3 text-left transition-transform group-hover:scale-[1.04] sm:bottom-[17%] sm:left-[5%] sm:gap-3 sm:p-2 sm:pr-5">

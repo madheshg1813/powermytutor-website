@@ -7,6 +7,7 @@ import Layout from '@/layouts/Layout.astro';
 import type { Faq as Item } from '@/lib/faqs';
 import { guides } from '@/lib/guides';
 import { pageGraph } from '@/lib/schema';
+import { shareImage, updatedOn } from '@/lib/pages';
 import { site } from '@/lib/site';
 
 /** Frame for an article: headline, contents beside the text, FAQ, and the other guides. */
@@ -15,10 +16,12 @@ const { path, title, description, h1, lead, sections, faqs, faqTitle, moreTitle,
 const me = guides.find((g) => g.href === path)!;
 const crumbs = [{ name: 'Guides', path: '/guides' }, { name: me.label, path }];
 const url = site.url + path;
+const updated = updatedOn(path);
+const shown = updated && new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const org = { '@id': `${site.url}/#organization` };
 const graph = [
   ...pageGraph({ path, title, description, crumbs, faqs }),
-  { '@type': 'Article', '@id': `${url}#article`, headline: h1, description, image: `${site.url}/og.jpg`, datePublished: me.published, dateModified: me.updated, inLanguage: 'en-IN', author: org, publisher: org, mainEntityOfPage: { '@id': `${url}#webpage` } },
+  { '@type': 'Article', '@id': `${url}#article`, headline: h1, description, image: site.url + shareImage(path).src, datePublished: me.published, dateModified: updated ?? me.published, inLanguage: 'en-IN', author: org, publisher: org, mainEntityOfPage: { '@id': `${url}#webpage` } },
 ];
 ---
 
@@ -28,7 +31,7 @@ const graph = [
       <Crumbs items={crumbs} />
       <h1 class="mt-3 max-w-[900px] font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">{h1}</h1>
       <p class="lead mt-4 max-w-[640px] sm:mt-6">{lead}</p>
-      <p class="intro mt-4 text-[14.5px] text-ink-muted">{me.minutes} minute read</p>
+      <p class="intro mt-4 text-[14.5px] text-ink-muted">{me.minutes} minute read{shown && <> · Updated <time datetime={updated}>{shown}</time></>}</p>
     </div>
   </section>
 
@@ -45,6 +48,7 @@ const graph = [
   <section aria-labelledby="more-title" class="border-t border-ink/10 py-10 sm:py-16">
     <div class="shell">
       <h2 id="more-title" class="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] sm:text-[1.8rem]">{moreTitle}</h2>
+      <p class="mt-1.5 text-[16px] text-ink-soft">Or see <a href="/guides" class="font-semibold text-leaf underline underline-offset-4">every guide for tutors</a>.</p>
       <ul class="mt-4 grid gap-3 sm:mt-7 md:grid-cols-3">
         {[...guides.filter((g) => g !== me), { href: '/templates', label: 'Free spreadsheet templates', text: 'Register, marks sheet, fee tracker and student list.' }].map((g) => (
           <li><a href={g.href} class="group flex h-full flex-col rounded-2xl border border-line p-5 transition-colors hover:border-ink/40"><b class="font-display text-[18px] font-bold tracking-tight">{g.label}</b><span class="mt-1 text-[15px] text-ink-soft">{g.text}</span><ArrowRight class="mt-3 size-5 text-leaf transition-transform group-hover:translate-x-1" aria-hidden="true" /></a></li>

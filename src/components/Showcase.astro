@@ -1,24 +1,33 @@
 ---
-import { ArrowRight, Check, LayoutDashboard, LockKeyhole, MessageCircle, Printer, X } from '@lucide/astro';
+import { ArrowRight, Check, LockKeyhole, MessageCircle, Printer, Shapes, X } from '@lucide/astro';
+import Stairs from './Stairs.astro';
 import { icons } from '@/lib/icons';
+import { karate, music, swimming } from '@/lib/ladders';
 
 /*
  * One close-up per tab, drawn in code so it stays readable on a phone. Labels and behaviour match the app;
  * the people and figures are the fictional sample center's. Each close-up is a single picture to screen readers.
  */
 const tabs = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, line: 'See how every class is doing.', text: 'Each test adds a point, so you can tell if a class is climbing or slipping.', link: '/features', more: 'All features', alt: 'Class average by exam for Class XI, rising to 74% over eleven exams, with 32 active students' },
+  { id: 'activity', label: 'What you teach', icon: Shapes, line: 'It changes to fit what you teach.', text: 'Pick one. The app switches its words, its levels and what parents see.', link: '/sports-and-arts-academies', more: 'All 22 activities', alt: 'The same app set up for the chosen activity: its levels or marks, the work given for home and the next event' },
   { id: 'attendance', label: 'Attendance', icon: icons.attendance, line: 'Tell parents before they ask.', text: 'Two students are missing. Their parents’ messages are ready for you to check and send.', link: '/features/attendance', more: 'How attendance works', alt: 'Shruti Nair and Kabir Varghese are marked absent, and a WhatsApp message is ready for each parent' },
+  { id: 'levels', label: 'Levels', icon: icons.levels, line: 'See who is ready to move up.', text: 'Belts for karate, levels for football, grades for music. Tick each skill as they learn it.', link: '/features/levels-and-progress', more: 'How levels work', alt: 'Kabir Rao has all four Yellow belt skills ticked and is ready for the next level. Pooja Sharma has three of four and Manav Sharma two of four' },
   { id: 'marks', label: 'Marks', icon: icons.marks, line: 'Stop adding up marks.', text: 'Type a score and press Enter. The percentage, grade and class average follow.', link: '/features/marks-and-exams', more: 'How marks work', alt: 'A chemistry test out of 50, with a score, percentage and grade for each student' },
   { id: 'fees', label: 'Fees', icon: icons.fees, line: 'See who hasn’t paid.', text: 'The overdue list is always up to date. Remind a parent or record the payment there.', link: '/features/fees', more: 'How fees work', alt: 'December fees: ₹97,500 collected of ₹1,50,000, with three overdue students listed' },
-  { id: 'insights', label: 'Insights', icon: icons.insights, line: 'Know who needs you this week.', text: 'Low marks, a sudden drop or missed classes. The reason is beside each name.', link: '/features/insights', more: 'How insights work', alt: 'Three students to follow up: one with a low average, one whose marks dropped and one with low attendance' },
   { id: 'reports', label: 'Reports', icon: icons.reports, line: 'Print a card for every student.', text: 'Scores, rank, trend and your remarks on one page, for the whole batch at once.', link: '/features/report-cards', more: 'How report cards work', alt: 'Tarun Gupta’s progress report: average 80.9%, grade A, rank 5 of 20, with a trend line' },
+];
+/** Words and levels are the app's own for each activity; students and dates are samples. */
+const kinds = [
+  { id: 'karate', label: 'Karate', word: 'Belts', group: 'Kids karate', steps: karate, at: 3, now: 'Pooja is on Green belt', work: 'Practice', task: 'Front kick, 3 sets of 10', event: 'Belt grading' },
+  { id: 'swimming', label: 'Swimming', word: 'Levels', group: 'Morning squad', steps: swimming, at: 2, now: 'Arjun is on Improver', work: 'Drills', task: 'Kickboard, 4 lengths', event: 'Swim meet' },
+  { id: 'music', label: 'Music', word: 'Grades', group: 'Saturday piano', steps: music, at: 4, now: 'Meera is on Grade 5', work: 'Practice', task: 'C major scale, both hands', event: 'Annual recital' },
 ];
 const register = [['TG', 'Tarun Gupta', ''], ['SN', 'Shruti Nair', 'x'], ['KV', 'Kabir Varghese', 'x']];
 const messages = [['Mohan Nair', 'Shruti’s parent'], ['Uma Varghese', 'Kabir’s parent']];
 const marks = [['Manav Kulkarni', '45', '90%', 'A+'], ['Shruti Subramanian', '35', '70%', 'B+'], ['Lavanya Srinivasan', '33', '66%', 'B'], ['Sowmya Reddy', '36', '72%', 'B+']];
 const overdue = [['Rahul Joseph', '₹4,500'], ['Pranav Hegde', '₹4,500'], ['Yash Nair', '₹5,000']];
-const help = [['HM', 'Harini Mehta', 'Average 48%'], ['HP', 'Harini Pillai', 'Down 14 pts'], ['RS', 'Riya Subramanian', 'Attendance 65.6%']];
+const skills = ['Stances & blocks', 'Punches & kicks', 'Kata', 'Sparring'];
+const belts = [['PS', 'Pooja Sharma', 'Yellow belt', 3], ['MS', 'Manav Sharma', 'White belt', 2]] as const;
 const plot = (v: number[], w: number, h: number, lo: number, hi: number) => v.map((y, i) => `${((i * w) / (v.length - 1)).toFixed(1)},${(h - ((y - lo) / (hi - lo)) * h).toFixed(1)}`).join(' ');
 const average = plot([61, 63, 62, 65, 64, 67, 69, 68, 71, 72, 74], 420, 100, 50, 100);
 const highest = plot([90, 90, 93, 95, 91, 95, 96, 94, 97, 97, 98], 420, 100, 50, 100);
@@ -28,7 +37,7 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
 <div class="mt-9 text-left lg:mt-7">
   <div id="screens" data-still role="tablist" aria-label="See the app" class="swipe -mx-5 gap-2 px-5 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0">
     {tabs.map((t, i) => (
-      <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`screen-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} class="tab flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold text-ink-soft transition-colors hover:border-ink/40 hover:text-ink sm:px-2 aria-selected:border-forest aria-selected:bg-forest aria-selected:text-white">
+      <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`screen-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} class="tab flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold text-ink-soft transition-colors hover:border-ink/40 hover:text-ink sm:px-2 aria-selected:border-ink aria-selected:bg-ink aria-selected:text-white">
         <t.icon class="size-[18px] shrink-0 max-lg:sm:hidden" aria-hidden="true" />{t.label}
       </button>
     ))}
@@ -44,11 +53,28 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
         <div>
           <p class="font-display text-[1.6rem] leading-[1.1] font-extrabold tracking-[-0.035em] text-balance sm:text-[2rem] lg:text-[2.5rem]">{t.line}</p>
           <p class="mt-2.5 text-[16px] leading-relaxed text-ink-soft lg:mt-4 lg:text-[17.5px]">{t.text}</p>
+          {t.id === 'activity' && (
+            <fieldset class="mt-4 grid grid-cols-4 gap-2 lg:mt-5 lg:grid-cols-2">
+              <legend class="sr-only">What do you teach?</legend>
+              {[...kinds, { id: 'tuition', label: 'Tuition' }].map((k, n) => <label class="kind"><input type="radio" name="kind" value={k.id} checked={n === 0} class="sr-only" />{k.label}</label>)}
+            </fieldset>
+          )}
           <a href={t.link} class="mt-1 inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-leaf underline-offset-4 hover:underline lg:mt-3">{t.more} <ArrowRight class="size-4" aria-hidden="true" /></a>
         </div>
         <div role="img" aria-label={t.alt} class="scene grid min-w-0 gap-3">
-          {t.id === 'dashboard' && (
+          {t.id === 'activity' && (
             <>
+              {kinds.map((k) => (
+                <div class:list={['view', k.id]}>
+                  <div class="card p-4 sm:px-6 sm:py-5">
+                    <div class="flex items-start justify-between gap-4"><div><b class="title">{k.word}</b><span class="note">{k.group} · {k.steps.length} {k.word.toLowerCase()}</span></div><span class="pill bg-mint text-leaf">{k.now}</span></div>
+                    <Stairs steps={k.steps} at={k.at} class="mt-6 !h-[118px] sm:!h-[136px]" />
+                    <p class="mt-2.5 flex justify-between text-[14px] font-medium text-ink-soft"><span>{k.steps[0][0]}</span><span>{k.steps.at(-1)![0]}</span></p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">{[[k.work, k.task], ['Coming up', k.event]].map(([l, v]) => <div class="card p-3.5 lg:px-5"><span class="text-[14px] text-ink-muted">{l}</span><b class="mt-0.5 block text-[15px] leading-snug sm:text-[17px]">{v}</b></div>)}</div>
+                </div>
+              ))}
+              <div class="view tuition">
               <div class="card p-4 sm:px-6 sm:py-5">
                 <div class="flex items-start justify-between gap-4"><div><b class="title">Class average by exam</b><span class="note">Class XI · 11 exams this year</span></div><b class="font-display text-[2.2rem] leading-none font-extrabold tracking-[-0.05em] text-leaf sm:text-[2.8rem]">74%</b></div>
                 <svg viewBox="-6 -8 432 116" class="mt-4 h-auto w-full overflow-visible" aria-hidden="true">
@@ -60,6 +86,7 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
                 <p class="mt-3 flex gap-5 text-[14px] text-ink-muted"><span class="flex items-center gap-2"><i class="h-1 w-5 rounded bg-green"></i>Class average</span><span class="flex items-center gap-2"><i class="w-5 border-t-2 border-dashed border-ink-muted"></i>Highest score</span></p>
               </div>
               <div class="grid grid-cols-3 gap-3">{[['32', 'Students'], ['90.8%', 'Attendance'], ['100%', 'Pass rate']].map(([n, l]) => <div class="card p-3 sm:py-3 lg:px-5"><b class="block font-display text-[1.25rem] font-extrabold tracking-tight max-[350px]:text-[1rem] lg:text-[1.7rem]">{n}</b><span class="text-[13px] leading-tight text-ink-muted sm:text-[14.5px]">{l}</span></div>)}</div>
+            </div>
             </>
           )}
           {t.id === 'attendance' && (
@@ -86,10 +113,14 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
                 {overdue.map(([n, a], k) => <div class:list={['row rise', `d${k}`]}><b class="flex-1">{n}</b><span class="font-semibold">{a}</span><MessageCircle class="size-5 text-leaf" aria-hidden="true" /><span class="pill border border-ink/25 bg-white max-sm:!hidden">Mark paid</span></div>)}</div>
             </>
           )}
-          {t.id === 'insights' && (
-            <div class="card overflow-hidden"><div class="px-4 py-4 sm:px-6"><b class="title">Weak students</b></div>
-              {help.map(([a, n, why], k) => <div class:list={['row rise !py-4', `d${k}`]}><i class="face">{a}</i><span class="flex-1"><b class="block">{n}</b><span class="mt-1 inline-block rounded bg-[#fbe5e2] px-2 py-0.5 text-[14px] font-semibold text-[#9c2115]">{why}</span></span><span class="pill border border-ink/20 bg-white"><MessageCircle class="size-4 text-leaf" aria-hidden="true" /><span class="max-sm:hidden">WhatsApp</span></span></div>)}
-            </div>
+          {t.id === 'levels' && (
+            <>
+              <div class="card p-4 sm:px-6 sm:py-5">
+                <div class="flex items-start justify-between gap-3"><div><b class="title">Kabir Rao</b><span class="note">Karate · Yellow belt</span></div><span class="pill rise d3 bg-leaf text-white">Ready to move up</span></div>
+                <ul class="mt-3.5 grid grid-cols-2 gap-2">{skills.map((s, k) => <li class:list={['rise flex items-center gap-2 rounded-lg bg-mint px-3 py-2.5 text-[14.5px] leading-tight font-semibold sm:text-[16px]', `d${k}`]}><Check class="size-4 shrink-0 text-leaf" aria-hidden="true" />{s}</li>)}</ul>
+              </div>
+              <div class="card overflow-hidden">{belts.map(([a, n, b, d]) => <div class="row first:border-t-0"><i class="face">{a}</i><span class="min-w-0 flex-1"><b class="block leading-tight">{n}</b><span class="text-[14px] text-ink-muted">{b}</span></span><span class="h-2.5 w-20 overflow-hidden rounded bg-mint sm:w-36"><i class="fill block h-full rounded bg-green" style={`width:${d * 25}%`}></i></span><span class="w-8 text-right font-semibold">{d}/4</span></div>)}</div>
+            </>
           )}
           {t.id === 'reports' && (
             <div class="card p-5 sm:p-6">
@@ -106,6 +137,14 @@ const trend = plot([80, 84, 80, 85, 74, 82, 74, 82, 84, 84], 420, 70, 70, 90);
 </div>
 
 <style>
+  .kind { display: flex; min-height: 44px; align-items: center; justify-content: center; border: 1.5px solid var(--color-line); border-radius: 9px; background: #fff; padding: 0 6px; font-size: clamp(12.5px, 3.6vw, 15.5px); font-weight: 600; cursor: pointer; transition: border-color 0.2s; }
+  .kind:hover { border-color: rgb(28 25 23 / 0.45); }
+  .kind:has(:checked) { border-color: var(--color-leaf); background: var(--color-mint); color: var(--color-leaf); }
+  .kind:has(:focus-visible) { outline: 3px solid var(--color-green); outline-offset: 2px; }
+  .view { display: none; gap: 12px; }
+  #screen-activity:has([value='karate']:checked) .karate, #screen-activity:has([value='swimming']:checked) .swimming, #screen-activity:has([value='music']:checked) .music, #screen-activity:has([value='tuition']:checked) .tuition { display: grid; }
+  @media (prefers-reduced-motion: no-preference) { .view :global(.stairs i) { animation: grow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; } }
+  @keyframes grow { from { transform: scaleY(0.15); } }
   .dot { width: 8px; height: 8px; border-radius: 99px; background: rgb(28 25 23 / 0.16); }
   .card { border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgb(28 25 23 / 0.06), 0 14px 30px -20px rgb(28 25 23 / 0.3); }
   .title { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }

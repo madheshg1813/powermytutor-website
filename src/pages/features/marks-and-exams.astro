@@ -16,7 +16,7 @@ import { site } from '@/lib/site';
 
 const path = '/features/marks-and-exams';
 const title = 'Exam Marks Entry Software for Tutors | Power My Tutor';
-const description = 'Schedule tests, type or paste marks and get percentages, grades and class averages at once. Exam marks entry software made for coaching and tuition centers.';
+const description = 'Schedule tests, type or paste marks and get percentages, grades and class averages at once. Exam marks entry software for schools and tuition centers.';
 const crumbs = [{ name: 'Features', path: '/features' }, { name: 'Marks and exams', path }];
 const faqs = pageFaqs.marks;
 const graph = pageGraph({ path, title, description, crumbs, faqs, about: service('Exam marks entry software', description) });
@@ -39,7 +39,7 @@ const steps = [
     <div class="shell pt-3 pb-8 sm:text-center">
       <Crumbs items={crumbs} class="flex sm:justify-center" />
       <h1 class="mx-auto mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[3.2rem]">Exam marks entry software for tutors</h1>
-      <p class="lead mx-auto mt-4 max-w-[560px] lg:mt-3 lg:max-w-none">Type a mark, press Enter, move to the next student. The percentages, grades and averages are done when you are.</p>
+      <p class="lead mx-auto mt-4 max-w-[760px] text-balance lg:mt-3">Power My Tutor is a marks entry app for tutors, schools and coaching institutes. Type a mark, press Enter and move to the next student. Percentages, grades and averages are done when you are.</p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:mt-5"><a href={site.signupUrl} class="btn-cta btn-lg">Get started <ArrowRight class="size-4" aria-hidden="true" /></a><a href={path} data-jump="try" class="btn-line btn-lg">Try a marks sheet</a></div>
       <Image src={sheet} alt="Marks entry for a chemistry test, with the percentage and grade worked out beside each mark" widths={[380, 760, 1100, 1860]} sizes="(min-width: 1024px) 900px, 92vw" quality={80} loading="eager" fetchpriority="high" class="fit mx-auto mt-8 h-auto w-full rounded-2xl shadow-shot lg:mt-7" style="--rest:19rem;--ratio:1.86" />
     </div>
@@ -48,9 +48,9 @@ const steps = [
   <FeatureVideo name="marks" title="See a chemistry test marked without a calculator" text="Each mark moves the class average as it is typed." label="Typing marks for a chemistry test while the average updates" />
 
   <section aria-labelledby="why-title" class="section">
-    <div class="shell grid gap-7 lg:grid-cols-[0.8fr_1.4fr] lg:gap-16">
-      <h2 id="why-title" class="reveal h2 lg:sticky lg:top-28 lg:self-start">Why it beats a marks spreadsheet</h2>
-      <ul class="reveal divide-y divide-line border-y border-line">
+    <div class="shell">
+      <h2 id="why-title" class="reveal h2">Why it beats a marks spreadsheet</h2>
+      <ul class="reveal mx-auto mt-7 max-w-[960px] divide-y divide-line border-y border-line sm:mt-10">
         {why.map((w) => <li class="grid grid-cols-[auto_1fr] gap-x-4 py-4 sm:grid-cols-[auto_210px_1fr] sm:items-center sm:gap-x-6 sm:py-6"><w.icon class="size-6 text-leaf" aria-hidden="true" /><h3 class="font-display text-[18px] font-bold tracking-tight">{w.title}</h3><p class="col-start-2 mt-1 text-[15.5px] leading-relaxed text-ink-soft sm:col-start-3 sm:mt-0">{w.text}</p></li>)}
       </ul>
     </div>
@@ -60,7 +60,7 @@ const steps = [
     <div class="shell">
       <h2 id="how-title" class="reveal h2 max-w-[720px]">How a weekly test goes from date to result</h2>
       <ol class="reveal mt-7 grid gap-3 sm:mt-12 md:grid-cols-3">
-        {steps.map((s, i) => <li class:list={['rounded-3xl p-5 md:p-7', ['bg-white/10', 'bg-white/10 md:mt-10', 'bg-mint text-ink md:mt-20'][i]]}><h3 class="font-display text-[20px] font-bold tracking-tight">{s.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed opacity-85">{s.text}</p></li>)}
+        {steps.map((s, i) => <li class:list={['rounded-3xl p-5 md:p-7', ['bg-white/10', 'bg-white/10 md:mt-10', 'bg-[#f2c14b] text-ink md:mt-20'][i]]}><h3 class="font-display text-[20px] font-bold tracking-tight">{s.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed opacity-85">{s.text}</p></li>)}
       </ol>
       <div class="reveal mt-7 sm:mt-10"><a href={site.signupUrl} class="btn-cta btn-lg">Schedule your first test <ArrowRight class="size-4" aria-hidden="true" /></a></div>
     </div>
@@ -81,7 +81,7 @@ const steps = [
       <div class="reveal lg:order-2">
         <h2 id="import-title" class="h2">Import exam marks from Excel or Google Sheets</h2>
         <p class="lead mt-4">Paste the names and marks as they are. The app shows which rows are ready and which it skipped, before anything is filled in.</p>
-        <p class="mt-5 flex gap-3 rounded-2xl bg-mint p-4 text-[16px] leading-relaxed"><FileSpreadsheet class="mt-0.5 size-5 shrink-0 text-leaf" aria-hidden="true" /><span>Rows are matched by student ID, exact name or roll number, so a mark can’t land on the wrong student.</span></p>
+        <p class="mt-5 flex gap-3 rounded-2xl bg-cream p-4 text-[16px] leading-relaxed"><FileSpreadsheet class="mt-0.5 size-5 shrink-0 text-leaf" aria-hidden="true" /><span>Rows are matched by student ID, exact name or roll number, so a mark can’t land on the wrong student.</span></p>
       </div>
       <Image src={importer} alt="The import box with five pasted marks, all ready to fill" widths={[360, 720, 1200]} sizes="(min-width: 1024px) 600px, 92vw" quality={78} class="reveal h-auto w-full rounded-3xl shadow-shot" />
     </div>
@@ -93,5 +93,5 @@ const steps = [
     { id: 'insights', text: 'Finds the students whose last three exams dropped.' },
   ]} />
   <Faq faqs={faqs} title="Marks entry and exam questions" />
-  <Closing title="Finish this week’s marks tonight" text="Bring one batch and one test. You will have grades and a ranked sheet before you close the laptop." />
+  <Closing phone="marks" title="Finish this week’s marks tonight" text="Bring one batch and one test. You will have grades and a ranked sheet before you close the laptop." />
 </Layout>

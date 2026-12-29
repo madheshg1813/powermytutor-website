@@ -11,11 +11,11 @@ const students = [
   <div class="grid gap-4 self-start">
     <label><span class="flex justify-between text-[16px] font-semibold">Flag an average below <output data-a-out></output></span><input data-a type="range" min="40" max="80" value="60" class="range" /></label>
     <label><span class="flex justify-between text-[16px] font-semibold">Flag attendance below <output data-t-out></output></span><input data-t type="range" min="50" max="95" value="75" class="range" /></label>
-    <p class="text-[17px] text-white/85" aria-live="polite"><b data-n class="font-display text-[3.4rem] leading-none font-extrabold tracking-[-0.05em] text-white tabular-nums"></b> of {students.length} students need a closer look</p>
+    <p class="text-[17px] text-ink-soft" aria-live="polite"><b data-n class="font-display text-[3.4rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums"></b> of {students.length} students need a closer look</p>
   </div>
   <ul class="grid grid-cols-2 gap-2.5 sm:gap-3">
     {students.map((s) => (
-      <li data-average={s.average} data-attendance={s.attendance} class="who rounded-2xl border border-white/15 p-3 sm:px-5 sm:py-4">
+      <li data-average={s.average} data-attendance={s.attendance} class="who rounded-2xl border border-ink/10 bg-white p-3 sm:px-5 sm:py-4">
         <b class="block text-[15px] leading-tight font-semibold sm:text-[16px]">{s.name}</b>
         <span class="mt-1.5 flex flex-wrap gap-x-3 text-[13.5px]"><span data-mark="average">Average {s.average}%</span><span data-mark="attendance">Attendance {s.attendance}%</span></span>
       </li>
@@ -24,9 +24,9 @@ const students = [
 </div>
 
 <style>
-  .range { width: 100%; height: 44px; accent-color: #7ddba6; cursor: pointer; }
-  .who { color: rgb(255 255 255 / 0.72); transition: background 0.2s, color 0.2s; }
-  .who.on { background: #fff; color: var(--color-ink); }
+  .range { width: 100%; height: 44px; accent-color: var(--color-leaf); cursor: pointer; }
+  .who { color: var(--color-ink-soft); transition: background 0.2s, color 0.2s; }
+  .who.on { background: #fbe5df; color: var(--color-ink); }
   .who.on .hit { color: #a4201c; font-weight: 700; }
 </style>
 

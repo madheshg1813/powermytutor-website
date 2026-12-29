@@ -1,0 +1,13 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { feature, type FeatureId } from '@/lib/features';
+
+/** One 3D picture of what a tool does, in the style of the home page film. Drawn by film/pictures.js. */
+interface Props { id: FeatureId; class?: string }
+const { id } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('@/assets/tools/*.webp', { eager: true });
+const src = Object.entries(files).find(([path]) => path.endsWith(`/${id}.webp`))![1].default;
+---
+
+<Image {src} alt={feature(id).picture} widths={[300, 400, 600, 800]} sizes="(min-width: 1024px) 370px, (min-width: 768px) 46vw, 82vw" quality={84} class:list={['block aspect-[16/9] h-auto w-full object-cover', Astro.props.class]} />

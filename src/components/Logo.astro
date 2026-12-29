@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '@/assets/brand/logo-160.png';
+/** `lazy` for the footer: the picture there is far below the first screen. */
+interface Props { lazy?: boolean }
 ---
 
 <a href="/" class="inline-flex min-h-11 items-center gap-2" aria-label="Power My Tutor home">
-  <Image src={mark} alt="" width={32} height={32} densities={[1, 2, 3]} loading="eager" class="size-8" />
+  <Image src={mark} alt="" width={32} height={32} densities={[1, 2, 3]} loading={Astro.props.lazy ? 'lazy' : 'eager'} class="size-8" />
   <span class="font-display text-[15px] font-bold tracking-tight whitespace-nowrap sm:text-base">Power My Tutor</span>
 </a>

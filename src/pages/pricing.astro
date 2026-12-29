@@ -1,8 +1,8 @@
 ---
-import { ArrowRight, ArrowUp, Check, CircleCheck, CreditCard, Plus, RefreshCw, TrendingUp, X } from '@lucide/astro';
+import { ArrowRight, ArrowUp, Check, CircleCheck, CreditCard, Plus, RefreshCw, X } from '@lucide/astro';
 import PlanFinder from '@/components/demos/PlanFinder.astro';
 import Pricing from '@/components/Pricing.astro';
-import { branchAddon, plans } from '@/lib/content';
+import { plans, trialDays } from '@/lib/content';
 import { features } from '@/lib/features';
 import Closing from '@/components/Closing.astro';
 import Crumbs from '@/components/Crumbs.astro';
@@ -13,33 +13,33 @@ import { pageGraph } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 const path = '/pricing';
-const title = 'Tuition Management Software Pricing | Power My Tutor';
-const description = 'Tuition management software pricing from $9 a month for 300 students. Every feature is in every plan. Work out your price by students and branches.';
+const title = 'Academy Management Software Pricing | Power My Tutor';
+const description = 'Academy management software pricing from $9 a month for 300 students, after a 5-day free trial. Every feature is in every plan. Work out your price here.';
 const crumbs = [{ name: 'Pricing', path }];
 const faqs = pageFaqs.pricing;
 
-const app = { '@type': 'SoftwareApplication', name: site.name, url: `${site.url}/`, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.monthly, priceCurrency: 'USD', url: `${site.url}/pricing` })) };
+const app = { '@type': 'SoftwareApplication', name: site.name, description, url: site.url + path, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.monthly, priceCurrency: 'USD', url: `${site.url}/pricing` })) };
 const graph = pageGraph({ path, title, description, crumbs, faqs, about: app });
 const steps = [
-  { icon: CreditCard, tint: 'bg-mint', when: 'Today', title: 'Sign up and choose a plan', text: 'You pay at checkout and your center opens straight away. There is no free trial.' },
-  { icon: TrendingUp, tint: 'bg-[#f7e3a6]', when: 'During the month', title: 'Change it if you grow', text: 'Move up a plan or add a branch from Settings. You pay only for the days left.' },
+  { icon: CircleCheck, tint: 'bg-mist', when: 'Today', title: 'Pick a plan and try it', text: 'You get 5 days on the plan you choose. No card, and nothing is charged by itself.' },
+  { icon: CreditCard, tint: 'bg-[#f7e3a6]', when: 'After 5 days', title: 'Pay to carry on', text: 'Your students and records stay as they are. Move up a plan or add a branch when you grow.' },
   { icon: RefreshCw, tint: 'bg-cream', when: 'Each renewal', title: 'Keep going or cancel', text: 'Cancel from Settings with no call or form. Your data is kept if you come back.' },
 ];
 const [, growth, pro] = plans;
 const rows = [
   { label: 'Active students', values: plans.map((p) => (p.students ? p.students.toLocaleString('en-US') : 'Unlimited')) },
   { label: 'Branches included', values: plans.map(() => '1') },
-  { label: 'Each extra branch', values: plans.map(() => `$${branchAddon.monthly} a month`) },
+  { label: 'Each extra branch', values: plans.map((p) => `$${p.monthly} a month`) },
 ];
 ---
 
 <Layout title={title} description={description} graph={graph}>
-  <section class="overflow-hidden bg-mint lg:bg-[linear-gradient(115deg,var(--color-mint)_52%,#f5e9c6_52%)]">
+  <section class="overflow-hidden bg-cream lg:bg-[linear-gradient(115deg,var(--color-cream)_52%,#f5e9c6_52%)]">
     <div class="shell grid gap-7 pt-3 pb-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:pb-20">
       <div>
         <Crumbs items={crumbs} />
-        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Tuition management software pricing</h1>
-        <p class="lead mt-4 max-w-[480px] sm:mt-6">Tell us how many students attend and how many branches you run. The price is worked out here, before you sign up.</p>
+        <h1 class="mt-3 font-display text-[clamp(2.1rem,9.4vw,2.9rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.4rem] lg:text-[4rem]">Academy management software pricing</h1>
+        <p class="lead mt-4 max-w-[480px] sm:mt-6">Power My Tutor starts at $9 a month for up to 300 students, after a 5-day free trial. The price depends on how many students attend and how many branches you run. Every feature is in every plan.</p>
         <a href={path} data-jump="compare" class="btn-line btn-lg mt-6 max-lg:hidden">Compare the plans</a>
       </div>
       <PlanFinder />
@@ -49,7 +49,7 @@ const rows = [
   <section aria-labelledby="why-title" class="section">
     <div class="shell">
       <h2 id="why-title" class="reveal h2 mx-auto max-w-[860px] sm:text-center">Why the cheapest plan isn’t missing anything</h2>
-      <p class="lead reveal mx-auto mt-4 max-w-[640px] sm:text-center">A tutor with 40 students needs report cards as much as a center with 900. So the tools are the same, and only the student count changes.</p>
+      <p class="lead reveal mx-auto mt-4 max-w-[640px] sm:text-center">A coach with 40 students needs fee invoices as much as an academy with 900. So the tools are the same, and only the student count changes.</p>
       <ul class="reveal mx-auto mt-7 flex max-w-[860px] flex-wrap justify-center gap-2.5 sm:mt-10">
         {features.map((f) => <li><a href={f.href} class="flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-medium hover:border-ink/40 sm:px-5 sm:text-[16px]"><Check class="size-4 text-leaf" aria-hidden="true" />{f.label}</a></li>)}
       </ul>
@@ -67,15 +67,15 @@ const rows = [
               <div class:list={['flex h-[172px] flex-col justify-center gap-2 px-4 text-[14.5px] whitespace-nowrap max-[359px]:px-3 max-[359px]:text-[12px] sm:px-5', s.tint]}>
                 {i === 0 && (
                   <div class="rounded-xl bg-white p-4 shadow-soft max-[359px]:p-3">
-                    <p class="flex items-baseline justify-between"><b class="font-display text-[17px] max-[359px]:text-[15px]">{growth.name}</b><span><b class="font-display text-[20px] font-extrabold tracking-tight max-[359px]:text-[17px]">${growth.monthly}</b> <span class="text-ink-muted">a month</span></span></p>
-                    <p class="mt-3 flex items-center gap-2 border-t border-dashed border-ink/20 pt-3 font-semibold text-leaf"><CircleCheck class="size-[18px]" aria-hidden="true" />Paid. Your center is open</p>
+                    <p class="flex items-baseline justify-between"><b class="font-display text-[17px] max-[359px]:text-[15px]">{growth.name}</b><span><b class="font-display text-[20px] font-extrabold tracking-tight max-[359px]:text-[17px]">{trialDays} days</b> <span class="text-ink-muted">free</span></span></p>
+                    <p class="mt-3 flex items-center gap-2 border-t border-dashed border-ink/20 pt-3 font-semibold text-leaf"><CircleCheck class="size-[18px]" aria-hidden="true" />Every feature is open</p>
                   </div>
                 )}
                 {i === 1 && (
                   <>
                     <p class="flex items-center justify-between rounded-xl bg-white/60 px-4 py-2.5"><b>{growth.name}</b><span class="text-ink-soft">Up to 1,000 students</span></p>
-                    <p class="flex items-center justify-between rounded-xl bg-forest px-4 py-2.5 text-white shadow-soft"><b class="flex items-center gap-2"><ArrowUp class="size-4" aria-hidden="true" />{pro.name}</b><span>No student limit</span></p>
-                    <p class="flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-soft"><b class="flex items-center gap-2"><Plus class="size-4" aria-hidden="true" />Branch</b><span class="text-ink-soft">${branchAddon.monthly} a month</span></p>
+                    <p class="flex items-center justify-between rounded-xl bg-ink px-4 py-2.5 text-white shadow-soft"><b class="flex items-center gap-2"><ArrowUp class="size-4" aria-hidden="true" />{pro.name}</b><span>No student limit</span></p>
+                    <p class="flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-soft"><b class="flex items-center gap-2"><Plus class="size-4" aria-hidden="true" />Branch</b><span class="text-ink-soft">Same as your plan</span></p>
                   </>
                 )}
                 {i === 2 && (
@@ -93,11 +93,11 @@ const rows = [
     </div>
   </section>
 
-  <Pricing title="Three plans, from one tutor to many batches" />
+  <Pricing title="Three plans, from one teacher to many batches" />
 
   <section id="compare" aria-labelledby="compare-title" class="section max-md:hidden">
     <div class="shell max-w-[1040px]">
-      <h2 id="compare-title" class="reveal h2">Compare tuition software plans side by side</h2>
+      <h2 id="compare-title" class="reveal h2">Compare academy software plans side by side</h2>
       <div class="reveal mt-5 overflow-hidden rounded-2xl border border-line bg-white">
         <table class="w-full table-fixed text-[13.5px] max-[350px]:text-[12px] sm:text-[16px]">
           <thead><tr class="bg-cream text-left"><th class="w-[34%] px-3 py-3 font-semibold sm:px-6"><span class="sr-only">Feature</span></th>{plans.map((p) => <th scope="col" class="px-2 py-3 font-display text-[15px] font-bold max-[350px]:text-[13px] sm:px-4 sm:text-[18px]">{p.name}</th>)}</tr></thead>
@@ -107,12 +107,12 @@ const rows = [
           </tbody>
         </table>
       </div>
-      <div class="reveal mt-5"><a href={site.signupUrl} class="btn-cta btn-lg">Choose a plan <ArrowRight class="size-4" aria-hidden="true" /></a></div>
+      <div class="reveal mt-5"><a href={site.signupUrl} class="btn-cta btn-lg">Start your free trial <ArrowRight class="size-4" aria-hidden="true" /></a></div>
     </div>
   </section>
 
   <Faq faqs={faqs} title="Billing and plan questions" />
-  <Closing title="Pay for the students you teach" text="Start on the plan that fits today and move up only when your batches fill." link={{ label: 'See all features', href: '/features' }} />
+  <Closing phone="fees" title="Pay for the students you teach" text="Start on the plan that fits today and move up only when your batches fill." link={{ label: 'See all features', href: '/features' }} />
 </Layout>
 
 <style>

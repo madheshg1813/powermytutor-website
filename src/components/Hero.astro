@@ -1,39 +1,49 @@
 ---
-import { ArrowRight, Play } from '@lucide/astro';
-import Showcase from './Showcase.astro';
+import { ArrowRight, Check, Play } from '@lucide/astro';
+import Explainer from './Explainer.astro';
 import { site } from '@/lib/site';
+
+const ticks = ['Free for 5 days', 'No card', 'Nothing to install'];
 ---
 
-<section class="relative -mt-16 overflow-hidden pt-16">
-  <div class="shell pt-8 pb-10 lg:pt-8 lg:pb-6">
-    <div class="grid gap-x-12 gap-y-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end">
-      <div>
-        <h1 class="font-display text-[clamp(2.3rem,11vw,3.3rem)] leading-[0.98] font-extrabold tracking-[-0.05em] sm:text-[3.8rem] lg:text-[clamp(2.9rem,4.55vw,3.8rem)]">
-          Tuition center <br class="max-sm:hidden" />management software
-        </h1>
-        <p class="intro mt-4 font-display text-[clamp(0.85rem,4.25vw,1.2rem)] leading-snug font-bold tracking-[-0.025em] text-ink-soft sm:text-[1.5rem] lg:mt-3.5">
-          Every batch, every mark, every fee.
-          <span class="relative inline-block text-leaf">
-            Sorted.
-            <svg class="underline-stroke" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5C70 2.5 190 2 297 6.5" pathLength="1" /></svg>
-          </span>
-        </p>
-      </div>
-      <div class="lg:max-w-[400px] lg:justify-self-end">
-        <p class="intro text-[17px] leading-relaxed text-ink-soft">Attendance, marks, fees, report cards and parent updates in one app for tuition centers, coaching institutes and schools.</p>
-        <div class="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-4">
-          <a href={site.signupUrl} class="btn-cta btn-lg lg:flex-1 lg:!px-4">Start your center <ArrowRight class="size-4" aria-hidden="true" /></a>
-          <a href="/demo" class="btn-line btn-lg lg:flex-1 lg:!px-4"><Play class="size-4 fill-current" aria-hidden="true" />Watch the tour</a>
-        </div>
-      </div>
+<section class="hero relative -mt-16 overflow-hidden pt-16">
+  <div class="shell relative pt-8 pb-10 text-center sm:pt-10 lg:pt-7 lg:pb-16">
+    <p class="inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-1.5 text-[13.5px] font-medium sm:text-[15px]"><i class="size-2 rounded-full bg-leaf" aria-hidden="true"></i>For 22 activities, from tuition to karate</p>
+    <h1 class="mx-auto mt-5 font-display text-[clamp(2rem,9.6vw,2.9rem)] leading-[1.06] font-extrabold tracking-[-0.045em] text-balance sm:text-[clamp(2.2rem,5.7vw,3.4rem)] lg:text-[clamp(3.4rem,4.7vw,4.1rem)]">
+      Academy management software <br class="max-sm:hidden" />that gets it all
+      <span class="relative inline-block text-leaf">
+        sorted
+        <svg class="underline-stroke" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5C70 2.5 190 2 297 6.5" /></svg>
+      </span>
+    </h1>
+    <p class="intro mx-auto mt-4 max-w-[800px] text-balance text-[16.5px] leading-relaxed text-ink-soft sm:text-[18.5px]">
+      Power My Tutor is academy management software for tuition centers, schools, and sports, music and dance academies. Attendance, levels, marks, fees and parent updates stay in one place.
+      <b class="font-semibold text-ink lg:block">Every feature is in every plan.</b>
+    </p>
+    <div class="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={site.signupUrl} class="btn-cta btn-lg">Start free trial <ArrowRight class="size-4" aria-hidden="true" /></a>
+      <button type="button" data-film-start class="btn-line btn-lg cursor-pointer"><Play class="size-4 fill-current" aria-hidden="true" />Play with sound</button>
     </div>
+    <ul class="mt-4 flex flex-wrap justify-center gap-x-3.5 gap-y-2 text-[12.5px] text-ink-soft min-[360px]:flex-nowrap sm:gap-x-7 sm:text-[15px]">
+      {ticks.map((t) => <li class="flex items-center gap-1.5 whitespace-nowrap sm:gap-2"><span class="flex size-4 items-center justify-center rounded-full bg-leaf text-white sm:size-5"><Check class="size-2.5 sm:size-3" stroke-width="3.5" aria-hidden="true" /></span>{t}</li>)}
+    </ul>
 
-    <Showcase />
+    <div class="frame relative mt-7 text-left sm:mt-9"><Explainer /></div>
   </div>
 </section>
 
 <style>
-    .underline-stroke { position: absolute; left: 0; bottom: -0.16em; width: 100%; height: 0.24em; overflow: visible; }
-  .underline-stroke path { fill: none; stroke: currentColor; stroke-width: 0.1em; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s ease-out 0.5s forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
+  /* A faint square grid that fades to white behind the film. It has its own layer so the film's frames do not redraw it. */
+  .hero::before { content: ''; position: absolute; inset: 0; will-change: transform; background: linear-gradient(transparent 50%, #fff 96%), linear-gradient(to right, rgb(28 25 23 / 0.065) 1px, transparent 1px) center top / 56px 56px, linear-gradient(to bottom, rgb(28 25 23 / 0.065) 1px, transparent 1px) center top / 56px 56px; }
+  /* Grown with a transform, not by redrawing the line, to stay quick on phones. */
+  .underline-stroke { position: absolute; left: 0; bottom: -0.12em; width: 100%; height: 0.17em; overflow: visible; transform-origin: left; animation: grow 0.6s ease-out 0.5s backwards; }
+  .underline-stroke path { fill: none; stroke: currentColor; stroke-width: 0.06em; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .underline-stroke { animation: none; } }
+  @media (min-width: 640px) {
+    .frame { border-radius: 24px; background: rgb(255 255 255 / 0.75); padding: 9px; box-shadow: 0 0 0 1px rgb(28 25 23 / 0.1); }
+    .frame::before, .frame::after { content: ''; position: absolute; top: -20px; width: 20px; height: 20px; border: 0 solid rgb(28 25 23 / 0.4); border-bottom-width: 1px; }
+    .frame::before { left: -20px; border-right-width: 1px; }
+    .frame::after { right: -20px; border-left-width: 1px; }
+  }
 </style>
